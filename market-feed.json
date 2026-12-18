@@ -1,0 +1,68 @@
+{
+  "asOf": "18 Dec 2026 Close",
+  "indices": {
+    "nifty": 25728.55,
+    "niftyChg": 68.30,
+    "niftyPct": 0.27,
+    "sensex": 83654.40,
+    "sensexChg": 67.85,
+    "sensexPct": 0.08,
+    "trent": 3195.90,
+    "trentChg": -25.10,
+    "trentPct": -0.78
+  },
+  "stocks": [
+    {
+      "id": "cipla",
+      "name": "Cipla",
+      "price": 1584.00,
+      "chg": 4.18,
+      "signal": "BUY",
+      "asOf": "18 Dec 2026",
+      "note": "Momentum watch; verify live depth on broker terminal."
+    },
+    {
+      "id": "sbi",
+      "name": "SBI",
+      "price": 1107.00,
+      "chg": 2.23,
+      "signal": "BUY",
+      "asOf": "18 Dec 2026",
+      "note": "PSU banking momentum; verify live depth on broker terminal."
+    },
+    {
+      "id": "hindalco",
+      "name": "Hindalco",
+      "price": 935.95,
+      "chg": 2.38,
+      "signal": "BUY",
+      "asOf": "18 Dec 2026",
+      "note": "Metals move; verify live depth on broker terminal."
+    },
+    {
+      "id": "trent",
+      "name": "Trent",
+      "price": 3195.90,
+      "chg": -0.78,
+      "signal": "DON'T BUY",
+      "asOf": "18 Dec 2026",
+      "note": "NSE close 3,195.90 (P/E ~89.89x); price rise not confirmed."
+    },
+    {
+      "id": "icici",
+      "name": "ICICI Bank",
+      "price": null,
+      "chg": -1.02,
+      "signal": "DON'T BUY",
+      "asOf": "18 Dec 2026",
+      "note": "Down on session; exact LTP pending broker feed."
+    }
+  ],
+  "ipoGmp": {
+    "anjali": "275-303 (unverified)"
+  },
+  "updates": [
+    "Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%)",
+    "Anjali Labtech IPO: 512-539, Last Apply 22 Dec 2026, GMP unverified"
+  ]
+}
