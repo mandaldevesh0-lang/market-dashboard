@@ -53,15 +53,15 @@
         <h1 class="text-lg font-bold text-white tracking-wide">Indian Stock Market Dashboard</h1>
         <p class="text-xs text-slate-400">IPO Pulse · Enter password to unlock</p>
       </div>
-      <form id="unlockForm" onsubmit="return unlockApp(event)" class="space-y-3">
+      <form id="unlockForm" class="space-y-3">
         <div class="relative">
           <input id="pwInput" type="password" placeholder="Enter Password" autocomplete="off"
             class="w-full px-3.5 py-2.5 pr-16 rounded-xl bg-slate-950/90 border border-amber-400/30 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400" />
-          <button type="button" onclick="togglePw()" id="pwToggle"
+          <button type="button" id="pwToggle"
             class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-amber-300 hover:text-amber-200 px-1.5 py-0.5">Show</button>
         </div>
         <p id="pwError" class="text-xs text-rose-400 hidden">Galat password! Dobara try karein.</p>
-        <button id="unlockBtn" type="button" onclick="unlockApp(event)"
+        <button id="unlockBtn" type="submit"
           class="w-full py-2.5 rounded-xl gold-tab font-bold text-sm transition hover:brightness-110">
           Unlock Dashboard
         </button>
@@ -90,17 +90,17 @@
           <span class="text-[11px] text-slate-400 hidden sm:inline mr-1">
             IST: <span id="istClock" class="text-slate-200 font-mono">--:--:--</span> · <span id="headerSession" class="font-semibold">CLOSED</span>
           </span>
-          <button onclick="autoSyncFeed(true)" class="px-2.5 py-1 text-xs rounded-lg bg-emerald-500/15 text-emerald-200 border border-emerald-400/35 font-semibold">Sync Now</button>
-          <button onclick="openFeedModal()" class="px-2.5 py-1 text-xs rounded-lg bg-amber-400/15 text-amber-200 border border-amber-400/35 font-semibold">Live Feed JSON</button>
-          <button onclick="lockApp()" class="px-2.5 py-1 text-xs rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">Lock</button>
+          <button id="syncNowBtn" type="button" class="px-2.5 py-1 text-xs rounded-lg bg-emerald-500/15 text-emerald-200 border border-emerald-400/35 font-semibold">Sync Now</button>
+          <button id="openFeedBtn" type="button" class="px-2.5 py-1 text-xs rounded-lg bg-amber-400/15 text-amber-200 border border-amber-400/35 font-semibold">Live Feed JSON</button>
+          <button id="lockBtn" type="button" class="px-2.5 py-1 text-xs rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">Lock</button>
         </div>
       </div>
       <div class="max-w-7xl mx-auto px-3 pb-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
-        <button data-tab="overview" class="tab-btn px-3 py-1.5 text-xs rounded-lg gold-tab font-bold shrink-0">📊 Market Overview</button>
-        <button data-tab="open" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🟢 Live Open IPOs</button>
-        <button data-tab="upcoming" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">⏳ Upcoming IPOs</button>
-        <button data-tab="closing" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🔔 Closing / Recent</button>
-        <button data-tab="stocks" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🛡️ Tracked Stocks</button>
+        <button data-tab="overview" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg gold-tab font-bold shrink-0">📊 Market Overview</button>
+        <button data-tab="open" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🟢 Live Open IPOs</button>
+        <button data-tab="upcoming" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">⏳ Upcoming IPOs</button>
+        <button data-tab="closing" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🔔 Closing / Recent</button>
+        <button data-tab="stocks" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🛡️ Tracked Stocks</button>
       </div>
     </header>
 
@@ -146,7 +146,7 @@
             <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
               <span class="text-amber-300">💼</span> IPO Tracker (APPLY / WAIT / DON'T APPLY · GMP)
             </h2>
-            <button onclick="switchTab('open')" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">All Open IPOs →</button>
+            <button id="goOpenTabBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">All Open IPOs →</button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs min-w-[680px]">
@@ -169,7 +169,7 @@
           <div class="lg:col-span-6 blue-card rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5"><span class="text-amber-300">★</span> Tracked Stock Snapshot</h2>
-              <button onclick="switchTab('stocks')" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">Details →</button>
+              <button id="goStocksTabBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">Details →</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
@@ -228,7 +228,7 @@
           <h2 class="text-base font-bold text-white">Live Feed JSON</h2>
           <p id="syncStatusText" class="text-xs text-slate-400">Auto-sync source: ./market-feed.json</p>
         </div>
-        <button onclick="closeFeedModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs">Close</button>
+        <button id="closeFeedBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs">Close</button>
       </div>
       <div class="space-y-1.5">
         <label class="text-xs text-amber-200">JSON Endpoint URL (optional)</label>
@@ -239,9 +239,9 @@
         <textarea id="feedJsonInput" rows="8" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-slate-100"></textarea>
       </div>
       <div class="flex gap-2 flex-wrap">
-        <button onclick="applyJsonFeed()" class="px-4 py-2 rounded-xl gold-tab text-xs font-bold">Apply Feed</button>
-        <button onclick="fetchUrlFeed()" class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold">Fetch URL</button>
-        <button onclick="clearFeed()" class="px-4 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-semibold">Reset Default</button>
+        <button id="applyFeedBtn" type="button" class="px-4 py-2 rounded-xl gold-tab text-xs font-bold">Apply Feed</button>
+        <button id="fetchFeedBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold">Fetch URL</button>
+        <button id="clearFeedBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-semibold">Reset Default</button>
       </div>
     </div>
   </div>
@@ -253,7 +253,7 @@
           <h2 id="mTitle" class="text-lg font-bold text-white flex items-center gap-2 flex-wrap"></h2>
           <p id="mSub" class="text-xs text-amber-200/80"></p>
         </div>
-        <button onclick="closeModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-200">Close</button>
+        <button id="closeModalBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-200">Close</button>
       </div>
       <p id="mVerdict" class="text-sm bg-slate-950/90 border border-slate-800 rounded-xl p-3 text-slate-200"></p>
       <div id="mPoints" class="text-xs text-slate-300 space-y-1"></div>
@@ -262,8 +262,8 @@
 
   <script>
     const APP_PASSWORD = "Crewpl@1479";
-    const AUTH_KEY = "ipo_pulse_unlocked_v20";
-    const FEED_KEY = "ipo_pulse_feed_v20";
+    const AUTH_KEY = "ipo_pulse_unlocked_v21";
+    const FEED_KEY = "ipo_pulse_feed_v21";
     const AUTO_FEED_URL = "./market-feed.json";
     let MEMORY_UNLOCKED = false;
 
@@ -323,4 +323,3 @@
       if (chg === null || chg === undefined || Number.isNaN(Number(chg))) return '—';
       const n = Number(chg);
       const p = pct === null || pct === undefined || Number.isNaN(Number(pct)) ? '' : ` (${n >= 0 ? '+' : ''}${Number(pct).toFixed(2)}%)`;
-      return `${n >= 0 ? '▲ +' : '▼ '}${fmtNu
