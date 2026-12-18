@@ -1,4 +1,4 @@
-name: Sync Market Feed
+name: Sync Market Feed (Free Yahoo)
 on:
   schedule:
     - cron: "30 10 * * 1-5" # ~16:00 IST Mon-Fri
@@ -15,29 +15,90 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Update market-feed.json from API
-        env:
-          FEED_API_URL: ${{ secrets.FEED_API_URL }}
-          FEED_API_KEY: ${{ secrets.FEED_API_KEY }}
+      - name: Fetch free Yahoo snapshot into market-feed.json
         run: |
           python - <<'PY'
-          import json, os, urllib.request
-          url = os.environ.get("FEED_API_URL", "").strip()
-          if not url:
-              raise SystemExit("Set FEED_API_URL in GitHub Secrets")
-          req = urllib.request.Request(
-              url,
-              headers={"Authorization": f"Bearer {os.environ.get('FEED_API_KEY', '')}"}
-          )
-          with urllib.request.urlopen(req, timeout=20) as r:
-              data = json.loads(r.read().decode("utf-8"))
+          import json, urllib.parse, urllib.request
+          from datetime import datetime, timezone, timedelta
+
+          symbols = {
+              "nifty": "^NSEI",
+              "sensex": "^BSESN",
+              "trent": "TRENT.NS",
+              "cipla": "CIPLA.NS",
+              "sbi": "SBIN.NS",
+              "hindalco": "HINDALCO.NS",
+              "icici": "ICICIBANK.NS",
+          }
+
+          def fetch_quote(sym):
+              url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=5d&interval=1d"
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  data = json.loads(r.read().decode("utf-8"))
+              meta = data["chart"]["result"][0]["meta"]
+              price = meta.get("regularMarketPrice")
+              prev = meta.get("chartPreviousClose") or meta.get("previousClose")
+              chg = round(price - prev, 2) if (price is not None and prev) else None
+              pct = round((chg / prev) * 100, 2) if (chg is not None and prev) else None
+              return price, chg, pct
+
+          try:
+              with open("market-feed.json", "r", encoding="utf-8") as f:
+                  feed = json.load(f)
+          except Exception:
+              feed = {}
+
+          q = {k: fetch_quote(v) for k, v in symbols.items()}
+          ist = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+
+          feed["asOf"] = ist.strftime("%d %b %Y %H:%M IST")
+          feed["indices"] = {
+              "nifty": q["nifty"][0],
+              "niftyChg": q["nifty"][1],
+              "niftyPct": q["nifty"][2],
+              "sensex": q["sensex"][0],
+              "sensexChg": q["sensex"][1],
+              "sensexPct": q["sensex"][2],
+              "trent": q["trent"][0],
+              "trentChg": q["trent"][1],
+              "trentPct": q["trent"][2],
+          }
+
+          meta_stocks = [
+              ("cipla", "Cipla", "BUY", "Auto-synced via Yahoo Finance; verify depth on broker terminal."),
+              ("sbi", "SBI", "BUY", "Auto-synced via Yahoo Finance; verify depth on broker terminal."),
+              ("hindalco", "Hindalco", "BUY", "Auto-synced via Yahoo Finance; verify depth on broker terminal."),
+              ("trent", "Trent", "DON'T BUY", "Auto-synced via Yahoo Finance; verify valuation & trend."),
+              ("icici", "ICICI Bank", "DON'T BUY", "Auto-synced via Yahoo Finance; verify depth on broker terminal."),
+          ]
+          feed["stocks"] = [
+              {
+                  "id": sid,
+                  "name": name,
+                  "price": q[sid][0],
+                  "chg": q[sid][2],
+                  "signal": sig,
+                  "asOf": ist.strftime("%d %b %Y"),
+                  "note": note,
+              }
+              for sid, name, sig, note in meta_stocks
+          ]
+
+          feed.setdefault("ipoGmp", {"anjali": "₹275–₹303 (unverified)"})
+          feed["updates"] = [
+              f"Nifty 50: {q['nifty'][0]} ({q['nifty'][2]}%) · Sensex: {q['sensex'][0]} ({q['sensex'][2]}%)",
+              f"Cipla ₹{q['cipla'][0]} ({q['cipla'][2]}%) · SBI ₹{q['sbi'][0]} ({q['sbi'][2]}%) · Hindalco ₹{q['hindalco'][0]} ({q['hindalco'][2]}%)",
+              f"Anjali Labtech IPO: ₹512–539, GMP {feed['ipoGmp'].get('anjali', 'unverified')}",
+          ]
+
           with open("market-feed.json", "w", encoding="utf-8") as f:
-              json.dump(data, f, indent=2)
+              json.dump(feed, f, indent=2)
           PY
       - name: Commit updated feed
         run: |
           git config user.name "feed-bot"
           git config user.email "feed-bot@users.noreply.github.com"
           git add market-feed.json
-          git diff --cached --quiet || (git commit -m "chore: sync market-feed.json" && git push)
+          git diff --cached --quiet || (git commit -m "chore: auto-sync market-feed.json" && git push)
           
