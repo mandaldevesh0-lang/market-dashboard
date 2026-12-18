@@ -1,662 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#030a18" />
-  <title>Indian Stock Market Dashboard — IPO Pulse</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Market Dashboard</title>
   <style>
-    body {
-      background:
-        radial-gradient(900px 420px at 85% -5%, rgba(245,185,66,0.14), transparent 60%),
-        radial-gradient(700px 380px at 10% 0%, rgba(14,165,233,0.12), transparent 55%),
-        linear-gradient(180deg, #040d21 0%, #020814 100%);
-      color: #f1f5f9;
-      min-height: 100vh;
-    }
-    .gold-card {
-      background: linear-gradient(160deg, rgba(10,25,52,0.95) 0%, rgba(5,15,34,0.96) 100%);
-      border: 1px solid rgba(245, 185, 66, 0.32);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-    .blue-card {
-      background: linear-gradient(160deg, rgba(8,22,46,0.96) 0%, rgba(4,12,28,0.98) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-    }
-    .gold-tab {
-      background: linear-gradient(90deg, #d99a26 0%, #f5c65b 100%);
-      color: #0b1220;
-    }
-    .marquee-wrap { overflow: hidden; white-space: nowrap; }
-    .marquee-track {
-      display: inline-block;
-      padding-left: 100%;
-      animation: marquee 42s linear infinite;
-    }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #1e293b; }
+    .badge { background: #1e293b; padding: 6px 12px; border-radius: 999px; font-size: 13px; }
+    main { max-width: 960px; margin: 20px auto; padding: 0 16px; display: grid; gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .card { background: #1e293b; border-radius: 12px; padding: 14px; }
+    .muted { color: #94a3b8; font-size: 13px; }
+    button { background: #22c55e; color: #052e16; border: 0; border-radius: 8px; padding: 8px 12px; font-weight: 600; cursor: pointer; }
   </style>
 </head>
-<body class="font-sans antialiased">
-
-  <!-- Password Lock Screen -->
-  <div id="lockScreen" class="fixed inset-0 z-50 bg-[#030a18] flex items-center justify-center p-4">
-    <div class="w-full max-w-sm gold-card rounded-2xl p-6 space-y-4">
-      <div class="text-center space-y-1">
-        <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-300 text-2xl mb-1 border border-amber-400/30">🔒</div>
-        <h1 class="text-lg font-bold text-white tracking-wide">Indian Stock Market Dashboard</h1>
-        <p class="text-xs text-slate-400">IPO Pulse · Enter password to unlock</p>
-      </div>
-      <form onsubmit="unlockApp(event)" class="space-y-3">
-        <div class="relative">
-          <input id="pwInput" type="password" placeholder="Enter Password" autocomplete="off"
-            class="w-full px-3.5 py-2.5 pr-16 rounded-xl bg-slate-950/90 border border-amber-400/30 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400" />
-          <button type="button" onclick="togglePw()" id="pwToggle"
-            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-amber-300 hover:text-amber-200 px-1.5 py-0.5">Show</button>
-        </div>
-        <p id="pwError" class="text-xs text-rose-400 hidden">Galat password! Dobara try karein.</p>
-        <button type="submit"
-          class="w-full py-2.5 rounded-xl gold-tab font-bold text-sm transition hover:brightness-110">
-          Unlock Dashboard
-        </button>
-      </form>
+<body>
+  <header>
+    <div>
+      <strong>Market Dashboard</strong>
+      <div class="muted" id="last-updated">Last updated: loading...</div>
     </div>
-  </div>
+    <button id="sync-btn" type="button">Sync Now</button>
+  </header>
 
-  <!-- Main App -->
-  <div id="appShell" class="hidden pb-16">
+  <main>
+    <section class="card">
+      <div class="muted">Indices</div>
+      <div class="grid" id="indices"></div>
+    </section>
 
-    <!-- Top Terminal Banner -->
-    <header class="sticky top-0 z-30 bg-[#040d21]/95 backdrop-blur border-b border-amber-400/20">
-      <div class="max-w-7xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="flex items-center gap-2 shrink-0">
-            <div class="px-2 py-1 rounded bg-white/5 border border-white/10 text-[11px] font-black tracking-wider text-white">BSE</div>
-            <div class="h-5 w-px bg-amber-400/40"></div>
-            <div class="px-2 py-1 rounded bg-amber-400/10 border border-amber-400/30 text-[11px] font-black tracking-wider text-amber-300">NSE</div>
-          </div>
-          <div class="min-w-0">
-            <h1 class="font-bold text-sm sm:text-lg text-white truncate tracking-wide">Indian Stock Market Dashboard</h1>
-            <p id="headerSub" class="text-[10px] sm:text-xs text-amber-200/80 tracking-[0.18em] uppercase truncate">IPO &amp; Market Tracker · 18 Dec 2026</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="text-[11px] text-slate-400 hidden sm:inline mr-1">
-            IST: <span id="istClock" class="text-slate-200 font-mono">--:--:--</span> · <span id="headerSession" class="font-semibold">CLOSED</span>
-          </span>
-          <button onclick="autoSyncFeed(true)" class="px-2.5 py-1 text-xs rounded-lg bg-emerald-500/15 text-emerald-200 border border-emerald-400/35 font-semibold">Sync Now</button>
-          <button onclick="openFeedModal()" class="px-2.5 py-1 text-xs rounded-lg bg-amber-400/15 text-amber-200 border border-amber-400/35 font-semibold">Live Feed JSON</button>
-          <button onclick="lockApp()" class="px-2.5 py-1 text-xs rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">Lock</button>
-        </div>
-      </div>
-      <!-- Nav Tabs -->
-      <div class="max-w-7xl mx-auto px-3 pb-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
-        <button data-tab="overview" class="tab-btn px-3 py-1.5 text-xs rounded-lg gold-tab font-bold shrink-0">📊 Market Overview</button>
-        <button data-tab="open" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🟢 Live Open IPOs</button>
-        <button data-tab="upcoming" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">⏳ Upcoming IPOs</button>
-        <button data-tab="closing" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🔔 Closing / Recent</button>
-        <button data-tab="stocks" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🛡️ Tracked Stocks</button>
-      </div>
-    </header>
+    <section class="card">
+      <div class="muted">Stocks</div>
+      <div class="grid" id="stocks"></div>
+    </section>
 
-    <main class="max-w-7xl mx-auto px-3 py-4 space-y-4">
-
-      <!-- TAB 1: MARKET OVERVIEW -->
-      <section id="tab-overview" class="tab-panel space-y-4">
-        <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-t-xl gold-tab text-xs font-bold">
-            <span>📈</span> <span id="snapshotLabel">Verified Snapshot (18 Dec 2026)</span>
-          </div>
-          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-2">
-            <div class="gold-card rounded-2xl p-3.5">
-              <div class="text-xs text-slate-300 font-medium">Nifty 50</div>
-              <div id="idx-nifty" class="text-lg sm:text-xl font-bold font-mono mt-1 text-white">25,728.55</div>
-              <div id="idx-nifty-chg" class="text-xs font-mono text-emerald-400 mt-0.5">▲ +68.30 (+0.27%)</div>
-            </div>
-            <div class="gold-card rounded-2xl p-3.5">
-              <div class="text-xs text-slate-300 font-medium">Sensex</div>
-              <div id="idx-sensex" class="text-lg sm:text-xl font-bold font-mono mt-1 text-white">83,654.40</div>
-              <div id="idx-sensex-chg" class="text-xs font-mono text-emerald-400 mt-0.5">▲ +67.85 (+0.08%)</div>
-            </div>
-            <div class="gold-card rounded-2xl p-3.5">
-              <div class="text-xs text-slate-300 font-medium">Trent (NSE)</div>
-              <div id="idx-trent" class="text-lg sm:text-xl font-bold font-mono mt-1 text-white">3,195.90</div>
-              <div id="idx-trent-chg" class="text-xs font-mono text-rose-400 mt-0.5">▼ -25.10 (-0.78%)</div>
-            </div>
-            <div class="gold-card rounded-2xl p-3.5">
-              <div class="text-xs text-slate-300 font-medium">Open IPOs</div>
-              <div class="text-lg sm:text-xl font-bold font-mono mt-1 text-emerald-300">9</div>
-              <div class="text-xs text-slate-400 mt-0.5">Mainboard + SME</div>
-            </div>
-            <div class="gold-card rounded-2xl p-3.5 col-span-2 md:col-span-1 flex flex-col justify-between">
-              <div class="flex items-center gap-1.5 text-xs text-amber-200 font-medium">
-                <span>🕒</span> NSE/BSE Status
-              </div>
-              <div class="mt-1.5">
-                <span id="marketBadge" class="inline-block w-full text-center py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-black text-xs tracking-wider">CLOSED</span>
-              </div>
-              <div id="marketDateLabel" class="text-[11px] text-slate-300 mt-1.5 text-center">18 Dec 2026 Close</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Full-Width IPO Tracker -->
-        <div class="blue-card rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-              <span class="text-amber-300">💼</span> IPO Tracker (APPLY / WAIT / DON'T APPLY · GMP)
-            </h2>
-            <button onclick="switchTab('open')" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">All Open IPOs →</button>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs min-w-[680px]">
-              <thead class="text-slate-400 border-b border-slate-800">
-                <tr>
-                  <th class="py-2 pr-2 font-semibold">Company</th>
-                  <th class="py-2 px-2 font-semibold">Price Band</th>
-                  <th class="py-2 px-2 font-semibold">GMP</th>
-                  <th class="py-2 px-2 font-semibold">Last Apply</th>
-                  <th class="py-2 px-2 font-semibold text-center">Signal</th>
-                  <th class="py-2 pl-2 font-semibold text-right">Listing</th>
-                </tr>
-              </thead>
-              <tbody id="ipoTrackerBody" class="divide-y divide-slate-800/70"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Bottom Row: Tracked Stocks + Important Live Updates -->
-        <div class="grid lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-6 blue-card rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5">
-                <span class="text-amber-300">★</span> Tracked Stock Snapshot
-              </h2>
-              <button onclick="switchTab('stocks')" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">Details →</button>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="text-slate-400 border-b border-slate-800">
-                  <tr>
-                    <th class="py-2 pr-2">Symbol</th>
-                    <th class="py-2 px-2 text-right">Price (₹)</th>
-                    <th class="py-2 px-2 text-right">Chg %</th>
-                    <th class="py-2 pl-2 text-right">Signal</th>
-                  </tr>
-                </thead>
-                <tbody id="watchlistBody" class="divide-y divide-slate-800/70"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 gold-card rounded-2xl p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-2.5">
-              <h2 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-1.5">
-                <span>⚡</span> Important Live Updates
-              </h2>
-              <ul id="updatesList" class="space-y-2 text-xs text-slate-200 leading-relaxed">
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Anjali Labtech IPO</strong> (₹512–539, 27 sh = ₹14,553, ₹1,100 Cr): FY26 PAT ₹200.92 Cr (+37% YoY); Sub ~2.91x–3.09x; GMP ₹275–₹303 (unverified).</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>18 Dec Gainers:</strong> Cipla (₹1,584.00 / +4.18%), SBI (₹1,107.00 / +2.23%), Hindalco (₹935.95 / +2.38%).</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>18 Dec Laggards:</strong> Trent (₹3,195.90 / -0.78%), ICICI Bank (-1.02%, LTP feed pending).</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Auto-Sync:</strong> Pulls <code>./market-feed.json</code> from GitHub repo automatically every 5 minutes.</li>
-              </ul>
-            </div>
-            <div class="rounded-xl border border-amber-400/40 bg-amber-400/10 px-3 py-2 text-center text-xs font-semibold italic text-amber-200">
-              Auto-syncs ./market-feed.json · Verify live broker depth, RHP &amp; cutoff before orders.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: LIVE OPEN IPOs -->
-      <section id="tab-open" class="tab-panel hidden space-y-3"></section>
-      <!-- TAB 3: UPCOMING IPOs -->
-      <section id="tab-upcoming" class="tab-panel hidden space-y-3"></section>
-      <!-- TAB 4: CLOSING / RECENT -->
-      <section id="tab-closing" class="tab-panel hidden space-y-3"></section>
-      <!-- TAB 5: TRACKED STOCKS -->
-      <section id="tab-stocks" class="tab-panel hidden space-y-3"></section>
-
-    </main>
-
-    <!-- Bottom Fixed Important Live Update Bar -->
-    <footer class="fixed bottom-0 inset-x-0 z-40 bg-[#040d21]/98 border-t-2 border-amber-400/60 backdrop-blur">
-      <div class="max-w-7xl mx-auto px-3 py-2 flex items-center gap-2.5">
-        <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-black tracking-wider uppercase">
-          ● LIVE UPDATE
-        </span>
-        <div class="marquee-wrap flex-1 text-xs text-amber-100 font-medium">
-          <div id="liveTickerText" class="marquee-track">
-            Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%) · Cipla ₹1,584.00 (+4.18%) · SBI ₹1,107.00 (+2.23%) · Hindalco ₹935.95 (+2.38%) · Trent ₹3,195.90 (-0.78%) · Anjali Labtech IPO: ₹512–539, Last Apply 22 Dec 2026, GMP ₹275–₹303 (unverified).
-          </div>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Live Feed JSON Modal -->
-  <div id="feedModal" class="fixed inset-0 z-50 hidden bg-black/75 p-3 items-center justify-center">
-    <div class="gold-card rounded-2xl max-w-xl w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h2 class="text-base font-bold text-white">Live Feed JSON</h2>
-          <p id="syncStatusText" class="text-xs text-slate-400">Auto-sync source: ./market-feed.json</p>
-        </div>
-        <button onclick="closeFeedModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs">Close</button>
-      </div>
-      <div class="space-y-1.5">
-        <label class="text-xs text-amber-200">JSON Endpoint URL (optional)</label>
-        <input id="feedUrlInput" type="url" placeholder="./market-feed.json"
-          class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100" />
-      </div>
-      <div class="space-y-1.5">
-        <label class="text-xs text-amber-200">Paste JSON Snapshot</label>
-        <textarea id="feedJsonInput" rows="8" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-slate-100"></textarea>
-      </div>
-      <div class="flex gap-2 flex-wrap">
-        <button onclick="applyJsonFeed()" class="px-4 py-2 rounded-xl gold-tab text-xs font-bold">Apply Feed</button>
-        <button onclick="fetchUrlFeed()" class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold">Fetch URL</button>
-        <button onclick="clearFeed()" class="px-4 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-semibold">Reset Default</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Detail Modal -->
-  <div id="modal" class="fixed inset-0 z-50 hidden bg-black/75 p-3 items-center justify-center">
-    <div class="gold-card rounded-2xl max-w-lg w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h2 id="mTitle" class="text-lg font-bold text-white flex items-center gap-2 flex-wrap"></h2>
-          <p id="mSub" class="text-xs text-amber-200/80"></p>
-        </div>
-        <button onclick="closeModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-200">Close</button>
-      </div>
-      <p id="mVerdict" class="text-sm bg-slate-950/90 border border-slate-800 rounded-xl p-3 text-slate-200"></p>
-      <div id="mPoints" class="text-xs text-slate-300 space-y-1"></div>
-    </div>
-  </div>
+    <section class="card">
+      <div class="muted">IPO GMP</div>
+      <div id="ipo-gmp"></div>
+    </section>
+  </main>
 
   <script>
-    const APP_PASSWORD = "Crewpl@1479";
-    const AUTH_KEY = "ipo_pulse_unlocked_v20";
-    const FEED_KEY = "ipo_pulse_feed_v20";
-    const AUTO_FEED_URL = "./market-feed.json";
+    const PASS = "Crewpl@1479";
 
-    const DEFAULT_FEED = {
-      asOf: "18 Dec 2026 Close",
-      indices: {
-        nifty: 25728.55, niftyChg: 68.30, niftyPct: 0.27,
-        sensex: 83654.40, sensexChg: 67.85, sensexPct: 0.08,
-        trent: 3195.90, trentChg: -25.10, trentPct: -0.78
-      },
-      stocks: [
-        { id: "cipla", name: "Cipla", price: 1584.00, chg: 4.18, signal: "BUY", asOf: "18 Dec 2026", note: "18 Dec momentum gainer (NSE 15:30 ₹1,584.00; verify live depth on broker terminal)." },
-        { id: "sbi", name: "SBI", price: 1107.00, chg: 2.23, signal: "BUY", asOf: "18 Dec 2026", note: "PSU bank strength (NSE 15:30 ₹1,107.00; verify live depth on broker terminal)." },
-        { id: "hindalco", name: "Hindalco", price: 935.95, chg: 2.38, signal: "BUY", asOf: "18 Dec 2026", note: "Metals move (NSE 15:30 ₹935.95; verify live depth on broker terminal)." },
-        { id: "trent", name: "Trent", price: 3195.90, chg: -0.78, signal: "DON'T BUY", asOf: "18 Dec 2026", note: "NSE close ₹3,195.90 (-0.78%, high valuation); price rise not confirmed." },
-        { id: "icici", name: "ICICI Bank", price: null, chg: -1.02, signal: "DON'T BUY", asOf: "18 Dec 2026", note: "Down on session (-1.02%); exact LTP pending broker feed." }
-      ],
-      ipoGmp: {
-        anjali: "₹275–₹303 (unverified)"
-      },
-      updates: [
-        "Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%)",
-        "Cipla ₹1,584.00 (+4.18%) · SBI ₹1,107.00 (+2.23%) · Hindalco ₹935.95 (+2.38%) · Trent ₹3,195.90 (-0.78%)",
-        "Anjali Labtech IPO: ₹512–539, 27 sh (₹14,553), Last Apply 22 Dec 2026, GMP ₹275–₹303 (unverified)"
-      ]
-    };
-
-    const STATE = {
-      activeTab: 'overview',
-      feed: JSON.parse(JSON.stringify(DEFAULT_FEED)),
-      lastSyncAt: null,
-      ipos: [
-        {
-          id: 'anjali', name: 'Anjali Labtech', type: 'MAIN', status: 'OPEN', signal: 'APPLY',
-          priceBand: '₹512–539', issueSize: '₹1,100 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
-          gmp: '₹275–₹303 (unverified)',
-          history: 'Lab-grown diamond & semiconductor substrate manufacturer; 27 shares = ₹14,553.',
-          financials: 'Fresh ₹925 Cr + OFS ₹175 Cr · FY26 PAT ₹200.92 Cr (+37% YoY) · Sub ~2.91x–3.09x',
-          risk: 'Top 10 customer concentration (~65% in Jun 2026 qtr) & unofficial GMP risk.',
-          reason: 'Strong PAT growth & active demand; confirm final QIB subscription before cutoff.'
-        },
-        {
-          id: 'apar', name: 'Apar Advertisers', type: 'SME', status: 'OPEN', signal: 'WAIT',
-          priceBand: '₹71–75', issueSize: '₹18.80 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
-          gmp: 'Feed pending',
-          history: 'Outdoor/advertising services SME.',
-          financials: 'Issue ₹18.80 Cr · RHP financials pending feed',
-          risk: 'SME liquidity & pending live GMP feed.',
-          reason: 'WAIT until audited RHP & subscription numbers are verified.'
-        },
-        {
-          id: 'ndr', name: 'NDR InvIT Trust', type: 'MAIN', status: 'OPEN', signal: 'WAIT',
-          priceBand: '₹144–145', issueSize: '₹450 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '31 Dec 2026',
-          gmp: 'Feed pending',
-          history: 'Warehousing/logistics InvIT trust.',
-          financials: 'Issue ₹450 Cr · Verify yield & occupancy in RHP',
-          risk: 'Income-oriented trust; not a quick listing-pop play.',
-          reason: 'WAIT — verify distribution yield & leverage.'
-        },
-        {
-          id: 'carlsberg', name: 'Carlsberg India', type: 'MAIN', status: 'OPEN', signal: 'WAIT',
-          priceBand: '₹404–425', issueSize: '₹3,672.80 Cr', dates: '17–21 Dec', lastApply: '21 Dec 2026', listing: '24 Dec 2026',
-          gmp: 'Feed pending',
-          history: 'Brewing & beverage brand.',
-          financials: 'Issue ₹3,672.80 Cr · Check fresh vs OFS split',
-          risk: 'Large supply & regulatory/excise overhang.',
-          reason: 'WAIT — check institutional demand before bidding.'
-        },
-        {
-          id: 'svatantra', name: 'Svatantra Microfin', type: 'MAIN', status: 'CLOSING', signal: 'WAIT',
-          priceBand: '₹104–110', issueSize: '₹2,115 Cr', dates: '16–18 Dec', lastApply: '18 Dec 2026', listing: '23 Dec 2026',
-          gmp: '₹6 (15 Dec)',
-          history: 'Microfinance institution.',
-          financials: 'Issue ₹2,115 Cr · Closing 18 Dec 2026',
-          risk: 'MFI credit cycle & stale GMP.',
-          reason: 'WAIT — verify final cutoff & asset quality.'
-        },
-        {
-          id: 'sillverton', name: 'Sillverton Industries', type: 'MAIN', status: 'CLOSING', signal: "DON'T APPLY",
-          priceBand: '₹68–72', issueSize: '₹425 Cr', dates: '16–18 Dec', lastApply: '18 Dec 2026', listing: '23 Dec 2026',
-          gmp: 'No GMP feed',
-          history: 'Industrial manufacturing issue.',
-          financials: 'Issue ₹425 Cr · Closing 18 Dec 2026',
-          risk: 'No verified GMP/demand feed at close.',
-          reason: "DON'T APPLY — insufficient verified demand confirmation."
-        }
-      ]
-    };
-
-    function boardBadge(type) {
-      return type === 'SME'
-        ? `<span class="ml-1.5 inline-block px-1.5 py-0.5 rounded bg-violet-500/20 border border-violet-400/40 text-violet-300 text-[9px] font-bold tracking-wider align-middle">SME</span>`
-        : `<span class="ml-1.5 inline-block px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[9px] font-bold tracking-wider align-middle">MAIN</span>`;
-    }
-    function signalBadge(sig) {
-      if (sig === 'APPLY' || sig === 'BUY') return 'bg-emerald-500 text-slate-950';
-      if (sig === 'WAIT') return 'bg-amber-400 text-slate-950';
-      return 'bg-rose-500 text-white';
-    }
-    function statusBadge(st) {
-      if (st === 'OPEN') return 'bg-emerald-500/20 border border-emerald-500/40 text-emerald-300';
-      if (st === 'CLOSING') return 'bg-amber-400/20 border border-amber-400/40 text-amber-200';
-      return 'bg-sky-500/20 border border-sky-400/40 text-sky-300';
-    }
-    function togglePw() {
-      const inp = document.getElementById('pwInput');
-      const btn = document.getElementById('pwToggle');
-      const isPw = inp.type === 'password';
-      inp.type = isPw ? 'text' : 'password';
-      btn.textContent = isPw ? 'Hide' : 'Show';
-    }
-    function unlockApp(e) {
-      e.preventDefault();
-      const val = document.getElementById('pwInput').value;
-      const err = document.getElementById('pwError');
-      if (val === APP_PASSWORD) {
-        err.classList.add('hidden');
-        sessionStorage.setItem(AUTH_KEY, '1');
-        showApp();
-      } else {
-        err.classList.remove('hidden');
-      }
-    }
-    function showApp() {
-      document.getElementById('lockScreen').classList.add('hidden');
-      document.getElementById('appShell').classList.remove('hidden');
-      loadSavedFeed();
-      syncClockOnly();
-      renderAll();
-      autoSyncFeed(false);
-      setInterval(() => autoSyncFeed(false), 5 * 60 * 1000);
-      setInterval(syncClockOnly, 1000);
-    }
-    function lockApp() {
-      sessionStorage.removeItem(AUTH_KEY);
-      document.getElementById('pwInput').value = '';
-      document.getElementById('pwError').classList.add('hidden');
-      document.getElementById('appShell').classList.add('hidden');
-      document.getElementById('lockScreen').classList.remove('hidden');
-    }
-    function getIstParts() {
-      const now = new Date();
-      const parts = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-      }).formatToParts(now);
-      const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
-      const mins = Number(map.hour) * 60 + Number(map.minute);
-      const isWeekday = !['Sat', 'Sun'].includes(map.weekday);
-      const isOpen = isWeekday && mins >= (9 * 60 + 15) && mins <= (15 * 60 + 30);
-      return { timeStr: `${map.hour}:${map.minute}:${map.second}`, isOpen };
-    }
-    function syncClockOnly() {
-      const { timeStr, isOpen } = getIstParts();
-      setText('istClock', timeStr);
-      const label = isOpen ? 'OPEN' : 'CLOSED';
-      setText('headerSession', label);
-      const hdr = document.getElementById('headerSession');
-      if (hdr) hdr.className = `font-semibold ${isOpen ? 'text-emerald-400' : 'text-rose-400'}`;
-      const badge = document.getElementById('marketBadge');
-      if (badge) {
-        badge.textContent = label;
-        badge.className = isOpen
-          ? 'inline-block w-full text-center py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-xs tracking-wider'
-          : 'inline-block w-full text-center py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-black text-xs tracking-wider';
-      }
-    }
-    function setText(id, val) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val;
-    }
-    function applyFeedData(data, sourceLabel) {
-      if (!data || typeof data !== 'object') return;
-      STATE.feed = { ...DEFAULT_FEED, ...data };
-      if (data.ipoGmp && typeof data.ipoGmp === 'object') {
-        STATE.ipos = STATE.ipos.map(ipo => data.ipoGmp[ipo.id] ? { ...ipo, gmp: data.ipoGmp[ipo.id] } : ipo);
-      }
-      STATE.lastSyncAt = sourceLabel || new Date().toLocaleTimeString('en-IN');
-      localStorage.setItem(FEED_KEY, JSON.stringify(STATE.feed));
-      const ta = document.getElementById('feedJsonInput');
-      if (ta) ta.value = JSON.stringify(STATE.feed, null, 2);
-      setText('syncStatusText', `Synced (${STATE.lastSyncAt}) · asOf: ${STATE.feed.asOf || '—'}`);
-      renderAll();
-    }
-    async function autoSyncFeed(manual) {
-      const customUrl = (document.getElementById('feedUrlInput')?.value || '').trim();
-      const target = customUrl || AUTO_FEED_URL;
+    async function loadFeed() {
+      const el = document.getElementById("last-updated");
       try {
-        const res = await fetch(`${target}${target.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const res = await fetch(`./market-feed.json?t=${Date.now()}`, { cache: "no-store" });
         const data = await res.json();
-        applyFeedData(data, 'auto-sync');
-        if (manual) alert('Synced latest market-feed.json!');
-      } catch (e) {
-        if (manual) alert('Auto-sync fallback active: ' + e.message);
-      }
-    }
-    function loadSavedFeed() {
-      try {
-        const raw = localStorage.getItem(FEED_KEY);
-        if (raw) STATE.feed = JSON.parse(raw);
-      } catch (_) {}
-      document.getElementById('feedJsonInput').value = JSON.stringify(STATE.feed, null, 2);
-      document.getElementById('feedUrlInput').value = AUTO_FEED_URL;
-    }
-    function openFeedModal() { const m = document.getElementById('feedModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-    function closeFeedModal() { const m = document.getElementById('feedModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function applyJsonFeed() {
-      const txt = document.getElementById('feedJsonInput').value.trim();
-      if (!txt) return;
-      try { applyFeedData(JSON.parse(txt), 'manual-json'); closeFeedModal(); }
-      catch (e) { alert('Invalid JSON: ' + e.message); }
-    }
-    async function fetchUrlFeed() {
-      const url = document.getElementById('feedUrlInput').value.trim() || AUTO_FEED_URL;
-      try {
-        const res = await fetch(`${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        applyFeedData(await res.json(), 'url-fetch');
-        closeFeedModal();
-      } catch (e) { alert('Feed fetch failed: ' + e.message); }
-    }
-    function clearFeed() {
-      STATE.feed = JSON.parse(JSON.stringify(DEFAULT_FEED));
-      localStorage.removeItem(FEED_KEY);
-      document.getElementById('feedJsonInput').value = JSON.stringify(STATE.feed, null, 2);
-      closeFeedModal();
-      renderAll();
-    }
-    function switchTab(t) {
-      STATE.activeTab = t;
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        b.className = `tab-btn px-3 py-1.5 text-xs rounded-lg shrink-0 ${b.dataset.tab === t ? 'gold-tab font-bold' : 'bg-slate-800/90 text-slate-200'}`;
-      });
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${t}`));
-    }
-    function renderIndices() {
-      const idx = (STATE.feed && STATE.feed.indices) || DEFAULT_FEED.indices;
-      setText('idx-nifty', Number(idx.nifty).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-      setText('idx-nifty-chg', `▲ +${Number(idx.niftyChg).toFixed(2)} (+${Number(idx.niftyPct).toFixed(2)}%)`);
-      setText('idx-sensex', Number(idx.sensex).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-      setText('idx-sensex-chg', `▲ +${Number(idx.sensexChg).toFixed(2)} (+${Number(idx.sensexPct).toFixed(2)}%)`);
-      const trentChg = Number(idx.trentChg);
-      const trentUp = trentChg >= 0;
-      setText('idx-trent', Number(idx.trent).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-      const tEl = document.getElementById('idx-trent-chg');
-      if (tEl) {
-        tEl.className = `text-xs font-mono mt-0.5 ${trentUp ? 'text-emerald-400' : 'text-rose-400'}`;
-        tEl.textContent = `${trentUp ? '▲ +' : '▼ '}${trentChg.toFixed(2)} (${Number(idx.trentPct).toFixed(2)}%)`;
-      }
-      if (STATE.feed && STATE.feed.asOf) {
-        setText('snapshotLabel', `Snapshot (${STATE.feed.asOf})`);
-        setText('marketDateLabel', STATE.feed.asOf);
-      }
-      const updates = (STATE.feed && Array.isArray(STATE.feed.updates) && STATE.feed.updates.length) ? STATE.feed.updates : DEFAULT_FEED.updates;
-      setText('liveTickerText', updates.join('  •  '));
-    }
-    function renderIpoTracker() {
-      const body = document.getElementById('ipoTrackerBody');
-      body.innerHTML = STATE.ipos.map(i => {
-        const sig = i.signal || "DON'T APPLY";
-        return `
-        <tr onclick="openModal('ipo','${i.id}')" class="cursor-pointer hover:bg-white/5">
-          <td class="py-2.5 pr-2 font-semibold text-slate-100 whitespace-nowrap">${i.name}${boardBadge(i.type)}</td>
-          <td class="py-2.5 px-2 font-mono text-slate-300 whitespace-nowrap">${i.priceBand}</td>
-          <td class="py-2.5 px-2 font-mono text-amber-200 whitespace-nowrap">${i.gmp}</td>
-          <td class="py-2.5 px-2 font-mono text-amber-300 whitespace-nowrap">${i.lastApply}</td>
-          <td class="py-2.5 px-2 text-center"><span class="inline-block px-2 py-0.5 rounded text-[10px] font-black ${signalBadge(sig)}">${sig}</span></td>
-          <td class="py-2.5 pl-2 font-mono text-slate-300 text-right whitespace-nowrap">${i.listing}</td>
-        </tr>`;
-      }).join('');
-    }
-    function fmtPrice(p) {
-      return (typeof p === 'number' && !Number.isNaN(p))
-        ? '₹' + p.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-        : '—';
-    }
-    function fmtChg(c) {
-      if (typeof c !== 'number' || Number.isNaN(c)) return '<span class="text-slate-500">—</span>';
-      const up = c >= 0;
-      return `<span class="${up ? 'text-emerald-400' : 'text-rose-400'}">${up ? '▲ +' : '▼ '}${c.toFixed(2)}%</span>`;
-    }
-    function renderWatchlist() {
-      const list = (STATE.feed && Array.isArray(STATE.feed.stocks) && STATE.feed.stocks.length) ? STATE.feed.stocks : DEFAULT_FEED.stocks;
-      const body = document.getElementById('watchlistBody');
-      body.innerHTML = list.map(s => {
-        const sig = s.signal || "DON'T BUY";
-        return `
-          <tr onclick="openModal('stock','${s.id}')" class="cursor-pointer hover:bg-white/5">
-            <td class="py-2.5 pr-2 font-semibold text-slate-100 whitespace-nowrap">${s.name}</td>
-            <td class="py-2.5 px-2 font-mono text-slate-200 text-right">${fmtPrice(s.price)}</td>
-            <td class="py-2.5 px-2 font-mono text-right">${fmtChg(s.chg)}</td>
-            <td class="py-2.5 pl-2 text-right"><span class="inline-block px-2 py-0.5 rounded text-[10px] font-black ${signalBadge(sig)}">${sig}</span></td>
-          </tr>`;
-      }).join('');
-    }
-    function ipoCardsHTML(list) {
-      return `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${list.map(i => {
-        const sig = i.signal || "DON'T APPLY";
-        return `
-        <div onclick="openModal('ipo','${i.id}')" class="cursor-pointer blue-card rounded-2xl p-4 space-y-1.5">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <h3 class="font-semibold text-sm text-white">${i.name}${boardBadge(i.type)}</h3>
-            <div class="flex items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded text-[10px] font-black ${signalBadge(sig)}">${sig}</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${statusBadge(i.status)}">${i.status}</span>
-            </div>
+
+        if (data.asOf) el.textContent = `Last updated: ${data.asOf}`;
+
+        const idx = data.indices || {};
+        document.getElementById("indices").innerHTML = `
+          <div class="card"><strong>Nifty 50</strong><div>${idx.nifty ?? "-"} (${idx.niftyPct ?? 0}%)</div></div>
+          <div class="card"><strong>Sensex</strong><div>${idx.sensex ?? "-"} (${idx.sensexPct ?? 0}%)</div></div>
+          <div class="card"><strong>Trent</strong><div>${idx.trent ?? "-"} (${idx.trentPct ?? 0}%)</div></div>
+        `;
+
+        const stocks = Array.isArray(data.stocks) ? data.stocks : [];
+        document.getElementById("stocks").innerHTML = stocks.map(s => `
+          <div class="card">
+            <strong>${s.name}</strong>
+            <div>₹${s.price ?? "-"} (${s.chg ?? 0}%)</div>
+            <div class="muted">${s.signal || ""}</div>
           </div>
-          <p class="text-xs text-slate-300">${i.priceBand} · Issue: ${i.issueSize}</p>
-          <p class="text-xs font-mono text-amber-200">GMP: ${i.gmp}</p>
-          <p class="text-[11px] font-mono text-amber-300">Last Apply: ${i.lastApply} · Listing: ${i.listing}</p>
-        </div>`;
-      }).join('')}</div>`;
-    }
-    function renderOpenIpos() {
-      const list = STATE.ipos.filter(i => i.status === 'OPEN');
-      document.getElementById('tab-open').innerHTML = `<div class="gold-card rounded-2xl p-4"><div class="text-xs text-emerald-300 font-semibold">● OPEN WINDOW · 18 DEC 2026</div><h2 class="text-lg font-bold mt-0.5 text-white">Currently Open IPOs (${list.length})</h2></div>` + ipoCardsHTML(list);
-    }
-    function renderUpcomingIpos() {
-      const list = STATE.ipos.filter(i => i.status === 'UPCOMING');
-      document.getElementById('tab-upcoming').innerHTML = `<div class="gold-card rounded-2xl p-4"><div class="text-xs text-sky-300 font-semibold">SCHEDULED</div><h2 class="text-lg font-bold mt-0.5 text-white">Upcoming IPOs (${list.length})</h2></div>` + ipoCardsHTML(list);
-    }
-    function renderClosingIpos() {
-      const list = STATE.ipos.filter(i => i.status === 'CLOSING');
-      document.getElementById('tab-closing').innerHTML = `<div class="gold-card rounded-2xl p-4"><div class="text-xs text-amber-300 font-semibold">CLOSING 18 DEC 2026</div><h2 class="text-lg font-bold mt-0.5 text-white">Closing IPOs (${list.length})</h2></div>` + ipoCardsHTML(list);
-    }
-    function renderStocks() {
-      const list = (STATE.feed && Array.isArray(STATE.feed.stocks) && STATE.feed.stocks.length) ? STATE.feed.stocks : DEFAULT_FEED.stocks;
-      document.getElementById('tab-stocks').innerHTML = `
-        <div class="gold-card rounded-2xl p-4"><div class="text-xs text-amber-300 font-semibold">VERIFIED SNAPSHOT · WATCHLIST SIGNALS</div><h2 class="text-lg font-bold mt-0.5 text-white">Tracked Stocks (${list.length})</h2></div>
-        <div class="grid sm:grid-cols-2 gap-3">${list.map(s => {
-          const sig = s.signal || "DON'T BUY";
-          return `
-            <div onclick="openModal('stock','${s.id}')" class="cursor-pointer blue-card rounded-2xl p-4 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2"><h3 class="font-semibold text-sm text-white">${s.name}</h3><span class="px-2 py-0.5 rounded text-[10px] font-black ${signalBadge(sig)}">${sig}</span></div>
-                <span class="text-sm font-mono font-bold text-white">${fmtPrice(s.price)}</span>
-              </div>
-              <p class="text-xs font-mono">${fmtChg(s.chg)} <span class="text-slate-400">· ${s.asOf}</span></p>
-              <p class="text-xs text-slate-300">${s.note}</p>
-            </div>`;
-        }).join('')}</div>`;
-    }
-    function openModal(type, id) {
-      if (type === 'ipo') {
-        const item = STATE.ipos.find(i => i.id === id);
-        const sig = item.signal || "DON'T APPLY";
-        document.getElementById('mTitle').innerHTML = `${item.name}${boardBadge(item.type)} <span class="px-2 py-0.5 rounded text-[10px] font-black ${signalBadge(sig)}">${sig}</span>`;
-        setText('mSub', `${item.status} · ${item.dates} · Last Apply: ${item.lastApply} · Listing: ${item.listing}`);
-        setText('mVerdict', `Decision Reason: ${item.reason}`);
-        document.getElementById('mPoints').innerHTML = `
-          <div><strong>Price Band:</strong> ${item.priceBand} · <strong>Issue Size:</strong> ${item.issueSize} · <strong>GMP:</strong> ${item.gmp}</div>
-          <div class="pt-1"><strong>History / Business:</strong> ${item.history}</div>
-          <div><strong>Financials / Issue:</strong> ${item.financials}</div>
-          <div class="text-rose-300"><strong>Key Risk:</strong> ${item.risk}</div>`;
-      } else {
-        const list = (STATE.feed && Array.isArray(STATE.feed.stocks) && STATE.feed.stocks.length) ? STATE.feed.stocks : DEFAULT_FEED.stocks;
-        const item = list.find(s => s.id === id);
-        const sig = item.signal || "DON'T BUY";
-        document.getElementById('mTitle').innerHTML = `${item.name} <span class="px-2 py-0.5 rounded text-[10px] font-black ${signalBadge(sig)}">${sig}</span>`;
-        setText('mSub', `As of ${item.asOf}`);
-        setText('mVerdict', item.note);
-        document.getElementById('mPoints').innerHTML = `<div><strong>Close Price:</strong> ${fmtPrice(item.price)} (${typeof item.chg === 'number' ? item.chg.toFixed(2) + '%' : '—'})</div>`;
+        `).join("");
+
+        const gmp = data.ipoGmp || {};
+        document.getElementById("ipo-gmp").textContent = JSON.stringify(gmp);
+      } catch (err) {
+        el.textContent = "Last updated: failed to load feed";
       }
-      const m = document.getElementById('modal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
-    function closeModal() { const m = document.getElementById('modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function renderAll() {
-      renderIndices(); renderIpoTracker(); renderWatchlist(); renderOpenIpos(); renderUpcomingIpos(); renderClosingIpos(); renderStocks();
-    }
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-    if (sessionStorage.getItem(AUTH_KEY) === '1') showApp();
+
+    document.getElementById("sync-btn").addEventListener("click", async () => {
+      const entered = prompt("Enter dashboard password:");
+      if (entered !== PASS) return alert("Wrong password");
+      await loadFeed();
+    });
+
+    loadFeed();
   </script>
 </body>
 </html>
