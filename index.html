@@ -46,7 +46,6 @@
 </head>
 <body class="font-sans antialiased">
 
-  <!-- Password Lock Screen -->
   <div id="lockScreen" class="fixed inset-0 z-50 bg-[#030a18] flex items-center justify-center p-4">
     <div class="w-full max-w-sm gold-card rounded-2xl p-6 space-y-4">
       <div class="text-center space-y-1">
@@ -70,10 +69,7 @@
     </div>
   </div>
 
-  <!-- Main App -->
   <div id="appShell" class="hidden pb-16">
-
-    <!-- Top Terminal Banner -->
     <header class="sticky top-0 z-30 bg-[#040d21]/95 backdrop-blur border-b border-amber-400/20">
       <div class="max-w-7xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-3 min-w-0">
@@ -99,7 +95,6 @@
           <button onclick="lockApp()" class="px-2.5 py-1 text-xs rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">Lock</button>
         </div>
       </div>
-      <!-- Nav Tabs -->
       <div class="max-w-7xl mx-auto px-3 pb-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
         <button data-tab="overview" class="tab-btn px-3 py-1.5 text-xs rounded-lg gold-tab font-bold shrink-0">📊 Market Overview</button>
         <button data-tab="open" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🟢 Live Open IPOs</button>
@@ -110,8 +105,6 @@
     </header>
 
     <main class="max-w-7xl mx-auto px-3 py-4 space-y-4">
-
-      <!-- TAB 1: MARKET OVERVIEW -->
       <section id="tab-overview" class="tab-panel space-y-4">
         <div>
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-t-xl gold-tab text-xs font-bold">
@@ -139,9 +132,7 @@
               <div class="text-xs text-slate-400 mt-0.5">Mainboard + SME</div>
             </div>
             <div class="gold-card rounded-2xl p-3.5 col-span-2 md:col-span-1 flex flex-col justify-between">
-              <div class="flex items-center gap-1.5 text-xs text-amber-200 font-medium">
-                <span>🕒</span> NSE/BSE Status
-              </div>
+              <div class="flex items-center gap-1.5 text-xs text-amber-200 font-medium"><span>🕒</span> NSE/BSE Status</div>
               <div class="mt-1.5">
                 <span id="marketBadge" class="inline-block w-full text-center py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-black text-xs tracking-wider">CLOSED</span>
               </div>
@@ -150,7 +141,6 @@
           </div>
         </div>
 
-        <!-- Full-Width IPO Tracker -->
         <div class="blue-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
@@ -175,13 +165,10 @@
           </div>
         </div>
 
-        <!-- Bottom Row: Tracked Stocks + Important Live Updates -->
         <div class="grid lg:grid-cols-12 gap-4">
           <div class="lg:col-span-6 blue-card rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5">
-                <span class="text-amber-300">★</span> Tracked Stock Snapshot
-              </h2>
+              <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5"><span class="text-amber-300">★</span> Tracked Stock Snapshot</h2>
               <button onclick="switchTab('stocks')" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">Details →</button>
             </div>
             <div class="overflow-x-auto">
@@ -201,9 +188,7 @@
 
           <div class="lg:col-span-6 gold-card rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div class="space-y-2.5">
-              <h2 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-1.5">
-                <span>⚡</span> Important Live Updates
-              </h2>
+              <h2 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-1.5"><span>⚡</span> Important Live Updates</h2>
               <ul id="updatesList" class="space-y-2 text-xs text-slate-200 leading-relaxed">
                 <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Anjali Labtech IPO</strong> (₹512–539, 27 sh = ₹14,553, ₹1,100 Cr): FY26 PAT ₹200.92 Cr (+37% YoY); Sub ~2.91x–3.09x; GMP ₹275–₹303 (unverified).</li>
                 <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>18 Dec Gainers:</strong> Cipla (₹1,584.00 / +4.18%), SBI (₹1,107.00 / +2.23%), Hindalco (₹935.95 / +2.38%).</li>
@@ -218,23 +203,15 @@
         </div>
       </section>
 
-      <!-- TAB 2: LIVE OPEN IPOs -->
       <section id="tab-open" class="tab-panel hidden space-y-3"></section>
-      <!-- TAB 3: UPCOMING IPOs -->
       <section id="tab-upcoming" class="tab-panel hidden space-y-3"></section>
-      <!-- TAB 4: CLOSING / RECENT -->
       <section id="tab-closing" class="tab-panel hidden space-y-3"></section>
-      <!-- TAB 5: TRACKED STOCKS -->
       <section id="tab-stocks" class="tab-panel hidden space-y-3"></section>
-
     </main>
 
-    <!-- Bottom Fixed Important Live Update Bar -->
     <footer class="fixed bottom-0 inset-x-0 z-40 bg-[#040d21]/98 border-t-2 border-amber-400/60 backdrop-blur">
       <div class="max-w-7xl mx-auto px-3 py-2 flex items-center gap-2.5">
-        <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-black tracking-wider uppercase">
-          ● LIVE UPDATE
-        </span>
+        <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-black tracking-wider uppercase">● LIVE UPDATE</span>
         <div class="marquee-wrap flex-1 text-xs text-amber-100 font-medium">
           <div id="liveTickerText" class="marquee-track">
             Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%) · Cipla ₹1,584.00 (+4.18%) · SBI ₹1,107.00 (+2.23%) · Hindalco ₹935.95 (+2.38%) · Trent ₹3,195.90 (-0.78%) · Anjali Labtech IPO: ₹512–539, Last Apply 22 Dec 2026, GMP ₹275–₹303 (unverified).
@@ -244,7 +221,6 @@
     </footer>
   </div>
 
-  <!-- Live Feed JSON Modal -->
   <div id="feedModal" class="fixed inset-0 z-50 hidden bg-black/75 p-3 items-center justify-center">
     <div class="gold-card rounded-2xl max-w-xl w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
@@ -256,8 +232,7 @@
       </div>
       <div class="space-y-1.5">
         <label class="text-xs text-amber-200">JSON Endpoint URL (optional)</label>
-        <input id="feedUrlInput" type="url" placeholder="./market-feed.json"
-          class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100" />
+        <input id="feedUrlInput" type="url" placeholder="./market-feed.json" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100" />
       </div>
       <div class="space-y-1.5">
         <label class="text-xs text-amber-200">Paste JSON Snapshot</label>
@@ -271,7 +246,6 @@
     </div>
   </div>
 
-  <!-- Detail Modal -->
   <div id="modal" class="fixed inset-0 z-50 hidden bg-black/75 p-3 items-center justify-center">
     <div class="gold-card rounded-2xl max-w-lg w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
@@ -291,6 +265,7 @@
     const AUTH_KEY = "ipo_pulse_unlocked_v20";
     const FEED_KEY = "ipo_pulse_feed_v20";
     const AUTO_FEED_URL = "./market-feed.json";
+    let MEMORY_UNLOCKED = false;
 
     const DEFAULT_FEED = {
       asOf: "18 Dec 2026 Close",
@@ -300,15 +275,13 @@
         trent: 3195.90, trentChg: -25.10, trentPct: -0.78
       },
       stocks: [
-        { id: "cipla", name: "Cipla", price: 1584.00, chg: 4.18, signal: "BUY", asOf: "18 Dec 2026", note: "18 Dec momentum gainer (NSE 15:30 ₹1,584.00; verify live depth on broker terminal)." },
-        { id: "sbi", name: "SBI", price: 1107.00, chg: 2.23, signal: "BUY", asOf: "18 Dec 2026", note: "PSU bank strength (NSE 15:30 ₹1,107.00; verify live depth on broker terminal)." },
-        { id: "hindalco", name: "Hindalco", price: 935.95, chg: 2.38, signal: "BUY", asOf: "18 Dec 2026", note: "Metals move (NSE 15:30 ₹935.95; verify live depth on broker terminal)." },
-        { id: "trent", name: "Trent", price: 3195.90, chg: -0.78, signal: "DON'T BUY", asOf: "18 Dec 2026", note: "NSE close ₹3,195.90 (-0.78%, high valuation); price rise not confirmed." },
-        { id: "icici", name: "ICICI Bank", price: null, chg: -1.02, signal: "DON'T BUY", asOf: "18 Dec 2026", note: "Down on session (-1.02%); exact LTP pending broker feed." }
+        { id: "cipla", name: "Cipla", price: 1584.00, chg: 4.18, signal: "BUY", asOf: "18 Dec 2026", note: "18 Dec momentum gainer (NSE 15:30 ₹1,584.00)." },
+        { id: "sbi", name: "SBI", price: 1107.00, chg: 2.23, signal: "BUY", asOf: "18 Dec 2026", note: "PSU bank strength (NSE 15:30 ₹1,107.00)." },
+        { id: "hindalco", name: "Hindalco", price: 935.95, chg: 2.38, signal: "BUY", asOf: "18 Dec 2026", note: "Metals move (NSE 15:30 ₹935.95)." },
+        { id: "trent", name: "Trent", price: 3195.90, chg: -0.78, signal: "DON'T BUY", asOf: "18 Dec 2026", note: "NSE close ₹3,195.90 (-0.78%)." },
+        { id: "icici", name: "ICICI Bank", price: null, chg: -1.02, signal: "DON'T BUY", asOf: "18 Dec 2026", note: "Down on session (-1.02%)." }
       ],
-      ipoGmp: {
-        anjali: "₹275–₹303 (unverified)"
-      },
+      ipoGmp: { anjali: "₹275–₹303 (unverified)" },
       updates: [
         "Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%)",
         "Cipla ₹1,584.00 (+4.18%) · SBI ₹1,107.00 (+2.23%) · Hindalco ₹935.95 (+2.38%) · Trent ₹3,195.90 (-0.78%)",
@@ -319,180 +292,15 @@
     const STATE = {
       activeTab: 'overview',
       feed: JSON.parse(JSON.stringify(DEFAULT_FEED)),
-      lastSyncAt: null,
       ipos: [
         {
           id: 'anjali', name: 'Anjali Labtech', type: 'MAIN', status: 'OPEN', signal: 'APPLY',
           priceBand: '₹512–539', issueSize: '₹1,100 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
           gmp: '₹275–₹303 (unverified)',
           history: 'Lab-grown diamond & semiconductor substrate manufacturer; 27 shares = ₹14,553.',
-          financials: 'Fresh ₹925 Cr + OFS ₹175 Cr · FY26 PAT ₹200.92 Cr (+37% YoY) · Sub ~2.91x–3.09x',
-          risk: 'Top 10 customer concentration (~65% in Jun 2026 qtr) & unofficial GMP risk.',
-          reason: 'Strong PAT growth & active demand; confirm final QIB subscription before cutoff.'
-        },
-        {
-          id: 'apar', name: 'Apar Advertisers', type: 'SME', status: 'OPEN', signal: 'WAIT',
-          priceBand: '₹71–75', issueSize: '₹18.80 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
-          gmp: 'Feed pending',
-          history: 'Outd id="ipoTrackerBody" class="divide-y divide-slate-800/70"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Bottom Row: Tracked Stocks + Important Live Updates -->
-        <div class="grid lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-6 blue-card rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5">
-                <span class="text-amber-300">★</span> Tracked Stock Snapshot
-              </h2>
-              <button onclick="switchTab('stocks')" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">Details →</button>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="text-slate-400 border-b border-slate-800">
-                  <tr>
-                    <th class="py-2 pr-2">Symbol</th>
-                    <th class="py-2 px-2 text-right">Price (₹)</th>
-                    <th class="py-2 px-2 text-right">Chg %</th>
-                    <th class="py-2 pl-2 text-right">Signal</th>
-                  </tr>
-                </thead>
-                <tbody id="watchlistBody" class="divide-y divide-slate-800/70"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 gold-card rounded-2xl p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-2.5">
-              <h2 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-1.5">
-                <span>⚡</span> Important Live Updates
-              </h2>
-              <ul id="updatesList" class="space-y-2 text-xs text-slate-200 leading-relaxed">
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Anjali Labtech IPO</strong> (₹512–539, 27 sh = ₹14,553, ₹1,100 Cr): FY26 PAT ₹200.92 Cr (+37% YoY); Sub ~2.91x–3.09x; GMP ₹275–₹303 (unverified).</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>18 Dec Gainers:</strong> Cipla (₹1,584.00 / +4.18%), SBI (₹1,107.00 / +2.23%), Hindalco (₹935.95 / +2.38%).</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>18 Dec Laggards:</strong> Trent (₹3,195.90 / -0.78%), ICICI Bank (-1.02%, LTP feed pending).</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Auto-Sync:</strong> Pulls <code>./market-feed.json</code> from GitHub repo automatically every 5 minutes.</li>
-              </ul>
-            </div>
-            <div class="rounded-xl border border-amber-400/40 bg-amber-400/10 px-3 py-2 text-center text-xs font-semibold italic text-amber-200">
-              Auto-syncs ./market-feed.json · Verify live broker depth, RHP &amp; cutoff before orders.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: LIVE OPEN IPOs -->
-      <section id="tab-open" class="tab-panel hidden space-y-3"></section>
-      <!-- TAB 3: UPCOMING IPOs -->
-      <section id="tab-upcoming" class="tab-panel hidden space-y-3"></section>
-      <!-- TAB 4: CLOSING / RECENT -->
-      <section id="tab-closing" class="tab-panel hidden space-y-3"></section>
-      <!-- TAB 5: TRACKED STOCKS -->
-      <section id="tab-stocks" class="tab-panel hidden space-y-3"></section>
-
-    </main>
-
-    <!-- Bottom Fixed Important Live Update Bar -->
-    <footer class="fixed bottom-0 inset-x-0 z-40 bg-[#040d21]/98 border-t-2 border-amber-400/60 backdrop-blur">
-      <div class="max-w-7xl mx-auto px-3 py-2 flex items-center gap-2.5">
-        <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-black tracking-wider uppercase">
-          ● LIVE UPDATE
-        </span>
-        <div class="marquee-wrap flex-1 text-xs text-amber-100 font-medium">
-          <div id="liveTickerText" class="marquee-track">
-            Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%) · Cipla ₹1,584.00 (+4.18%) · SBI ₹1,107.00 (+2.23%) · Hindalco ₹935.95 (+2.38%) · Trent ₹3,195.90 (-0.78%) · Anjali Labtech IPO: ₹512–539, Last Apply 22 Dec 2026, GMP ₹275–₹303 (unverified).
-          </div>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Live Feed JSON Modal -->
-  <div id="feedModal" class="fixed inset-0 z-50 hidden bg-black/75 p-3 items-center justify-center">
-    <div class="gold-card rounded-2xl max-w-xl w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h2 class="text-base font-bold text-white">Live Feed JSON</h2>
-          <p id="syncStatusText" class="text-xs text-slate-400">Auto-sync source: ./market-feed.json</p>
-        </div>
-        <button onclick="closeFeedModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs">Close</button>
-      </div>
-      <div class="space-y-1.5">
-        <label class="text-xs text-amber-200">JSON Endpoint URL (optional)</label>
-        <input id="feedUrlInput" type="url" placeholder="./market-feed.json"
-          class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100" />
-      </div>
-      <div class="space-y-1.5">
-        <label class="text-xs text-amber-200">Paste JSON Snapshot</label>
-        <textarea id="feedJsonInput" rows="8" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-slate-100"></textarea>
-      </div>
-      <div class="flex gap-2 flex-wrap">
-        <button onclick="applyJsonFeed()" class="px-4 py-2 rounded-xl gold-tab text-xs font-bold">Apply Feed</button>
-        <button onclick="fetchUrlFeed()" class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold">Fetch URL</button>
-        <button onclick="clearFeed()" class="px-4 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-semibold">Reset Default</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Detail Modal -->
-  <div id="modal" class="fixed inset-0 z-50 hidden bg-black/75 p-3 items-center justify-center">
-    <div class="gold-card rounded-2xl max-w-lg w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h2 id="mTitle" class="text-lg font-bold text-white flex items-center gap-2 flex-wrap"></h2>
-          <p id="mSub" class="text-xs text-amber-200/80"></p>
-        </div>
-        <button onclick="closeModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-200">Close</button>
-      </div>
-      <p id="mVerdict" class="text-sm bg-slate-950/90 border border-slate-800 rounded-xl p-3 text-slate-200"></p>
-      <div id="mPoints" class="text-xs text-slate-300 space-y-1"></div>
-    </div>
-  </div>
-
-  <script>
-    const APP_PASSWORD = "Crewpl@1479";
-    const AUTH_KEY = "ipo_pulse_unlocked_v20";
-    const FEED_KEY = "ipo_pulse_feed_v20";
-    const AUTO_FEED_URL = "./market-feed.json";
-
-    const DEFAULT_FEED = {
-      asOf: "18 Dec 2026 Close",
-      indices: {
-        nifty: 25728.55, niftyChg: 68.30, niftyPct: 0.27,
-        sensex: 83654.40, sensexChg: 67.85, sensexPct: 0.08,
-        trent: 3195.90, trentChg: -25.10, trentPct: -0.78
-      },
-      stocks: [
-        { id: "cipla", name: "Cipla", price: 1584.00, chg: 4.18, signal: "BUY", asOf: "18 Dec 2026", note: "18 Dec momentum gainer (NSE 15:30 ₹1,584.00; verify live depth on broker terminal)." },
-        { id: "sbi", name: "SBI", price: 1107.00, chg: 2.23, signal: "BUY", asOf: "18 Dec 2026", note: "PSU bank strength (NSE 15:30 ₹1,107.00; verify live depth on broker terminal)." },
-        { id: "hindalco", name: "Hindalco", price: 935.95, chg: 2.38, signal: "BUY", asOf: "18 Dec 2026", note: "Metals move (NSE 15:30 ₹935.95; verify live depth on broker terminal)." },
-        { id: "trent", name: "Trent", price: 3195.90, chg: -0.78, signal: "DON'T BUY", asOf: "18 Dec 2026", note: "NSE close ₹3,195.90 (-0.78%, high valuation); price rise not confirmed." },
-        { id: "icici", name: "ICICI Bank", price: null, chg: -1.02, signal: "DON'T BUY", asOf: "18 Dec 2026", note: "Down on session (-1.02%); exact LTP pending broker feed." }
-      ],
-      ipoGmp: {
-        anjali: "₹275–₹303 (unverified)"
-      },
-      updates: [
-        "Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%)",
-        "Cipla ₹1,584.00 (+4.18%) · SBI ₹1,107.00 (+2.23%) · Hindalco ₹935.95 (+2.38%) · Trent ₹3,195.90 (-0.78%)",
-        "Anjali Labtech IPO: ₹512–539, 27 sh (₹14,553), Last Apply 22 Dec 2026, GMP ₹275–₹303 (unverified)"
-      ]
-    };
-
-    const STATE = {
-      activeTab: 'overview',
-      feed: JSON.parse(JSON.stringify(DEFAULT_FEED)),
-      lastSyncAt: null,
-      ipos: [
-        {
-          id: 'anjali', name: 'Anjali Labtech', type: 'MAIN', status: 'OPEN', signal: 'APPLY',
-          priceBand: '₹512–539', issueSize: '₹1,100 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
-          gmp: '₹275–₹303 (unverified)',
-          history: 'Lab-grown diamond & semiconductor substrate manufacturer; 27 shares = ₹14,553.',
-          financials: 'Fresh ₹925 Cr + OFS ₹175 Cr · FY26 PAT ₹200.92 Cr (+37% YoY) · Sub ~2.91x–3.09x',
-          risk: 'Top 10 customer concentration (~65% in Jun 2026 qtr) & unofficial GMP risk.',
-          reason: 'Strong PAT growth & active demand; confirm final QIB subscription before cutoff.'
+          financials: 'Fresh ₹925 Cr + OFS ₹175 Cr · FY26 PAT ₹200.92 Cr (+37% YoY)',
+          risk: 'Top 10 customer concentration & unofficial GMP risk.',
+          reason: 'Strong PAT growth; confirm final QIB subscription before cutoff.'
         },
         {
           id: 'apar', name: 'Apar Advertisers', type: 'SME', status: 'OPEN', signal: 'WAIT',
@@ -501,4 +309,21 @@
           history: 'Outdoor/advertising services SME.',
           financials: 'Issue ₹18.80 Cr · RHP financials pending feed',
           risk: 'SME liquidity & pending live GMP feed.',
-          reason: 'WAIT until audited RHP & 
+          reason: 'WAIT until audited RHP & subscription depth confirm demand.'
+        }
+      ]
+    };
+
+    function fmtNum(v, dec = 2) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
+      return Number(v).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fmtChg(chg, pct) {
+      if (chg === null || chg === undefined || Number.isNaN(Number(chg))) return '—';
+      const n = Number(chg);
+      const p = pct === null || pct === undefined || Number.isNaN(Number(pct)) ? '' : ` (${n >= 0 ? '+' : ''}${Number(pct).toFixed(2)}%)`;
+      return `${n >= 0 ? '▲ +' : '▼ '}${fmtNum(n)}${p}`;
+    }
+
+    function updateLastUpdatedBadge(asOfText) 
