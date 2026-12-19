@@ -57,7 +57,7 @@
           </div>
           <div class="min-w-0">
             <h1 class="font-bold text-sm sm:text-lg text-white truncate tracking-wide">Indian Stock Market Dashboard</h1>
-            <p id="headerSub" class="text-[10px] sm:text-xs text-amber-200/80 tracking-[0.18em] uppercase truncate">IPO &amp; Market Tracker · 18 Dec 2026</p>
+            <p id="headerSub" class="text-[10px] sm:text-xs text-amber-200/80 tracking-[0.18em] uppercase truncate">IPO &amp; Market Tracker · 19 Dec 2026</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
@@ -104,7 +104,7 @@
             </div>
             <div class="gold-card rounded-2xl p-3.5">
               <div class="text-xs text-slate-300 font-medium">Open IPOs</div>
-              <div class="text-lg sm:text-xl font-bold font-mono mt-1 text-emerald-300">2</div>
+              <div id="openIpoCount" class="text-lg sm:text-xl font-bold font-mono mt-1 text-emerald-300">2</div>
               <div class="text-xs text-slate-400 mt-0.5">Mainboard + SME</div>
             </div>
             <div class="gold-card rounded-2xl p-3.5 col-span-2 md:col-span-1 flex flex-col justify-between">
@@ -112,7 +112,7 @@
               <div class="mt-1.5">
                 <span id="marketBadge" class="inline-block w-full text-center py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-black text-xs tracking-wider">CLOSED</span>
               </div>
-              <div id="marketDateLabel" class="text-[11px] text-slate-300 mt-1.5 text-center">18 Dec 2026 Close</div>
+              <div id="marketDateLabel" class="text-[11px] text-slate-300 mt-1.5 text-center">Weekend / Market Closed</div>
             </div>
           </div>
         </div>
@@ -166,10 +166,10 @@
             <div class="space-y-2.5">
               <h2 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-1.5"><span>⚡</span> Important Live Updates</h2>
               <ul id="updatesList" class="space-y-2 text-xs text-slate-200 leading-relaxed">
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Anjali Labtech IPO</strong> (₹512–539, 27 sh = ₹14,553, ₹1,100 Cr): FY26 PAT ₹200.92 Cr (+37% YoY); Sub ~2.91x–3.09x; GMP ₹275–₹303 (unverified).</li>
+                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Anjali Labtech IPO</strong> (₹512–539, 27 sh = ₹14,553, ₹1,100 Cr): FY26 PAT ₹200.92 Cr (+37% YoY); GMP ₹275–₹303 (unverified).</li>
                 <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>18 Dec Gainers:</strong> Cipla (₹1,584.00 / +4.18%), SBI (₹1,107.00 / +2.23%), Hindalco (₹935.95 / +2.38%).</li>
                 <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>18 Dec Laggards:</strong> Trent (₹3,195.90 / -0.78%), ICICI Bank (-1.02%, LTP feed pending).</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Auto-Sync:</strong> Pulls <code>./market-feed.json</code> from GitHub repo automatically every 5 minutes.</li>
+                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Auto-Sync:</strong> Pulls <code>./market-feed.json</code> (including <code>ipos</code>) every 5 minutes.</li>
               </ul>
             </div>
             <div class="rounded-xl border border-amber-400/40 bg-amber-400/10 px-3 py-2 text-center text-xs font-semibold italic text-amber-200">
@@ -190,7 +190,7 @@
         <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-black tracking-wider uppercase">● LIVE UPDATE</span>
         <div class="marquee-wrap flex-1 text-xs text-amber-100 font-medium">
           <div id="liveTickerText" class="marquee-track">
-            Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%) · Cipla ₹1,584.00 (+4.18%) · SBI ₹1,107.00 (+2.23%) · Hindalco ₹935.95 (+2.38%) · Trent ₹3,195.90 (-0.78%) · Anjali Labtech IPO: ₹512–539, Last Apply 22 Dec 2026, GMP ₹275–₹303 (unverified).
+            Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%) · Cipla ₹1,584.00 (+4.18%) · SBI ₹1,107.00 (+2.23%) · Hindalco ₹935.95 (+2.38%) · Trent ₹3,195.90 (-0.78%) · Anjali Labtech IPO: ₹512–539, Last Apply 22 Dec 2026.
           </div>
         </div>
       </div>
@@ -237,7 +237,7 @@
   </div>
 
   <script>
-    const FEED_KEY = "ipo_pulse_feed_v25";
+    const FEED_KEY = "ipo_pulse_feed_v26";
     const AUTO_FEED_URL = "./market-feed.json";
 
     const DEFAULT_FEED = {
@@ -258,33 +258,53 @@
       updates: [
         "Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%)",
         "Cipla ₹1,584.00 (+4.18%) · SBI ₹1,107.00 (+2.23%) · Hindalco ₹935.95 (+2.38%) · Trent ₹3,195.90 (-0.78%)",
-        "Anjali Labtech IPO: ₹512–539, 27 sh (₹14,553), Last Apply 22 Dec 2026, GMP ₹275–₹303 (unverified)"
+        "Anjali Labtech IPO: ₹512–539, 27 sh (₹14,553), Last Apply 22 Dec 2026"
       ]
     };
+
+    const DEFAULT_IPOS = [
+      {
+        id: 'anjali', name: 'Anjali Labtech', type: 'MAIN', status: 'OPEN', signal: 'APPLY',
+        priceBand: '₹512–539', issueSize: '₹1,100 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
+        gmp: '₹275–₹303 (unverified)',
+        history: 'Lab-grown diamond & semiconductor substrate manufacturer; 27 shares = ₹14,553.',
+        financials: 'Fresh ₹925 Cr + OFS ₹175 Cr · FY26 PAT ₹200.92 Cr (+37% YoY)',
+        risk: 'Top 10 customer concentration & unofficial GMP risk.',
+        reason: 'Strong PAT growth; confirm final QIB subscription before cutoff.'
+      },
+      {
+        id: 'apar', name: 'Apar Advertisers', type: 'SME', status: 'OPEN', signal: 'WAIT',
+        priceBand: '₹71–75', issueSize: '₹18.80 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
+        gmp: 'Feed pending',
+        history: 'Outdoor/advertising services SME.',
+        financials: 'Issue ₹18.80 Cr · RHP financials pending feed',
+        risk: 'SME liquidity & pending live GMP feed.',
+        reason: 'WAIT until audited RHP & subscription depth confirm demand.'
+      },
+      {
+        id: 'apex-infra', name: 'Apex Grid Infra', type: 'MAIN', status: 'UPCOMING', signal: 'WAIT',
+        priceBand: 'TBA', issueSize: '₹850 Cr', dates: '24–28 Dec', lastApply: '28 Dec 2026', listing: '02 Jan 2027',
+        gmp: 'Awaiting DRHP/RHP',
+        history: 'Power transmission & substation EPC player.',
+        financials: 'Sample placeholder — replace via market-feed.json',
+        risk: 'Working capital cycle & order-book execution.',
+        reason: 'WAIT for final price band and QIB anchor book.'
+      },
+      {
+        id: 'kaveri-med', name: 'Kaveri Diagnostics', type: 'SME', status: 'CLOSING', signal: 'APPLY',
+        priceBand: '₹142–149', issueSize: '₹34.50 Cr', dates: '16–19 Dec', lastApply: '19 Dec 2026', listing: '24 Dec 2026',
+        gmp: 'Sample · verify live',
+        history: 'Regional pathology & imaging chain.',
+        financials: 'Sample placeholder — replace via market-feed.json',
+        risk: 'Closing-day cut-off & UPI mandate timing.',
+        reason: 'Check final subscription before market close.'
+      }
+    ];
 
     const STATE = {
       activeTab: 'overview',
       feed: JSON.parse(JSON.stringify(DEFAULT_FEED)),
-      ipos: [
-        {
-          id: 'anjali', name: 'Anjali Labtech', type: 'MAIN', status: 'OPEN', signal: 'APPLY',
-          priceBand: '₹512–539', issueSize: '₹1,100 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
-          gmp: '₹275–₹303 (unverified)',
-          history: 'Lab-grown diamond & semiconductor substrate manufacturer; 27 shares = ₹14,553.',
-          financials: 'Fresh ₹925 Cr + OFS ₹175 Cr · FY26 PAT ₹200.92 Cr (+37% YoY)',
-          risk: 'Top 10 customer concentration & unofficial GMP risk.',
-          reason: 'Strong PAT growth; confirm final QIB subscription before cutoff.'
-        },
-        {
-          id: 'apar', name: 'Apar Advertisers', type: 'SME', status: 'OPEN', signal: 'WAIT',
-          priceBand: '₹71–75', issueSize: '₹18.80 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
-          gmp: 'Feed pending',
-          history: 'Outdoor/advertising services SME.',
-          financials: 'Issue ₹18.80 Cr · RHP financials pending feed',
-          risk: 'SME liquidity & pending live GMP feed.',
-          reason: 'WAIT until audited RHP & subscription depth confirm demand.'
-        }
-      ]
+      ipos: JSON.parse(JSON.stringify(DEFAULT_IPOS))
     };
 
     function fmtNum(v, dec = 2) {
@@ -305,6 +325,27 @@
       const label = asOfText || 'Unknown';
       if (badge) badge.textContent = `Last updated: ${label}`;
       if (snap) snap.textContent = `Verified Snapshot (${label})`;
+    }
+
+    function mergeIposFromFeed(data) {
+      if (!data || !Array.isArray(data.ipos) || !data.ipos.length) return;
+      STATE.ipos = data.ipos.map((item, idx) => ({
+        id: item.id || `ipo-${idx}`,
+        name: item.name || 'IPO',
+        type: item.type || 'MAIN',
+        status: (item.status || 'OPEN').toUpperCase(),
+        signal: (item.signal || 'WAIT').toUpperCase(),
+        priceBand: item.priceBand || 'TBA',
+        issueSize: item.issueSize || '—',
+        dates: item.dates || '—',
+        lastApply: item.lastApply || '—',
+        listing: item.listing || '—',
+        gmp: item.gmp || 'Feed pending',
+        history: item.history || 'Details pending in feed.',
+        financials: item.financials || 'RHP financials pending.',
+        risk: item.risk || 'Verify RHP before applying.',
+        reason: item.reason || 'Verify subscription & allotment terms.'
+      }));
     }
 
     function renderTabContent() {
@@ -419,6 +460,9 @@
         trentChg.className = `text-xs font-mono mt-0.5 ${(idx.trentChg ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
       }
 
+      const openCount = STATE.ipos.filter(i => i.status === 'OPEN').length;
+      setTxt('openIpoCount', String(openCount));
+
       const gmpMap = feed.ipoGmp || {};
       const ipoBody = document.getElementById('ipoTrackerBody');
       if (ipoBody) {
@@ -472,7 +516,8 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         STATE.feed = { ...DEFAULT_FEED, ...data, indices: { ...DEFAULT_FEED.indices, ...(data.indices || {}) } };
-        try { localStorage.setItem(FEED_KEY, JSON.stringify(STATE.feed)); } catch (_) {}
+        mergeIposFromFeed(data);
+        try { localStorage.setItem(FEED_KEY, JSON.stringify({ feed: STATE.feed, ipos: STATE.ipos })); } catch (_) {}
         applyFeedToUI();
         const status = document.getElementById('syncStatusText');
         if (status) status.textContent = `Synced ${AUTO_FEED_URL} · asOf: ${STATE.feed.asOf}`;
@@ -497,7 +542,7 @@
 
     function openFeedModal() {
       document.getElementById('feedUrlInput').value = AUTO_FEED_URL;
-      document.getElementById('feedJsonInput').value = JSON.stringify(STATE.feed, null, 2);
+      document.getElementById('feedJsonInput').value = JSON.stringify({ ...STATE.feed, ipos: STATE.ipos }, null, 2);
       const m = document.getElementById('feedModal');
       m.classList.remove('hidden');
       m.classList.add('flex');
@@ -512,8 +557,9 @@
     function applyJsonFeed() {
       try {
         const parsed = JSON.parse(document.getElementById('feedJsonInput').value);
-        STATE.feed = { ...DEFAULT_FEED, ...parsed };
-        try { localStorage.setItem(FEED_KEY, JSON.stringify(STATE.feed)); } catch (_) {}
+        STATE.feed = { ...DEFAULT_FEED, ...parsed, indices: { ...DEFAULT_FEED.indices, ...(parsed.indices || {}) } };
+        mergeIposFromFeed(parsed);
+        try { localStorage.setItem(FEED_KEY, JSON.stringify({ feed: STATE.feed, ipos: STATE.ipos })); } catch (_) {}
         applyFeedToUI();
         closeFeedModal();
       } catch {
@@ -526,13 +572,15 @@
       const res = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
       const data = await res.json();
       document.getElementById('feedJsonInput').value = JSON.stringify(data, null, 2);
-      STATE.feed = { ...DEFAULT_FEED, ...data };
+      STATE.feed = { ...DEFAULT_FEED, ...data, indices: { ...DEFAULT_FEED.indices, ...(data.indices || {}) } };
+      mergeIposFromFeed(data);
       applyFeedToUI();
     }
 
     function clearFeed() {
       try { localStorage.removeItem(FEED_KEY); } catch (_) {}
       STATE.feed = JSON.parse(JSON.stringify(DEFAULT_FEED));
+      STATE.ipos = JSON.parse(JSON.stringify(DEFAULT_IPOS));
       applyFeedToUI();
       closeFeedModal();
     }
@@ -597,7 +645,11 @@
       });
       try {
         const cached = localStorage.getItem(FEED_KEY);
-        if (cached) STATE.feed = { ...DEFAULT_FEED, ...JSON.parse(cached) };
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed.feed) STATE.feed = { ...DEFAULT_FEED, ...parsed.feed };
+          if (Array.isArray(parsed.ipos) && parsed.ipos.length) STATE.ipos = parsed.ipos;
+        }
       } catch (_) {}
       applyFeedToUI();
       autoSyncFeed(false);
