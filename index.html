@@ -104,7 +104,7 @@
             </div>
             <div class="gold-card rounded-2xl p-3.5">
               <div class="text-xs text-slate-300 font-medium">Open IPOs</div>
-              <div id="openIpoCount" class="text-lg sm:text-xl font-bold font-mono mt-1 text-emerald-300">2</div>
+              <div id="openIpoCount" class="text-lg sm:text-xl font-bold font-mono mt-1 text-emerald-300">3</div>
               <div class="text-xs text-slate-400 mt-0.5">Mainboard + SME</div>
             </div>
             <div class="gold-card rounded-2xl p-3.5 col-span-2 md:col-span-1 flex flex-col justify-between">
@@ -120,7 +120,7 @@
         <div class="blue-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-              <span class="text-amber-300">💼</span> IPO Tracker (APPLY / WAIT / DON'T APPLY · GMP)
+              <span class="text-amber-300">💼</span> IPO Tracker (Click for Full Buy / Avoid Analysis)
             </h2>
             <button id="goOpenTabBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">All Open IPOs →</button>
           </div>
@@ -130,9 +130,9 @@
                 <tr>
                   <th class="py-2 pr-2 font-semibold">Company</th>
                   <th class="py-2 px-2 font-semibold">Price Band</th>
-                  <th class="py-2 px-2 font-semibold">GMP</th>
+                  <th class="py-2 px-2 font-semibold">GMP / Sub</th>
                   <th class="py-2 px-2 font-semibold">Last Apply</th>
-                  <th class="py-2 px-2 font-semibold text-center">Signal</th>
+                  <th class="py-2 px-2 font-semibold text-center">Tag</th>
                   <th class="py-2 pl-2 font-semibold text-right">Listing</th>
                 </tr>
               </thead>
@@ -144,7 +144,7 @@
         <div class="grid lg:grid-cols-12 gap-4">
           <div class="lg:col-span-6 blue-card rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5"><span class="text-amber-300">★</span> Tracked Stock Snapshot</h2>
+              <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5"><span class="text-amber-300">★</span> Tracked Stock Snapshot (Click for Pros/Cons)</h2>
               <button id="goStocksTabBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">Details →</button>
             </div>
             <div class="overflow-x-auto">
@@ -154,7 +154,7 @@
                     <th class="py-2 pr-2">Symbol</th>
                     <th class="py-2 px-2 text-right">Price (₹)</th>
                     <th class="py-2 px-2 text-right">Chg %</th>
-                    <th class="py-2 pl-2 text-right">Signal</th>
+                    <th class="py-2 pl-2 text-right">Tag</th>
                   </tr>
                 </thead>
                 <tbody id="watchlistBody" class="divide-y divide-slate-800/70"></tbody>
@@ -164,16 +164,15 @@
 
           <div class="lg:col-span-6 gold-card rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div class="space-y-2.5">
-              <h2 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-1.5"><span>⚡</span> Important Live Updates</h2>
+              <h2 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-1.5"><span>⚡</span> Research Notes</h2>
               <ul id="updatesList" class="space-y-2 text-xs text-slate-200 leading-relaxed">
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Anjali Labtech IPO</strong> (₹512–539, 27 sh = ₹14,553, ₹1,100 Cr): FY26 PAT ₹200.92 Cr (+37% YoY); GMP ₹275–₹303 (unverified).</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>18 Dec Gainers:</strong> Cipla (₹1,584.00 / +4.18%), SBI (₹1,107.00 / +2.23%), Hindalco (₹935.95 / +2.38%).</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>18 Dec Laggards:</strong> Trent (₹3,195.90 / -0.78%), ICICI Bank (-1.02%, LTP feed pending).</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Auto-Sync:</strong> Pulls <code>./market-feed.json</code> (including <code>ipos</code>) every 5 minutes.</li>
+                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Carlsberg India IPO</strong> (₹404–425, 35 sh, 100% OFS ₹3,672.80 Cr): 2.32x sub (18 Dec); FY26 PAT ₹534.51 Cr; Tuborg Strong &amp; state-duty risk.</li>
+                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Anjali Labtech IPO</strong> (₹512–539, 27 sh, ₹1,100 Cr): 3.09x sub (18 Dec); FY26 PAT ₹200.92 Cr; export/concentration risk.</li>
+                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Click any Stock or IPO row/card</strong> to view <strong>Kyu Buy/Apply Karein</strong> aur <strong>Kyu Buy/Apply Na Karein</strong> details.</li>
               </ul>
             </div>
             <div class="rounded-xl border border-amber-400/40 bg-amber-400/10 px-3 py-2 text-center text-xs font-semibold italic text-amber-200">
-              Auto-syncs ./market-feed.json · Verify live broker depth, RHP &amp; cutoff before orders.
+              Auto-syncs ./market-feed.json · Not SEBI-registered advice; verify live RHP &amp; broker depth.
             </div>
           </div>
         </div>
@@ -190,13 +189,14 @@
         <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-black tracking-wider uppercase">● LIVE UPDATE</span>
         <div class="marquee-wrap flex-1 text-xs text-amber-100 font-medium">
           <div id="liveTickerText" class="marquee-track">
-            Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%) · Cipla ₹1,584.00 (+4.18%) · SBI ₹1,107.00 (+2.23%) · Hindalco ₹935.95 (+2.38%) · Trent ₹3,195.90 (-0.78%) · Anjali Labtech IPO: ₹512–539, Last Apply 22 Dec 2026.
+            Carlsberg India IPO: ₹404–425 (2.32x sub, OFS ₹3,672.80 Cr) · Anjali Labtech IPO: ₹512–539 (3.09x sub) · Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%).
           </div>
         </div>
       </div>
     </footer>
   </div>
 
+  <!-- Live Feed JSON Modal -->
   <div id="feedModal" class="fixed inset-0 z-50 hidden bg-black/75 p-3 items-center justify-center">
     <div class="gold-card rounded-2xl max-w-xl w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
@@ -222,8 +222,9 @@
     </div>
   </div>
 
-  <div id="modal" class="fixed inset-0 z-50 hidden bg-black/75 p-3 items-center justify-center">
-    <div class="gold-card rounded-2xl max-w-lg w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
+  <!-- Detailed Buy / Don't Buy Modal (for both Stocks & IPOs) -->
+  <div id="modal" class="fixed inset-0 z-50 hidden bg-black/80 p-3 items-center justify-center">
+    <div class="gold-card rounded-2xl max-w-xl w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
         <div>
           <h2 id="mTitle" class="text-lg font-bold text-white flex items-center gap-2 flex-wrap"></h2>
@@ -231,13 +232,23 @@
         </div>
         <button id="closeModalBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-200">Close</button>
       </div>
-      <p id="mVerdict" class="text-sm bg-slate-950/90 border border-slate-800 rounded-xl p-3 text-slate-200"></p>
-      <div id="mPoints" class="text-xs text-slate-300 space-y-1"></div>
+      <div id="mVerdict" class="text-xs sm:text-sm bg-slate-950/90 border border-amber-400/30 rounded-xl p-3 text-slate-100"></div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div class="rounded-xl bg-emerald-950/40 border border-emerald-500/30 p-3 space-y-1.5">
+          <h3 id="mProsTitle" class="text-xs font-bold text-emerald-300">✅ Kyu Buy / Apply Karein</h3>
+          <ul id="mProsList" class="text-xs text-slate-200 space-y-1 list-disc list-inside leading-relaxed"></ul>
+        </div>
+        <div class="rounded-xl bg-rose-950/40 border border-rose-500/30 p-3 space-y-1.5">
+          <h3 id="mConsTitle" class="text-xs font-bold text-rose-300">⚠️ Kyu Buy / Apply Na Karein</h3>
+          <ul id="mConsList" class="text-xs text-slate-200 space-y-1 list-disc list-inside leading-relaxed"></ul>
+        </div>
+      </div>
+      <div id="mPoints" class="text-xs text-slate-300 bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-1"></div>
     </div>
   </div>
 
   <script>
-    const FEED_KEY = "ipo_pulse_feed_v26";
+    const FEED_KEY = "ipo_pulse_feed_v28";
     const AUTO_FEED_URL = "./market-feed.json";
 
     const DEFAULT_FEED = {
@@ -248,29 +259,124 @@
         trent: 3195.90, trentChg: -25.10, trentPct: -0.78
       },
       stocks: [
-        { id: "cipla", name: "Cipla", price: 1584.00, chg: 4.18, signal: "BUY", asOf: "18 Dec 2026", note: "18 Dec momentum gainer (NSE 15:30 ₹1,584.00)." },
-        { id: "sbi", name: "SBI", price: 1107.00, chg: 2.23, signal: "BUY", asOf: "18 Dec 2026", note: "PSU bank strength (NSE 15:30 ₹1,107.00)." },
-        { id: "hindalco", name: "Hindalco", price: 935.95, chg: 2.38, signal: "BUY", asOf: "18 Dec 2026", note: "Metals move (NSE 15:30 ₹935.95)." },
-        { id: "trent", name: "Trent", price: 3195.90, chg: -0.78, signal: "DON'T BUY", asOf: "18 Dec 2026", note: "NSE close ₹3,195.90 (-0.78%)." },
-        { id: "icici", name: "ICICI Bank", price: null, chg: -1.02, signal: "DON'T BUY", asOf: "18 Dec 2026", note: "Down on session (-1.02%)." }
+        {
+          id: "cipla", name: "Cipla", price: 1584.00, chg: 4.18, signal: "WATCH", asOf: "18 Dec 2026",
+          note: "Day gainer (+4.18%) in 18 Dec session.",
+          pros: [
+            "Strong intraday momentum (+4.18% close) showing buying interest.",
+            "Defensive pharma sector business with diversified India + US mix.",
+            "Relatively lower cyclical risk compared to metals/commodities."
+          ],
+          cons: [
+            "Single-day sharp rally ke baad chasing par pullback risk hota hai.",
+            "USFDA plant inspection aur pricing pressure pharma stocks ka ongoing risk hai.",
+            "Live RSI / EMA / P/E data is static feed mein verify karna zaroori hai."
+          ]
+        },
+        {
+          id: "sbi", name: "SBI", price: 1107.00, chg: 2.23, signal: "WATCH", asOf: "18 Dec 2026",
+          note: "PSU bank strength (+2.23%) in 18 Dec session.",
+          pros: [
+            "Desh ka sabse bada PSU bank — strong deposit franchise & branch reach.",
+            "18 Dec session mein positive move (+2.23%) aur broad banking strength.",
+            "Long-term credit growth ke saath proxy play."
+          ],
+          cons: [
+            "Interest rate cuts aur NIM (Net Interest Margin) compression ka pressure.",
+            "Macro slowdown mein asset quality / NPA cycle badal sakti hai.",
+            "Entry se pehle live P/B valuation aur support levels check karein."
+          ]
+        },
+        {
+          id: "hindalco", name: "Hindalco", price: 935.95, chg: 2.38, signal: "WATCH", asOf: "18 Dec 2026",
+          note: "Metals rally (+2.38%) in 18 Dec session.",
+          pros: [
+            "Global aluminium & copper demand ke saath positive momentum (+2.38%).",
+            "Novelis ke through global value-added product diversification.",
+            "Integrated operations help manage domestic input costs."
+          ],
+          cons: [
+            "Metals highly cyclical hote hain — China demand aur global prices par high dependency.",
+            "Commodity price drop aane par margins aur stock dono tezi se girte hain.",
+            "Short-term swing ke liye stop-loss aur global cues zaroori hain."
+          ]
+        },
+        {
+          id: "trent", name: "Trent", price: 3195.90, chg: -0.78, signal: "CAUTION", asOf: "18 Dec 2026",
+          note: "Mild pullback (-0.78%) at NSE close.",
+          pros: [
+            "Strong retail execution (Zudio / Westside) aur aggressive store expansion.",
+            "Brand recall aur organized value-fashion growth tailwind."
+          ],
+          cons: [
+            "Negative close (-0.78%) — jab tak support confirm na ho, dip catching risky ho sakta hai.",
+            "High-growth retail stocks mein valuation aksar mehenga rehta hai; chhote miss par sharp correction.",
+            "Same-store sales growth (SSSG) aur margin trend zaroor check karein."
+          ]
+        },
+        {
+          id: "icici", name: "ICICI Bank", price: null, chg: -1.02, signal: "CAUTION", asOf: "18 Dec 2026",
+          note: "LTP feed pending (-1.02% session move).",
+          pros: [
+            "Strong private-sector banking franchise aur digital lending ecosystem.",
+            "Historically healthy asset quality & return ratios compared to peers."
+          ],
+          cons: [
+            "Is feed mein live LTP pending hai — bina exact price dekhe blind order nahi lagana chahiye.",
+            "Session move negative (-1.02%); short-term weakness possible.",
+            "Live broker depth aur key moving averages check karne ke baad hi decision lein."
+          ]
+        }
       ],
-      ipoGmp: { anjali: "₹275–₹303 (unverified)" },
+      ipoGmp: {
+        carlsberg: "2.32x sub (18 Dec)",
+        anjali: "3.09x sub · GMP unverified"
+      },
       updates: [
-        "Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%)",
-        "Cipla ₹1,584.00 (+4.18%) · SBI ₹1,107.00 (+2.23%) · Hindalco ₹935.95 (+2.38%) · Trent ₹3,195.90 (-0.78%)",
-        "Anjali Labtech IPO: ₹512–539, 27 sh (₹14,553), Last Apply 22 Dec 2026"
+        "Carlsberg India IPO: ₹404–425 (2.32x sub, OFS ₹3,672.80 Cr)",
+        "Anjali Labtech IPO: ₹512–539 (3.09x sub, ₹1,100 Cr)",
+        "Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%)"
       ]
     };
 
     const DEFAULT_IPOS = [
       {
+        id: 'carlsberg', name: 'Carlsberg India', type: 'MAIN', status: 'OPEN', signal: 'WAIT',
+        priceBand: '₹404–425', issueSize: '₹3,672.80 Cr (OFS)', dates: '17–21 Dec', lastApply: '21 Dec 2026', listing: '24 Dec 2026',
+        gmp: '2.32x sub (18 Dec)',
+        history: 'Beer & alcobev brewer (35 sh = ₹14,875); 100% OFS by promoters.',
+        financials: 'FY26 PAT ₹534.51 Cr; Revenue ₹8,708.79 Cr (vs FY25 ₹8,906.49 Cr); Debt/Equity negligible.',
+        risk: '~69.69% sales tied to Tuborg Strong; 90.30% gross sales in top 7 states; state excise/pricing controls.',
+        reason: 'Zero fresh capital goes to company; wait for final QIB subscription & valuation comfort.',
+        pros: [
+          'Strong brand recognition (Tuborg, Carlsberg) aur established pan-India distribution.',
+          'Healthy profitability (FY26 PAT ₹534.51 Cr) with negligible debt on balance sheet.',
+          '2.32x subscribed as of 18 Dec indicating decent institutional/market interest.'
+        ],
+        cons: [
+          '100% OFS (₹3,672.80 Cr) — company ko business expansion ke liye naya paisa nahi milega.',
+          'FY26 revenue (₹8,708.79 Cr) FY25 (₹8,906.49 Cr) se thoda neeche raha.',
+          'High product & state concentration (~69.69% Tuborg Strong; 90.30% sales top 7 states mein) aur state excise/pricing risk.'
+        ]
+      },
+      {
         id: 'anjali', name: 'Anjali Labtech', type: 'MAIN', status: 'OPEN', signal: 'APPLY',
         priceBand: '₹512–539', issueSize: '₹1,100 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
-        gmp: '₹275–₹303 (unverified)',
-        history: 'Lab-grown diamond & semiconductor substrate manufacturer; 27 shares = ₹14,553.',
-        financials: 'Fresh ₹925 Cr + OFS ₹175 Cr · FY26 PAT ₹200.92 Cr (+37% YoY)',
-        risk: 'Top 10 customer concentration & unofficial GMP risk.',
-        reason: 'Strong PAT growth; confirm final QIB subscription before cutoff.'
+        gmp: '3.09x sub · GMP unverified',
+        history: 'Lab-grown diamonds & MPCVD machines (27 sh = ₹14,553); ₹925 Cr fresh + ₹175 Cr OFS.',
+        financials: 'FY26 PAT ₹200.92 Cr (+37% YoY); EBITDA margin ~42.93%.',
+        risk: 'Customer concentration, falling export share & tariff exposure; unofficial GMP unverified.',
+        reason: 'Strong PAT growth on paper; only for high-risk IPO allocation after checking cutoff.',
+        pros: [
+          'Fresh issue dominant hai (₹925 Cr fresh + ₹175 Cr OFS) — capital company growth mein lagega.',
+          'Strong bottom-line growth: FY26 PAT ₹200.92 Cr (+37% YoY) aur high EBITDA margin (~42.93%).',
+          '3.09x subscription as of 18 Dec; active demand across categories.'
+        ],
+        cons: [
+          'Customer concentration aur global lab-grown diamond pricing volatility ka risk.',
+          'Export share / global tariff changes earnings par direct asar daal sakte hain.',
+          'Unofficial GMP numbers unverified hote hain — sirf GMP dekh kar apply na karein.'
+        ]
       },
       {
         id: 'apar', name: 'Apar Advertisers', type: 'SME', status: 'OPEN', signal: 'WAIT',
@@ -279,25 +385,37 @@
         history: 'Outdoor/advertising services SME.',
         financials: 'Issue ₹18.80 Cr · RHP financials pending feed',
         risk: 'SME liquidity & pending live GMP feed.',
-        reason: 'WAIT until audited RHP & subscription depth confirm demand.'
+        reason: 'WAIT until audited RHP & subscription depth confirm demand.',
+        pros: [
+          'Chhota issue size (₹18.80 Cr) — high demand aane par sharp listing movement possible.'
+        ],
+        cons: [
+          'SME IPOs mein minimum lot size bada aur listing ke baad liquidity risk high hota hai.',
+          'Audited RHP financials aur live GMP feed abhi pending hai.',
+          'Bina subscription depth dekhe apply karna high-risk ho sakta hai.'
+        ]
       },
       {
         id: 'apex-infra', name: 'Apex Grid Infra', type: 'MAIN', status: 'UPCOMING', signal: 'WAIT',
         priceBand: 'TBA', issueSize: '₹850 Cr', dates: '24–28 Dec', lastApply: '28 Dec 2026', listing: '02 Jan 2027',
         gmp: 'Awaiting DRHP/RHP',
-        history: 'Power transmission & substation EPC player.',
-        financials: 'Sample placeholder — replace via market-feed.json',
-        risk: 'Working capital cycle & order-book execution.',
-        reason: 'WAIT for final price band and QIB anchor book.'
+        history: 'Sample placeholder — replace via market-feed.json.',
+        financials: 'Pending feed',
+        risk: 'Execution & working capital.',
+        reason: 'WAIT for final price band.',
+        pros: ['Infrastructure theme — final details RHP aane par add honge.'],
+        cons: ['Placeholder entry hai; price band aur financials abhi announce nahi hue.']
       },
       {
-        id: 'kaveri-med', name: 'Kaveri Diagnostics', type: 'SME', status: 'CLOSING', signal: 'APPLY',
+        id: 'kaveri-med', name: 'Kaveri Diagnostics', type: 'SME', status: 'CLOSING', signal: 'WAIT',
         priceBand: '₹142–149', issueSize: '₹34.50 Cr', dates: '16–19 Dec', lastApply: '19 Dec 2026', listing: '24 Dec 2026',
         gmp: 'Sample · verify live',
-        history: 'Regional pathology & imaging chain.',
-        financials: 'Sample placeholder — replace via market-feed.json',
-        risk: 'Closing-day cut-off & UPI mandate timing.',
-        reason: 'Check final subscription before market close.'
+        history: 'Sample placeholder — replace via market-feed.json.',
+        financials: 'Pending feed',
+        risk: 'Cut-off & mandate timing.',
+        reason: 'Verify live exchange subscription.',
+        pros: ['Diagnostics sector defensive demand — RHP verify karein.'],
+        cons: ['Placeholder entry hai; live exchange subscription aur mandate cutoff check karein.']
       }
     ];
 
@@ -344,7 +462,9 @@
         history: item.history || 'Details pending in feed.',
         financials: item.financials || 'RHP financials pending.',
         risk: item.risk || 'Verify RHP before applying.',
-        reason: item.reason || 'Verify subscription & allotment terms.'
+        reason: item.reason || 'Verify subscription & allotment terms.',
+        pros: Array.isArray(item.pros) ? item.pros : [],
+        cons: Array.isArray(item.cons) ? item.cons : []
       }));
     }
 
@@ -372,9 +492,9 @@
                 <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${sigCls}">${ipo.signal}</span>
               </div>
               <div class="text-xs text-slate-300 space-y-1">
-                <div><strong>GMP:</strong> ${gmp}</div>
+                <div><strong>Status / GMP:</strong> ${gmp}</div>
                 <div><strong>Dates:</strong> ${ipo.dates} · <strong>Last Apply:</strong> ${ipo.lastApply}</div>
-                <div><strong>Listing:</strong> ${ipo.listing}</div>
+                <div class="text-[11px] text-amber-300/90 pt-1">Tap card for Buy/Avoid reasons →</div>
               </div>
             </div>
           `;
@@ -405,7 +525,7 @@
       const stockEl = document.getElementById('tab-stocks');
       if (stockEl) {
         stockEl.innerHTML =
-          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🛡️ Tracked Stocks</div>` +
+          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🛡️ Tracked Stocks (Tap any card for Pros/Cons)</div>` +
           (stocks.length
             ? `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">` + stocks.map(s => {
                 const chgNum = Number(s.chg ?? 0);
@@ -414,11 +534,12 @@
                   <div data-stock="${s.id}" class="stock-card blue-card rounded-2xl p-4 space-y-1.5 cursor-pointer hover:border-amber-400/50">
                     <div class="flex items-center justify-between">
                       <span class="text-sm font-bold text-white">${s.name}</span>
-                      <span class="text-xs font-bold ${chgNum >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${s.signal || '—'}</span>
+                      <span class="text-xs font-bold ${s.signal === 'WATCH' ? 'text-emerald-300' : 'text-amber-200'}">${s.signal || '—'}</span>
                     </div>
                     <div class="text-lg font-mono font-bold text-white">${s.price != null ? '₹' + fmtNum(s.price) : 'Pending'}</div>
                     <div class="text-xs font-mono ${chgCls}">${chgNum >= 0 ? '+' : ''}${chgNum.toFixed(2)}% · ${s.asOf || feed.asOf}</div>
                     <p class="text-xs text-slate-300">${s.note || ''}</p>
+                    <div class="text-[11px] text-amber-300/90 pt-1">Tap for Buy / Don't Buy reasons →</div>
                   </div>
                 `;
               }).join('') + `</div>`
@@ -491,7 +612,7 @@
         watchBody.innerHTML = stocks.map(s => {
           const chgNum = Number(s.chg ?? 0);
           const chgCls = chgNum >= 0 ? 'text-emerald-400' : 'text-rose-400';
-          const sigCls = s.signal === 'BUY' ? 'text-emerald-300' : 'text-rose-300';
+          const sigCls = s.signal === 'WATCH' ? 'text-emerald-300' : 'text-amber-200';
           return `
             <tr data-stock="${s.id}" class="stock-row cursor-pointer hover:bg-slate-800/40">
               <td class="py-2 pr-2 font-semibold text-white">${s.name}</td>
@@ -585,16 +706,27 @@
       closeFeedModal();
     }
 
+    function renderListItems(elId, items, fallback) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const arr = Array.isArray(items) && items.length ? items : [fallback];
+      el.innerHTML = arr.map(t => `<li>${t}</li>`).join('');
+    }
+
     function openIpoModal(id) {
       const ipo = STATE.ipos.find(x => x.id === id);
       if (!ipo) return;
       document.getElementById('mTitle').textContent = `${ipo.name} (${ipo.type})`;
       document.getElementById('mSub').textContent = `${ipo.priceBand} · ${ipo.issueSize} · Listing ${ipo.listing}`;
-      document.getElementById('mVerdict').textContent = `${ipo.signal}: ${ipo.reason}`;
+      document.getElementById('mVerdict').innerHTML = `<strong>Verdict (${ipo.signal}):</strong> ${ipo.reason}`;
+      document.getElementById('mProsTitle').textContent = '✅ Kyu Apply Karein (Pros)';
+      document.getElementById('mConsTitle').textContent = '⚠️ Kyu Apply Na Karein (Risks)';
+      renderListItems('mProsList', ipo.pros, ipo.financials || 'RHP check karein.');
+      renderListItems('mConsList', ipo.cons, ipo.risk || 'Risk tolerance verify karein.');
       document.getElementById('mPoints').innerHTML = `
         <div><strong>Overview:</strong> ${ipo.history}</div>
         <div><strong>Financials:</strong> ${ipo.financials}</div>
-        <div><strong>Risks:</strong> ${ipo.risk}</div>
+        <div><strong>Key Risk:</strong> ${ipo.risk}</div>
       `;
       const m = document.getElementById('modal');
       m.classList.remove('hidden');
@@ -604,10 +736,19 @@
     function openStockModal(id) {
       const s = (STATE.feed.stocks || []).find(x => x.id === id);
       if (!s) return;
-      document.getElementById('mTitle').textContent = s.name;
-      document.getElementById('mSub').textContent = `Signal: ${s.signal} · As of ${s.asOf || STATE.feed.asOf}`;
-      document.getElementById('mVerdict').textContent = s.note || '';
-      document.getElementById('mPoints').innerHTML = `<div><strong>Price:</strong> ${s.price != null ? '₹' + fmtNum(s.price) : 'Pending'} (${s.chg ?? 0}%)</div>`;
+      const fallback = DEFAULT_FEED.stocks.find(x => x.id === id) || {};
+      const pros = Array.isArray(s.pros) && s.pros.length ? s.pros : (fallback.pros || []);
+      const cons = Array.isArray(s.cons) && s.cons.length ? s.cons : (fallback.cons || []);
+      document.getElementById('mTitle').textContent = `${s.name}`;
+      document.getElementById('mSub').textContent = `Tag: ${s.signal || '—'} · As of ${s.asOf || STATE.feed.asOf}`;
+      document.getElementById('mVerdict').innerHTML = `<strong>Snapshot:</strong> ${s.price != null ? '₹' + fmtNum(s.price) : 'LTP Pending'} (${Number(s.chg ?? 0) >= 0 ? '+' : ''}${Number(s.chg ?? 0).toFixed(2)}%) — ${s.note || ''}`;
+      document.getElementById('mProsTitle').textContent = '✅ Kyu Buy Karein (Strengths)';
+      document.getElementById('mConsTitle').textContent = '⚠️ Kyu Buy Na Karein (Risks)';
+      renderListItems('mProsList', pros, 'Live fundamentals aur chart support check karein.');
+      renderListItems('mConsList', cons, 'Volatility, valuation aur sector risks verify karein.');
+      document.getElementById('mPoints').innerHTML = `
+        <div><strong>Note:</strong> Yeh static research summary hai. Entry se pehle live broker RSI, EMA 20/50, aur volume zaroor check karein.</div>
+      `;
       const m = document.getElementById('modal');
       m.classList.remove('hidden');
       m.classList.add('flex');
