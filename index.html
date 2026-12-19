@@ -56,8 +56,8 @@
             <div class="px-2 py-1 rounded bg-amber-400/10 border border-amber-400/30 text-[11px] font-black tracking-wider text-amber-300">NSE</div>
           </div>
           <div class="min-w-0">
-            <h1 class="font-bold text-sm sm:text-lg text-white truncate tracking-wide">Indian Stock Market Dashboard</h1>
-            <p id="headerSub" class="text-[10px] sm:text-xs text-amber-200/80 tracking-[0.18em] uppercase truncate">IPO &amp; Market Tracker · 19 Dec 2026</p>
+            <h1 class="font-bold text-sm sm:text-lg text-white truncate tracking-wide">MARKET DASHBOARD</h1>
+            <p id="headerSub" class="text-[10px] sm:text-xs text-amber-200/80 tracking-[0.18em] uppercase truncate">19 DEC 2026</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
@@ -72,11 +72,11 @@
         </div>
       </div>
       <div class="max-w-7xl mx-auto px-3 pb-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
-        <button data-tab="overview" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg gold-tab font-bold shrink-0">📊 Market Overview</button>
-        <button data-tab="open" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🟢 Live Open IPOs</button>
-        <button data-tab="upcoming" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">⏳ Upcoming IPOs</button>
-        <button data-tab="closing" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🔔 Closing / Recent</button>
-        <button data-tab="stocks" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🛡️ Tracked Stocks</button>
+        <button data-tab="overview" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg gold-tab font-bold shrink-0">📊 MARKET OVERVIEW</button>
+        <button data-tab="open" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🟢 LIVE OPEN IPO</button>
+        <button data-tab="upcoming" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">⏳ UPCOMING IPO</button>
+        <button data-tab="closing" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🔔 CLOSING / RECENT</button>
+        <button data-tab="stocks" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🛡️ STOCK</button>
       </div>
     </header>
 
@@ -84,7 +84,7 @@
       <section id="tab-overview" class="tab-panel space-y-4">
         <div>
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-t-xl gold-tab text-xs font-bold">
-            <span>📈</span> <span id="snapshotLabel">Verified Snapshot (18 Dec 2026)</span>
+            <span>📈</span> <span id="snapshotLabel">SNAPSHOT (18 DEC 2026)</span>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-2">
             <div class="gold-card rounded-2xl p-3.5">
@@ -103,16 +103,16 @@
               <div id="idx-trent-chg" class="text-xs font-mono text-rose-400 mt-0.5">▼ -25.10 (-0.78%)</div>
             </div>
             <div class="gold-card rounded-2xl p-3.5">
-              <div class="text-xs text-slate-300 font-medium">Open IPOs</div>
+              <div class="text-xs text-slate-300 font-medium">OPEN IPO</div>
               <div id="openIpoCount" class="text-lg sm:text-xl font-bold font-mono mt-1 text-emerald-300">3</div>
-              <div class="text-xs text-slate-400 mt-0.5">Mainboard + SME</div>
+              <div class="text-xs text-slate-400 mt-0.5">MAIN + SME</div>
             </div>
             <div class="gold-card rounded-2xl p-3.5 col-span-2 md:col-span-1 flex flex-col justify-between">
-              <div class="flex items-center gap-1.5 text-xs text-amber-200 font-medium"><span>🕒</span> NSE/BSE Status</div>
+              <div class="flex items-center gap-1.5 text-xs text-amber-200 font-medium"><span>🕒</span> NSE/BSE</div>
               <div class="mt-1.5">
                 <span id="marketBadge" class="inline-block w-full text-center py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-black text-xs tracking-wider">CLOSED</span>
               </div>
-              <div id="marketDateLabel" class="text-[11px] text-slate-300 mt-1.5 text-center">Weekend / Market Closed</div>
+              <div id="marketDateLabel" class="text-[11px] text-slate-300 mt-1.5 text-center">Weekend</div>
             </div>
           </div>
         </div>
@@ -120,9 +120,9 @@
         <div class="blue-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-              <span class="text-amber-300">💼</span> IPO Tracker (GMP &amp; Subscription Separate)
+              <span class="text-amber-300">💼</span> IPO
             </h2>
-            <button id="goOpenTabBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">All Open IPOs →</button>
+            <button id="goOpenTabBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">OPEN IPO →</button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs min-w-[780px]">
@@ -145,8 +145,8 @@
         <div class="grid lg:grid-cols-12 gap-4">
           <div class="lg:col-span-6 blue-card rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5"><span class="text-amber-300">★</span> Tracked Stock Snapshot (Click for Pros/Cons)</h2>
-              <button id="goStocksTabBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">Details →</button>
+              <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5"><span class="text-amber-300">★</span> STOCK</h2>
+              <button id="goStocksTabBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">ALL →</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
@@ -165,15 +165,12 @@
 
           <div class="lg:col-span-6 gold-card rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div class="space-y-2.5">
-              <h2 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-1.5"><span>⚡</span> Research Notes</h2>
+              <h2 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-1.5"><span>⚡</span> NOTES</h2>
               <ul id="updatesList" class="space-y-2 text-xs text-slate-200 leading-relaxed">
                 <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Carlsberg India IPO</strong> (₹404–425, 35 sh, 100% OFS ₹3,672.80 Cr): 2.32x sub (18 Dec); FY26 PAT ₹534.51 Cr.</li>
                 <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Anjali Labtech IPO</strong> (₹512–539, 27 sh, ₹1,100 Cr): 3.09x sub (18 Dec); FY26 PAT ₹200.92 Cr.</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Click any Stock or IPO</strong> to see one clear <strong>Overall Decision</strong> + Pros/Risks.</li>
+                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>18 Dec Movers:</strong> Cipla +4.18%, SBI +2.23%, Hindalco +2.38%, Trent -0.78%.</li>
               </ul>
-            </div>
-            <div class="rounded-xl border border-amber-400/40 bg-amber-400/10 px-3 py-2 text-center text-xs font-semibold italic text-amber-200">
-              Auto-syncs ./market-feed.json · Not SEBI-registered advice; verify live RHP &amp; broker depth.
             </div>
           </div>
         </div>
@@ -187,7 +184,7 @@
 
     <footer class="fixed bottom-0 inset-x-0 z-40 bg-[#040d21]/98 border-t-2 border-amber-400/60 backdrop-blur">
       <div class="max-w-7xl mx-auto px-3 py-2 flex items-center gap-2.5">
-        <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-black tracking-wider uppercase">● LIVE UPDATE</span>
+        <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-black tracking-wider uppercase">● LIVE</span>
         <div class="marquee-wrap flex-1 text-xs text-amber-100 font-medium">
           <div id="liveTickerText" class="marquee-track">
             Carlsberg India IPO: ₹404–425 (2.32x sub, OFS ₹3,672.80 Cr) · Anjali Labtech IPO: ₹512–539 (3.09x sub) · Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%).
@@ -202,17 +199,17 @@
     <div class="gold-card rounded-2xl max-w-xl w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h2 class="text-base font-bold text-white">Live Feed JSON</h2>
-          <p id="syncStatusText" class="text-xs text-slate-400">Auto-sync source: ./market-feed.json</p>
+          <h2 class="text-base font-bold text-white">LIVE FEED JSON</h2>
+          <p id="syncStatusText" class="text-xs text-slate-400">./market-feed.json</p>
         </div>
         <button id="closeFeedBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs">Close</button>
       </div>
       <div class="space-y-1.5">
-        <label class="text-xs text-amber-200">JSON Endpoint URL (optional)</label>
+        <label class="text-xs text-amber-200">JSON Endpoint URL</label>
         <input id="feedUrlInput" type="url" placeholder="./market-feed.json" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100" />
       </div>
       <div class="space-y-1.5">
-        <label class="text-xs text-amber-200">Paste JSON Snapshot</label>
+        <label class="text-xs text-amber-200">JSON Snapshot</label>
         <textarea id="feedJsonInput" rows="8" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-slate-100"></textarea>
       </div>
       <div class="flex gap-2 flex-wrap">
@@ -236,7 +233,7 @@
 
       <div id="mOverallBanner" class="rounded-2xl border p-3.5 flex items-center justify-between gap-3">
         <div>
-          <div class="text-[10px] uppercase tracking-widest opacity-80 font-bold">Overall Decision</div>
+          <div class="text-[10px] uppercase tracking-widest opacity-80 font-bold">OVERALL</div>
           <div id="mOverallLabel" class="text-lg sm:text-xl font-black tracking-wide">DON'T BUY / WAIT</div>
           <div id="mOverallSub" class="text-xs opacity-90 mt-0.5"></div>
         </div>
@@ -246,11 +243,11 @@
       <div id="mVerdict" class="text-xs sm:text-sm bg-slate-950/90 border border-amber-400/30 rounded-xl p-3 text-slate-100"></div>
       <div class="grid sm:grid-cols-2 gap-3">
         <div class="rounded-xl bg-emerald-950/40 border border-emerald-500/30 p-3 space-y-1.5">
-          <h3 id="mProsTitle" class="text-xs font-bold text-emerald-300">✅ Kyu Buy / Apply Karein (Pros)</h3>
+          <h3 id="mProsTitle" class="text-xs font-bold text-emerald-300">✅ PROS</h3>
           <ul id="mProsList" class="text-xs text-slate-200 space-y-1 list-disc list-inside leading-relaxed"></ul>
         </div>
         <div class="rounded-xl bg-rose-950/40 border border-rose-500/30 p-3 space-y-1.5">
-          <h3 id="mConsTitle" class="text-xs font-bold text-rose-300">⚠️ Kyu Buy / Apply Na Karein (Risks)</h3>
+          <h3 id="mConsTitle" class="text-xs font-bold text-rose-300">⚠️ RISKS</h3>
           <ul id="mConsList" class="text-xs text-slate-200 space-y-1 list-disc list-inside leading-relaxed"></ul>
         </div>
       </div>
@@ -259,7 +256,7 @@
   </div>
 
   <script>
-    const FEED_KEY = "ipo_pulse_feed_v30";
+    const FEED_KEY = "ipo_pulse_feed_v32";
     const AUTO_FEED_URL = "./market-feed.json";
 
     const DEFAULT_FEED = {
@@ -454,7 +451,7 @@
       const snap = document.getElementById('snapshotLabel');
       const label = asOfText || 'Unknown';
       if (badge) badge.textContent = `Last updated: ${label}`;
-      if (snap) snap.textContent = `Verified Snapshot (${label})`;
+      if (snap) snap.textContent = `SNAPSHOT (${label.toUpperCase()})`;
     }
 
     function splitGmpAndSub(ipo, feed) {
@@ -500,26 +497,26 @@
       const s = String(signal || '').toUpperCase();
       if (s === 'APPLY' || s === 'BUY') {
         return {
-          label: isIpo ? 'APPLY (OVERALL)' : 'BUY (OVERALL)',
+          label: isIpo ? 'APPLY' : 'BUY',
           pill: s,
-          sub: isIpo ? 'High-risk allocation only after checking cutoff' : 'Momentum positive; verify levels & risk',
+          sub: isIpo ? 'Cutoff check after applying' : 'Check levels & risk',
           cls: 'bg-emerald-500/15 border-emerald-400/50 text-emerald-200',
           pillCls: 'bg-emerald-500/25 border-emerald-400/60 text-emerald-200'
         };
       }
       if (s === "DON'T BUY" || s === 'AVOID' || s === 'SELL') {
         return {
-          label: "DON'T BUY (OVERALL)",
+          label: "DON'T BUY",
           pill: "DON'T BUY",
-          sub: 'Avoid blind entry; wait for price/data confirmation',
+          sub: 'Wait for confirmation',
           cls: 'bg-rose-500/15 border-rose-400/50 text-rose-200',
           pillCls: 'bg-rose-500/25 border-rose-400/60 text-rose-200'
         };
       }
       return {
-        label: isIpo ? "DON'T APPLY / WAIT" : 'WAIT / HOLD',
+        label: isIpo ? "DON'T APPLY / WAIT" : 'WAIT',
         pill: 'WAIT',
-        sub: '100% OFS / pending triggers — wait before committing',
+        sub: 'Pending triggers',
         cls: 'bg-amber-500/15 border-amber-400/50 text-amber-200',
         pillCls: 'bg-amber-500/25 border-amber-400/60 text-amber-200'
       };
@@ -568,7 +565,7 @@
                   <div class="text-amber-200 font-semibold">${gmp}</div>
                 </div>
                 <div class="rounded-lg bg-slate-950/60 border border-slate-800 px-2.5 py-1.5">
-                  <div class="text-[10px] text-slate-400 uppercase">Subscription</div>
+                  <div class="text-[10px] text-slate-400 uppercase">SUB</div>
                   <div class="text-sky-200 font-semibold">${sub}</div>
                 </div>
               </div>
@@ -581,28 +578,28 @@
       const openEl = document.getElementById('tab-open');
       if (openEl) {
         openEl.innerHTML =
-          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🟢 Live Open IPOs</div>` +
-          renderIpoCards(STATE.ipos.filter(i => i.status === 'OPEN'), 'Abhi koi open IPO feed mein nahi hai.');
+          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🟢 LIVE OPEN IPO</div>` +
+          renderIpoCards(STATE.ipos.filter(i => i.status === 'OPEN'), 'No open IPO in feed.');
       }
 
       const upEl = document.getElementById('tab-upcoming');
       if (upEl) {
         upEl.innerHTML =
-          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">⏳ Upcoming IPOs</div>` +
-          renderIpoCards(STATE.ipos.filter(i => i.status === 'UPCOMING'), 'Upcoming IPOs ki list feed mein add nahi hui hai.');
+          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">⏳ UPCOMING IPO</div>` +
+          renderIpoCards(STATE.ipos.filter(i => i.status === 'UPCOMING'), 'No upcoming IPO in feed.');
       }
 
       const closeEl = document.getElementById('tab-closing');
       if (closeEl) {
         closeEl.innerHTML =
-          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🔔 Closing / Recent IPOs</div>` +
-          renderIpoCards(STATE.ipos.filter(i => i.status === 'CLOSING' || i.status === 'RECENT'), 'Recent / Closing IPOs abhi feed mein nahi hain.');
+          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🔔 CLOSING / RECENT</div>` +
+          renderIpoCards(STATE.ipos.filter(i => i.status === 'CLOSING' || i.status === 'RECENT'), 'No closing/recent IPO in feed.');
       }
 
       const stockEl = document.getElementById('tab-stocks');
       if (stockEl) {
         stockEl.innerHTML =
-          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🛡️ Tracked Stocks (Tap any card for Overall Decision)</div>` +
+          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🛡️ STOCK</div>` +
           (stocks.length
             ? `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">` + stocks.map(s => {
                 const chgNum = Number(s.chg ?? 0);
@@ -617,11 +614,10 @@
                     <div class="text-lg font-mono font-bold text-white">${s.price != null ? '₹' + fmtNum(s.price) : 'Pending'}</div>
                     <div class="text-xs font-mono ${chgCls}">${chgNum >= 0 ? '+' : ''}${chgNum.toFixed(2)}% · ${s.asOf || feed.asOf}</div>
                     <p class="text-xs text-slate-300">${s.note || ''}</p>
-                    <div class="text-[11px] text-amber-300/90 pt-1">Tap for Overall Decision &amp; Pros/Cons →</div>
                   </div>
                 `;
               }).join('') + `</div>`
-            : `<div class="blue-card rounded-2xl p-4 text-xs text-slate-400">Koi tracked stock nahi mila.</div>`);
+            : `<div class="blue-card rounded-2xl p-4 text-xs text-slate-400">No tracked stocks.</div>`);
       }
 
       document.querySelectorAll('.ipo-card').forEach(el => {
@@ -817,12 +813,12 @@
       document.getElementById('mSub').textContent = `${ipo.priceBand} · ${ipo.issueSize} · Listing ${ipo.listing}`;
       applyOverallBanner(ipo.signal, true);
       document.getElementById('mVerdict').innerHTML = `<strong>Reason:</strong> ${ipo.reason}`;
-      document.getElementById('mProsTitle').textContent = '✅ Kyu Apply Karein (Pros)';
-      document.getElementById('mConsTitle').textContent = '⚠️ Kyu Apply Na Karein (Risks)';
+      document.getElementById('mProsTitle').textContent = '✅ PROS';
+      document.getElementById('mConsTitle').textContent = '⚠️ RISKS';
       renderListItems('mProsList', ipo.pros, ipo.financials || 'RHP check karein.');
       renderListItems('mConsList', ipo.cons, ipo.risk || 'Risk tolerance verify karein.');
       document.getElementById('mPoints').innerHTML = `
-        <div><strong>GMP:</strong> ${gmp} · <strong>Subscription:</strong> ${sub}</div>
+        <div><strong>GMP:</strong> ${gmp} · <strong>Sub:</strong> ${sub}</div>
         <div><strong>Overview:</strong> ${ipo.history}</div>
         <div><strong>Financials:</strong> ${ipo.financials}</div>
         <div><strong>Key Risk:</strong> ${ipo.risk}</div>
@@ -839,15 +835,15 @@
       const pros = Array.isArray(s.pros) && s.pros.length ? s.pros : (fallback.pros || []);
       const cons = Array.isArray(s.cons) && s.cons.length ? s.cons : (fallback.cons || []);
       document.getElementById('mTitle').textContent = `${s.name}`;
-      document.getElementById('mSub').textContent = `As of ${s.asOf || STATE.feed.asOf}`;
+      document.getElementById('mSub').textContent = `${s.asOf || STATE.feed.asOf}`;
       applyOverallBanner(s.signal, false);
       document.getElementById('mVerdict').innerHTML = `<strong>Snapshot:</strong> ${s.price != null ? '₹' + fmtNum(s.price) : 'LTP Pending'} (${Number(s.chg ?? 0) >= 0 ? '+' : ''}${Number(s.chg ?? 0).toFixed(2)}%) — ${s.note || ''}`;
-      document.getElementById('mProsTitle').textContent = '✅ Kyu Buy Karein (Strengths)';
-      document.getElementById('mConsTitle').textContent = '⚠️ Kyu Buy Na Karein (Risks)';
-      renderListItems('mProsList', pros, 'Live fundamentals aur chart support check karein.');
-      renderListItems('mConsList', cons, 'Volatility, valuation aur sector risks verify karein.');
+      document.getElementById('mProsTitle').textContent = '✅ PROS';
+      document.getElementById('mConsTitle').textContent = '⚠️ RISKS';
+      renderListItems('mProsList', pros, 'Check fundamentals and support.');
+      renderListItems('mConsList', cons, 'Check volatility and valuation.');
       document.getElementById('mPoints').innerHTML = `
-        <div><strong>Note:</strong> Yeh static research summary hai. Entry se pehle live broker RSI, EMA 20/50, aur volume zaroor check karein.</div>
+        <div><strong>Note:</strong> Verify live broker RSI, EMA 20/50, and volume before entry.</div>
       `;
       const m = document.getElementById('modal');
       m.classList.remove('hidden');
