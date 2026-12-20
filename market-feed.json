@@ -1,5 +1,5 @@
 {
-  "asOf": "20 Dec 2026 23:19 IST",
+  "asOf": "21 Dec 2026 00:14 IST",
   "indices": {
     "nifty": 25728.55,
     "niftyChg": -202.95,
@@ -18,7 +18,7 @@
       "price": 1589.5,
       "chg": 5.37,
       "signal": "BUY",
-      "asOf": "20 Dec 2026",
+      "asOf": "21 Dec 2026",
       "note": "Auto-synced via Yahoo Finance; verify depth on broker terminal."
     },
     {
@@ -27,7 +27,7 @@
       "price": 1112.0,
       "chg": -1.34,
       "signal": "BUY",
-      "asOf": "20 Dec 2026",
+      "asOf": "21 Dec 2026",
       "note": "Auto-synced via Yahoo Finance; verify depth on broker terminal."
     },
     {
@@ -36,7 +36,7 @@
       "price": 925.6,
       "chg": 0.1,
       "signal": "BUY",
-      "asOf": "20 Dec 2026",
+      "asOf": "21 Dec 2026",
       "note": "Auto-synced via Yahoo Finance; verify depth on broker terminal."
     },
     {
@@ -45,7 +45,7 @@
       "price": 3195.9,
       "chg": 1.01,
       "signal": "DON'T BUY",
-      "asOf": "20 Dec 2026",
+      "asOf": "21 Dec 2026",
       "note": "Auto-synced via Yahoo Finance; verify valuation & trend."
     },
     {
@@ -54,7 +54,7 @@
       "price": 1636.3,
       "chg": -2.51,
       "signal": "DON'T BUY",
-      "asOf": "20 Dec 2026",
+      "asOf": "21 Dec 2026",
       "note": "Auto-synced via Yahoo Finance; verify depth on broker terminal."
     }
   ],
