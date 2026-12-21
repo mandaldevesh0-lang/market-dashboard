@@ -145,13 +145,16 @@
         <div class="grid lg:grid-cols-12 gap-4">
           <div class="lg:col-span-6 blue-card rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5"><span class="text-amber-300">★</span> STOCK</h2>
-              <button id="goStocksTabBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">ALL →</button>
+              <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5"><span class="text-amber-300">★</span> TOP 5 STOCKS</h2>
+              <button id="goStocksTabBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">SEARCH / ALL →</button>
             </div>
-            <form id="overviewSearchForm" class="flex gap-1.5">
-              <input id="overviewSearchInput" type="text" placeholder="Search NSE ticker (e.g. TCS, INFY, RELIANCE)" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-slate-700 text-xs text-slate-100 uppercase outline-none focus:border-amber-400" />
-              <button type="submit" class="px-3 py-1.5 rounded-xl gold-tab text-xs font-bold shrink-0">Search</button>
-            </form>
+            <div class="relative">
+              <form id="overviewSearchForm" class="flex gap-1.5">
+                <input id="overviewSearchInput" type="text" placeholder="Type H for HDFC BANK, T for TCS..." autocomplete="off" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-slate-700 text-xs text-slate-100 uppercase outline-none focus:border-amber-400" />
+                <button type="submit" class="px-3 py-1.5 rounded-xl gold-tab text-xs font-bold shrink-0">Search</button>
+              </form>
+              <div id="overviewSuggestBox" class="hidden absolute left-0 right-0 mt-1 z-30 rounded-xl bg-slate-950 border border-amber-400/40 shadow-2xl max-h-60 overflow-y-auto divide-y divide-slate-800"></div>
+            </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
                 <thead class="text-slate-400 border-b border-slate-800">
@@ -173,7 +176,7 @@
               <ul id="updatesList" class="space-y-2 text-xs text-slate-200 leading-relaxed">
                 <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Carlsberg India IPO</strong> (₹404–425, 35 sh, 100% OFS ₹3,672.80 Cr): 2.32x sub (18 Dec); FY26 PAT ₹534.51 Cr.</li>
                 <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Anjali Labtech IPO</strong> (₹512–539, 27 sh, ₹1,100 Cr): 3.09x sub (18 Dec); FY26 PAT ₹200.92 Cr.</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Live Stocks:</strong> Connected to Render API (RSI/EMA signals).</li>
+                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Live Stocks:</strong> Type any letter in Search to filter NSE stocks & click to open details.</li>
               </ul>
             </div>
           </div>
@@ -260,10 +263,39 @@
   </div>
 
   <script>
-    const FEED_KEY = "ipo_pulse_feed_v33";
+    const FEED_KEY = "ipo_pulse_feed_v34";
     const API_BASE = "https://market-api-ipt5.onrender.com";
     const AUTO_FEED_URL = `${API_BASE}/feed`;
     const FALLBACK_FEED_URL = "./market-feed.json";
+
+    const NSE_DIRECTORY = [
+      { symbol: "HDFCBANK", name: "HDFC Bank" },
+      { symbol: "HINDUNILVR", name: "Hindustan Unilever" },
+      { symbol: "HINDALCO", name: "Hindalco Industries" },
+      { symbol: "HAL", name: "Hindustan Aeronautics" },
+      { symbol: "HAVELLS", name: "Havells India" },
+      { symbol: "HCLTECH", name: "HCL Technologies" },
+      { symbol: "TCS", name: "Tata Consultancy Services" },
+      { symbol: "TRENT", name: "Trent" },
+      { symbol: "TATAMOTORS", name: "Tata Motors" },
+      { symbol: "TATASTEEL", name: "Tata Steel" },
+      { symbol: "INFY", name: "Infosys" },
+      { symbol: "ITC", name: "ITC" },
+      { symbol: "ICICIBANK", name: "ICICI Bank" },
+      { symbol: "SBIN", name: "State Bank of India" },
+      { symbol: "CIPLA", name: "Cipla" },
+      { symbol: "RELIANCE", name: "Reliance Industries" },
+      { symbol: "AXISBANK", name: "Axis Bank" },
+      { symbol: "KOTAKBANK", name: "Kotak Mahindra Bank" },
+      { symbol: "LT", name: "Larsen & Toubro" },
+      { symbol: "SUNPHARMA", name: "Sun Pharma" },
+      { symbol: "BHARTIARTL", name: "Bharti Airtel" },
+      { symbol: "WIPRO", name: "Wipro" },
+      { symbol: "BAJFINANCE", name: "Bajaj Finance" },
+      { symbol: "M&M", name: "Mahindra & Mahindra" }
+    ];
+
+    const SYMBOL_ALIASES = { HDFC: "HDFCBANK" };
 
     const DEFAULT_FEED = {
       asOf: "18 Dec 2026 Close",
@@ -273,45 +305,14 @@
         trent: 3195.90, trentChg: -25.10, trentPct: -0.78
       },
       stocks: [
-        {
-          id: "cipla", name: "Cipla", price: 1584.00, chg: 4.18, signal: "BUY", asOf: "18 Dec 2026",
-          note: "Day gainer (+4.18%) in 18 Dec session.",
-          pros: ["Strong intraday momentum (+4.18% close).", "Defensive pharma business mix."],
-          cons: ["Pullback risk after sharp rally.", "USFDA & pricing pressure."]
-        },
-        {
-          id: "sbi", name: "SBI", price: 1107.00, chg: 2.23, signal: "BUY", asOf: "18 Dec 2026",
-          note: "PSU bank strength (+2.23%) in 18 Dec session.",
-          pros: ["Strong deposit franchise.", "Broad banking momentum."],
-          cons: ["NIM compression risk.", "Macro credit cycle sensitivity."]
-        },
-        {
-          id: "hindalco", name: "Hindalco", price: 935.95, chg: 2.38, signal: "BUY", asOf: "18 Dec 2026",
-          note: "Metals rally (+2.38%) in 18 Dec session.",
-          pros: ["Global aluminium/copper demand.", "Novelis diversification."],
-          cons: ["Highly cyclical metals pricing.", "China demand sensitivity."]
-        },
-        {
-          id: "trent", name: "Trent", price: 3195.90, chg: -0.78, signal: "DON'T BUY", asOf: "18 Dec 2026",
-          note: "Mild pullback (-0.78%) at NSE close.",
-          pros: ["Strong retail execution (Zudio / Westside)."],
-          cons: ["Negative close (-0.78%).", "High valuation risk."]
-        },
-        {
-          id: "icici", name: "ICICI Bank", price: null, chg: -1.02, signal: "DON'T BUY", asOf: "18 Dec 2026",
-          note: "LTP feed pending (-1.02% session move).",
-          pros: ["Strong private banking franchise."],
-          cons: ["Live LTP pending.", "Short-term weakness possible."]
-        }
+        { id: "cipla", name: "Cipla", symbol: "CIPLA.NS", price: 1584.00, chg: 4.18, signal: "BUY", asOf: "18 Dec 2026", note: "Top 5 tracked stock." },
+        { id: "sbi", name: "SBI", symbol: "SBIN.NS", price: 1107.00, chg: 2.23, signal: "BUY", asOf: "18 Dec 2026", note: "Top 5 tracked stock." },
+        { id: "hindalco", name: "Hindalco", symbol: "HINDALCO.NS", price: 935.95, chg: 2.38, signal: "BUY", asOf: "18 Dec 2026", note: "Top 5 tracked stock." },
+        { id: "trent", name: "Trent", symbol: "TRENT.NS", price: 3195.90, chg: -0.78, signal: "DON'T BUY", asOf: "18 Dec 2026", note: "Top 5 tracked stock." },
+        { id: "icici", name: "ICICI Bank", symbol: "ICICIBANK.NS", price: null, chg: -1.02, signal: "DON'T BUY", asOf: "18 Dec 2026", note: "Top 5 tracked stock." }
       ],
-      ipoGmp: {
-        carlsberg: "Pending / Unverified",
-        anjali: "₹275–₹303 (unverified)"
-      },
-      ipoSub: {
-        carlsberg: "2.32x (18 Dec)",
-        anjali: "3.09x (18 Dec)"
-      },
+      ipoGmp: { carlsberg: "Pending / Unverified", anjali: "₹275–₹303 (unverified)" },
+      ipoSub: { carlsberg: "2.32x (18 Dec)", anjali: "3.09x (18 Dec)" },
       updates: [
         "Carlsberg India IPO: ₹404–425 (2.32x sub, OFS ₹3,672.80 Cr)",
         "Anjali Labtech IPO: ₹512–539 (3.09x sub, ₹1,100 Cr)"
@@ -319,83 +320,16 @@
     };
 
     const DEFAULT_IPOS = [
-      {
-        id: 'carlsberg', name: 'Carlsberg India', type: 'MAIN', status: 'OPEN', signal: 'WAIT',
-        priceBand: '₹404–425', issueSize: '₹3,672.80 Cr (OFS)', dates: '17–21 Dec', lastApply: '21 Dec 2026', listing: '24 Dec 2026',
-        gmp: 'Pending / Unverified', sub: '2.32x (18 Dec)',
-        history: 'Beer & alcobev brewer (35 sh = ₹14,875); 100% OFS by promoters.',
-        financials: 'FY26 PAT ₹534.51 Cr; Revenue ₹8,708.79 Cr (vs FY25 ₹8,906.49 Cr); Debt/Equity negligible.',
-        risk: '~69.69% sales tied to Tuborg Strong; 90.30% gross sales in top 7 states; state excise/pricing controls.',
-        reason: 'Zero fresh capital goes to company; wait for final QIB subscription & valuation comfort.',
-        pros: [
-          'Strong brand recognition (Tuborg, Carlsberg) aur established pan-India distribution.',
-          'Healthy profitability (FY26 PAT ₹534.51 Cr) with negligible debt.',
-          '2.32x subscribed as of 18 Dec.'
-        ],
-        cons: [
-          '100% OFS (₹3,672.80 Cr) — company ko expansion ke liye naya paisa nahi milega.',
-          'FY26 revenue FY25 se thoda neeche raha.',
-          'High product & state concentration (~69.69% Tuborg Strong; 90.30% top 7 states).'
-        ]
-      },
-      {
-        id: 'anjali', name: 'Anjali Labtech', type: 'MAIN', status: 'OPEN', signal: 'APPLY',
-        priceBand: '₹512–539', issueSize: '₹1,100 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
-        gmp: '₹275–₹303 (unverified)', sub: '3.09x (18 Dec)',
-        history: 'Lab-grown diamonds & MPCVD machines (27 sh = ₹14,553); ₹925 Cr fresh + ₹175 Cr OFS.',
-        financials: 'FY26 PAT ₹200.92 Cr (+37% YoY); EBITDA margin ~42.93%.',
-        risk: 'Customer concentration, falling export share & tariff exposure; unofficial GMP unverified.',
-        reason: 'Strong PAT growth on paper; only for high-risk IPO allocation after checking cutoff.',
-        pros: [
-          'Fresh issue dominant (₹925 Cr fresh + ₹175 Cr OFS).',
-          'FY26 PAT ₹200.92 Cr (+37% YoY); EBITDA margin ~42.93%.',
-          '3.09x subscription as of 18 Dec.'
-        ],
-        cons: [
-          'Customer concentration aur diamond pricing volatility.',
-          'Export share / tariff exposure risk.',
-          'Unofficial GMP unverified hai.'
-        ]
-      },
-      {
-        id: 'apar', name: 'Apar Advertisers', type: 'SME', status: 'OPEN', signal: 'WAIT',
-        priceBand: '₹71–75', issueSize: '₹18.80 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
-        gmp: 'Feed pending', sub: 'Feed pending',
-        history: 'Outdoor/advertising services SME.',
-        financials: 'Issue ₹18.80 Cr · RHP financials pending feed',
-        risk: 'SME liquidity & pending live GMP feed.',
-        reason: 'WAIT until audited RHP & subscription depth confirm demand.',
-        pros: ['Chhota issue size (₹18.80 Cr).'],
-        cons: ['SME liquidity risk high hota hai.', 'RHP & GMP feed pending.']
-      },
-      {
-        id: 'apex-infra', name: 'Apex Grid Infra', type: 'MAIN', status: 'UPCOMING', signal: 'WAIT',
-        priceBand: 'TBA', issueSize: '₹850 Cr', dates: '24–28 Dec', lastApply: '28 Dec 2026', listing: '02 Jan 2027',
-        gmp: 'Awaiting DRHP/RHP', sub: '—',
-        history: 'Sample placeholder — replace via market-feed.json.',
-        financials: 'Pending feed',
-        risk: 'Execution & working capital.',
-        reason: 'WAIT for final price band.',
-        pros: ['Infrastructure theme.'],
-        cons: ['Placeholder entry.']
-      },
-      {
-        id: 'kaveri-med', name: 'Kaveri Diagnostics', type: 'SME', status: 'CLOSING', signal: 'WAIT',
-        priceBand: '₹142–149', issueSize: '₹34.50 Cr', dates: '16–19 Dec', lastApply: '19 Dec 2026', listing: '24 Dec 2026',
-        gmp: 'Sample · verify live', sub: 'Pending',
-        history: 'Sample placeholder — replace via market-feed.json.',
-        financials: 'Pending feed',
-        risk: 'Cut-off & mandate timing.',
-        reason: 'Verify live exchange subscription.',
-        pros: ['Diagnostics sector.'],
-        cons: ['Placeholder entry.']
-      }
+      { id: 'carlsberg', name: 'Carlsberg India', type: 'MAIN', status: 'OPEN', signal: 'WAIT', priceBand: '₹404–425', issueSize: '₹3,672.80 Cr (OFS)', dates: '17–21 Dec', lastApply: '21 Dec 2026', listing: '24 Dec 2026', gmp: 'Pending / Unverified', sub: '2.32x (18 Dec)', history: 'Beer & alcobev brewer.', financials: 'FY26 PAT ₹534.51 Cr.', risk: '100% OFS & excise rules.', reason: 'Wait for final QIB depth.', pros: ['Brand recall'], cons: ['100% OFS'] },
+      { id: 'anjali', name: 'Anjali Labtech', type: 'MAIN', status: 'OPEN', signal: 'APPLY', priceBand: '₹512–539', issueSize: '₹1,100 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026', gmp: '₹275–₹303', sub: '3.09x (18 Dec)', history: 'Lab-grown diamonds.', financials: 'FY26 PAT ₹200.92 Cr.', risk: 'Export & tariff risk.', reason: 'Fresh issue dominant.', pros: ['Fresh capital'], cons: ['GMP unverified'] },
+      { id: 'apar', name: 'Apar Advertisers', type: 'SME', status: 'OPEN', signal: 'WAIT', priceBand: '₹71–75', issueSize: '₹18.80 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026', gmp: 'Pending', sub: 'Pending', history: 'SME outdoor ads.', financials: 'Pending', risk: 'SME liquidity.', reason: 'Verify RHP.', pros: ['Small issue'], cons: ['Low liquidity'] }
     ];
 
     const STATE = {
       activeTab: 'overview',
       feed: JSON.parse(JSON.stringify(DEFAULT_FEED)),
-      ipos: JSON.parse(JSON.stringify(DEFAULT_IPOS))
+      ipos: JSON.parse(JSON.stringify(DEFAULT_IPOS)),
+      searchedStocks: []
     };
 
     function fmtNum(v, dec = 2) {
@@ -410,20 +344,108 @@
       return `${n >= 0 ? '▲ +' : '▼ '}${fmtNum(n)}${p}`;
     }
 
+    function normalizeTicker(rawQuery) {
+      const cleaned = String(rawQuery || '').trim().toUpperCase().replace(/\.NS$/i, '');
+      return SYMBOL_ALIASES[cleaned] || cleaned;
+    }
+
+    function getMatchingDirectory(rawQuery) {
+      const q = normalizeTicker(rawQuery);
+      if (!q) return [];
+      const feedStocks = Array.isArray(STATE.feed.stocks) ? STATE.feed.stocks : [];
+      const pool = new Map();
+
+      feedStocks.forEach(s => {
+        const sym = String(s.symbol || s.id || '').toUpperCase().replace(/\.NS$/i, '');
+        if (sym) pool.set(sym, { symbol: sym, name: s.name || sym, cached: s });
+      });
+      STATE.searchedStocks.forEach(s => {
+        const sym = String(s.symbol || s.id || '').toUpperCase().replace(/\.NS$/i, '');
+        if (sym) pool.set(sym, { symbol: sym, name: s.name || sym, cached: s });
+      });
+      NSE_DIRECTORY.forEach(d => {
+        if (!pool.has(d.symbol)) pool.set(d.symbol, { symbol: d.symbol, name: d.name, cached: null });
+      });
+
+      const matches = Array.from(pool.values()).filter(
+        item => item.symbol.startsWith(q) || item.name.toUpperCase().includes(q)
+      );
+      if (!matches.some(m => m.symbol === q)) {
+        matches.unshift({ symbol: q, name: `${q} (NSE Lookup)`, cached: null });
+      }
+      return matches.slice(0, 8);
+    }
+
+    function renderSuggestBox(boxId, inputId, matches) {
+      const box = document.getElementById(boxId);
+      const input = document.getElementById(inputId);
+      if (!box || !input) return;
+      if (!matches.length || !input.value.trim()) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = matches.map(m => `
+        <button type="button" data-sym="${m.symbol}" class="suggest-item w-full text-left px-3 py-2 hover:bg-slate-800/80 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-bold text-amber-200">${m.symbol}</span>
+            <span class="text-slate-300 ml-1.5">${m.name}</span>
+          </div>
+          <span class="text-[10px] text-sky-300 font-mono">${m.cached && m.cached.price != null ? '₹' + fmtNum(m.cached.price) : 'FETCH'}</span>
+        </button>
+      `).join('');
+      box.classList.remove('hidden');
+
+      box.querySelectorAll('.suggest-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sym = btn.dataset.sym;
+          input.value = sym;
+          box.classList.add('hidden');
+          searchAndOpenStock(sym);
+        });
+      });
+    }
+
+    async function searchAndOpenStock(rawQuery) {
+      const clean = normalizeTicker(rawQuery);
+      if (!clean) return;
+
+      const allKnown = [...(STATE.searchedStocks || []), ...(STATE.feed.stocks || [])];
+      const existing = allKnown.find(s =>
+        String(s.symbol || s.id || '').toUpperCase().replace(/\.NS$/i, '') === clean && s.price != null
+      );
+      if (existing) {
+        openStockModal(existing.id || clean.toLowerCase(), existing);
+        return;
+      }
+
+      const badge = document.getElementById('lastUpdatedBadge');
+      const prevText = badge ? badge.textContent : '';
+      if (badge) badge.textContent = `Fetching ${clean}...`;
+
+      try {
+        const res = await fetch(`${API_BASE}/stock?symbol=${encodeURIComponent(clean)}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const item = await res.json();
+        if (item && item.symbol) {
+          item.id = item.id || clean.toLowerCase();
+          STATE.searchedStocks = [item, ...STATE.searchedStocks.filter(s => s.symbol !== item.symbol)];
+          renderTabContent();
+          openStockModal(item.id, item);
+        }
+      } catch (_) {
+        alert(`Could not fetch live data for ${clean}. Please retry shortly.`);
+      } finally {
+        if (badge && badge.textContent === `Fetching ${clean}...`) badge.textContent = prevText;
+      }
+    }
+
     function updateLastUpdatedBadge(asOfText) {
       const badge = document.getElementById('lastUpdatedBadge');
       const snap = document.getElementById('snapshotLabel');
       const label = asOfText || 'Unknown';
       if (badge) badge.textContent = `Last updated: ${label}`;
       if (snap) snap.textContent = `SNAPSHOT (${label.toUpperCase()})`;
-    }
-
-    function splitGmpAndSub(ipo, feed) {
-      const gmpMap = (feed && feed.ipoGmp) || {};
-      const subMap = (feed && feed.ipoSub) || {};
-      let gmp = gmpMap[ipo.id] ?? ipo.gmp ?? '—';
-      let sub = subMap[ipo.id] ?? ipo.sub ?? '—';
-      return { gmp, sub };
     }
 
     function mergeIposFromFeed(data) {
@@ -453,30 +475,12 @@
     function getOverallDecision(signal, isIpo = false) {
       const s = String(signal || '').toUpperCase();
       if (s === 'APPLY' || s === 'BUY') {
-        return {
-          label: isIpo ? 'APPLY' : 'BUY',
-          pill: s,
-          sub: isIpo ? 'Cutoff check after applying' : 'Check levels & risk',
-          cls: 'bg-emerald-500/15 border-emerald-400/50 text-emerald-200',
-          pillCls: 'bg-emerald-500/25 border-emerald-400/60 text-emerald-200'
-        };
+        return { label: isIpo ? 'APPLY' : 'BUY', pill: s, sub: isIpo ? 'Cutoff check' : 'Check levels & risk', cls: 'bg-emerald-500/15 border-emerald-400/50 text-emerald-200', pillCls: 'bg-emerald-500/25 border-emerald-400/60 text-emerald-200' };
       }
       if (s === "DON'T BUY" || s === 'AVOID' || s === 'SELL') {
-        return {
-          label: "DON'T BUY",
-          pill: "DON'T BUY",
-          sub: 'Wait for confirmation',
-          cls: 'bg-rose-500/15 border-rose-400/50 text-rose-200',
-          pillCls: 'bg-rose-500/25 border-rose-400/60 text-rose-200'
-        };
+        return { label: "DON'T BUY", pill: "DON'T BUY", sub: 'Wait for confirmation', cls: 'bg-rose-500/15 border-rose-400/50 text-rose-200', pillCls: 'bg-rose-500/25 border-rose-400/60 text-rose-200' };
       }
-      return {
-        label: isIpo ? "DON'T APPLY / WAIT" : 'WAIT',
-        pill: 'WAIT',
-        sub: 'Pending triggers',
-        cls: 'bg-amber-500/15 border-amber-400/50 text-amber-200',
-        pillCls: 'bg-amber-500/25 border-amber-400/60 text-amber-200'
-      };
+      return { label: isIpo ? "DON'T APPLY / WAIT" : 'WAIT', pill: 'WAIT', sub: 'Pending triggers', cls: 'bg-amber-500/15 border-amber-400/50 text-amber-200', pillCls: 'bg-amber-500/25 border-amber-400/60 text-amber-200' };
     }
 
     function applyOverallBanner(signal, isIpo = false) {
@@ -494,55 +498,19 @@
       }
     }
 
-    async function searchAndOpenStock(rawQuery) {
-      const clean = String(rawQuery || '').trim().toUpperCase().replace(/\.NS$/i, '');
-      if (!clean) return;
-
-      const list = Array.isArray(STATE.feed.stocks) ? STATE.feed.stocks : [];
-      const existing = list.find(s =>
-        String(s.id || '').toUpperCase() === clean ||
-        String(s.symbol || '').toUpperCase().replace(/\.NS$/i, '') === clean ||
-        String(s.name || '').toUpperCase() === clean
-      );
-      if (existing) {
-        openStockModal(existing.id);
-        return;
-      }
-
-      const badge = document.getElementById('lastUpdatedBadge');
-      const prevText = badge ? badge.textContent : '';
-      if (badge) badge.textContent = `Fetching ${clean}...`;
-
-      try {
-        const res = await fetch(`${API_BASE}/stock?symbol=${encodeURIComponent(clean)}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const item = await res.json();
-        if (item && item.symbol) {
-          STATE.feed.stocks = [item, ...list.filter(s => s.id !== item.id && s.symbol !== item.symbol)];
-          try { localStorage.setItem(FEED_KEY, JSON.stringify({ feed: STATE.feed, ipos: STATE.ipos })); } catch (_) {}
-          applyFeedToUI();
-          openStockModal(item.id);
-        }
-      } catch (_) {
-        alert(`Could not fetch live data for ${clean}. Please retry shortly.`);
-      } finally {
-        if (badge && badge.textContent === `Fetching ${clean}...`) badge.textContent = prevText;
-      }
-    }
-
     function renderTabContent() {
       const feed = STATE.feed || DEFAULT_FEED;
-      const stocks = Array.isArray(feed.stocks) ? feed.stocks : [];
+      const top5 = (Array.isArray(feed.stocks) ? feed.stocks : []).slice(0, 5);
+      const combinedCards = [...STATE.searchedStocks, ...top5].filter(
+        (item, idx, arr) => arr.findIndex(x => (x.symbol || x.id) === (item.symbol || item.id)) === idx
+      );
 
       const renderIpoCards = (list, emptyText) => {
-        if (!list.length) {
-          return `<div class="blue-card rounded-2xl p-4 text-xs text-slate-400">${emptyText}</div>`;
-        }
+        if (!list.length) return `<div class="blue-card rounded-2xl p-4 text-xs text-slate-400">${emptyText}</div>`;
         return `<div class="grid md:grid-cols-2 gap-3">` + list.map(ipo => {
-          const { gmp, sub } = splitGmpAndSub(ipo, feed);
-          const sigCls = ipo.signal === 'APPLY'
-            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-            : 'bg-amber-500/20 text-amber-200 border-amber-500/40';
+          const gmp = (feed.ipoGmp && feed.ipoGmp[ipo.id]) || ipo.gmp || '—';
+          const sub = (feed.ipoSub && feed.ipoSub[ipo.id]) || ipo.sub || '—';
+          const sigCls = ipo.signal === 'APPLY' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-amber-500/20 text-amber-200 border-amber-500/40';
           return `
             <div data-ipo="${ipo.id}" class="ipo-card blue-card rounded-2xl p-4 space-y-2 cursor-pointer hover:border-amber-400/50">
               <div class="flex items-start justify-between gap-2">
@@ -553,83 +521,66 @@
                 <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${sigCls}">${ipo.signal}</span>
               </div>
               <div class="text-xs text-slate-300 grid grid-cols-2 gap-1.5 pt-1">
-                <div class="rounded-lg bg-slate-950/60 border border-slate-800 px-2.5 py-1.5">
-                  <div class="text-[10px] text-slate-400 uppercase">GMP</div>
-                  <div class="text-amber-200 font-semibold">${gmp}</div>
-                </div>
-                <div class="rounded-lg bg-slate-950/60 border border-slate-800 px-2.5 py-1.5">
-                  <div class="text-[10px] text-slate-400 uppercase">SUB</div>
-                  <div class="text-sky-200 font-semibold">${sub}</div>
-                </div>
+                <div class="rounded-lg bg-slate-950/60 border border-slate-800 px-2.5 py-1.5"><div class="text-[10px] text-slate-400 uppercase">GMP</div><div class="text-amber-200 font-semibold">${gmp}</div></div>
+                <div class="rounded-lg bg-slate-950/60 border border-slate-800 px-2.5 py-1.5"><div class="text-[10px] text-slate-400 uppercase">SUB</div><div class="text-sky-200 font-semibold">${sub}</div></div>
               </div>
-              <div class="text-xs text-slate-300"><strong>Dates:</strong> ${ipo.dates} · <strong>Last Apply:</strong> ${ipo.lastApply}</div>
             </div>
           `;
         }).join('') + `</div>`;
       };
 
       const openEl = document.getElementById('tab-open');
-      if (openEl) {
-        openEl.innerHTML =
-          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🟢 LIVE OPEN IPO</div>` +
-          renderIpoCards(STATE.ipos.filter(i => i.status === 'OPEN'), 'No open IPO in feed.');
-      }
-
+      if (openEl) openEl.innerHTML = `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🟢 LIVE OPEN IPO</div>` + renderIpoCards(STATE.ipos.filter(i => i.status === 'OPEN'), 'No open IPO.');
       const upEl = document.getElementById('tab-upcoming');
-      if (upEl) {
-        upEl.innerHTML =
-          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">⏳ UPCOMING IPO</div>` +
-          renderIpoCards(STATE.ipos.filter(i => i.status === 'UPCOMING'), 'No upcoming IPO in feed.');
-      }
-
+      if (upEl) upEl.innerHTML = `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">⏳ UPCOMING IPO</div>` + renderIpoCards(STATE.ipos.filter(i => i.status === 'UPCOMING'), 'No upcoming IPO.');
       const closeEl = document.getElementById('tab-closing');
-      if (closeEl) {
-        closeEl.innerHTML =
-          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🔔 CLOSING / RECENT</div>` +
-          renderIpoCards(STATE.ipos.filter(i => i.status === 'CLOSING' || i.status === 'RECENT'), 'No closing/recent IPO in feed.');
-      }
+      if (closeEl) closeEl.innerHTML = `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🔔 CLOSING / RECENT</div>` + renderIpoCards(STATE.ipos.filter(i => i.status === 'CLOSING' || i.status === 'RECENT'), 'No closing/recent IPO.');
 
       const stockEl = document.getElementById('tab-stocks');
       if (stockEl) {
-        stockEl.innerHTML =
-          `<div class="gold-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-amber-200">🛡️ STOCK</span>
-            <form id="stockTabSearchForm" class="flex gap-1.5 w-full sm:w-auto">
-              <input id="stockTabSearchInput" type="text" placeholder="Search NSE symbol (e.g. TCS, INFY)" class="flex-1 sm:w-64 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-slate-700 text-xs text-slate-100 uppercase outline-none focus:border-amber-400" />
-              <button type="submit" class="px-3 py-1.5 rounded-xl gold-tab text-xs font-bold shrink-0">Analyze</button>
-            </form>
-          </div>` +
-          (stocks.length
-            ? `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">` + stocks.map(s => {
-                const chgNum = Number(s.chg ?? 0);
-                const chgCls = chgNum >= 0 ? 'text-emerald-400' : 'text-rose-400';
-                const sigCls = s.signal === 'BUY' ? 'text-emerald-300' : s.signal === 'WAIT' ? 'text-amber-300' : 'text-rose-300';
-                return `
-                  <div data-stock="${s.id}" class="stock-card blue-card rounded-2xl p-4 space-y-1.5 cursor-pointer hover:border-amber-400/50">
-                    <div class="flex items-center justify-between">
-                      <span class="text-sm font-bold text-white">${s.name}</span>
-                      <span class="text-xs font-bold ${sigCls}">${s.signal || '—'}</span>
-                    </div>
-                    <div class="text-lg font-mono font-bold text-white">${s.price != null ? '₹' + fmtNum(s.price) : 'Pending'}</div>
-                    <div class="text-xs font-mono ${chgCls}">${chgNum >= 0 ? '+' : ''}${chgNum.toFixed(2)}% · ${s.asOf || feed.asOf}</div>
-                    <p class="text-xs text-slate-300">${s.note || ''}</p>
-                  </div>
-                `;
-              }).join('') + `</div>`
-            : `<div class="blue-card rounded-2xl p-4 text-xs text-slate-400">No tracked stocks.</div>`);
+        stockEl.innerHTML = `
+          <div class="gold-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-amber-200">🛡️ TOP 5 + SEARCHED STOCKS</span>
+            <div class="relative w-full sm:w-80">
+              <form id="stockTabSearchForm" class="flex gap-1.5">
+                <input id="stockTabSearchInput" type="text" placeholder="Type H, T, I, R..." autocomplete="off" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-slate-700 text-xs text-slate-100 uppercase outline-none focus:border-amber-400" />
+                <button type="submit" class="px-3 py-1.5 rounded-xl gold-tab text-xs font-bold shrink-0">Analyze</button>
+              </form>
+              <div id="stockTabSuggestBox" class="hidden absolute left-0 right-0 mt-1 z-30 rounded-xl bg-slate-950 border border-amber-400/40 shadow-2xl max-h-60 overflow-y-auto divide-y divide-slate-800"></div>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">` + combinedCards.map(s => {
+            const chgNum = Number(s.chg ?? 0);
+            const chgCls = chgNum >= 0 ? 'text-emerald-400' : 'text-rose-400';
+            const sigCls = s.signal === 'BUY' ? 'text-emerald-300' : s.signal === 'WAIT' ? 'text-amber-300' : 'text-rose-300';
+            return `
+              <div data-stock="${s.id || s.symbol}" class="stock-card blue-card rounded-2xl p-4 space-y-1.5 cursor-pointer hover:border-amber-400/50">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold text-white">${s.name || s.symbol}</span>
+                  <span class="text-xs font-bold ${sigCls}">${s.signal || '—'}</span>
+                </div>
+                <div class="text-lg font-mono font-bold text-white">${s.price != null ? '₹' + fmtNum(s.price) : 'Pending'}</div>
+                <div class="text-xs font-mono ${chgCls}">${chgNum >= 0 ? '+' : ''}${chgNum.toFixed(2)}% · ${s.asOf || feed.asOf}</div>
+                <p class="text-xs text-slate-300">${s.note || ''}</p>
+              </div>
+            `;
+          }).join('') + `</div>`;
 
+        const tabInput = document.getElementById('stockTabSearchInput');
+        tabInput?.addEventListener('input', () => renderSuggestBox('stockTabSuggestBox', 'stockTabSearchInput', getMatchingDirectory(tabInput.value)));
         document.getElementById('stockTabSearchForm')?.addEventListener('submit', (e) => {
           e.preventDefault();
-          const val = document.getElementById('stockTabSearchInput')?.value;
-          searchAndOpenStock(val);
+          document.getElementById('stockTabSuggestBox')?.classList.add('hidden');
+          searchAndOpenStock(tabInput?.value);
         });
       }
 
-      document.querySelectorAll('.ipo-card').forEach(el => {
-        el.addEventListener('click', () => openIpoModal(el.dataset.ipo));
-      });
+      document.querySelectorAll('.ipo-card').forEach(el => el.addEventListener('click', () => openIpoModal(el.dataset.ipo)));
       document.querySelectorAll('.stock-card').forEach(el => {
-        el.addEventListener('click', () => openStockModal(el.dataset.stock));
+        el.addEventListener('click', () => {
+          const found = combinedCards.find(x => (x.id || x.symbol) === el.dataset.stock);
+          openStockModal(el.dataset.stock, found);
+        });
       });
     }
 
@@ -637,101 +588,59 @@
       const feed = STATE.feed || DEFAULT_FEED;
       const idx = feed.indices || {};
       updateLastUpdatedBadge(feed.asOf);
-
       const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
       setTxt('idx-nifty', fmtNum(idx.nifty));
-      const niftyChg = document.getElementById('idx-nifty-chg');
-      if (niftyChg) {
-        niftyChg.textContent = fmtChg(idx.niftyChg, idx.niftyPct);
-        niftyChg.className = `text-xs font-mono mt-0.5 ${(idx.niftyChg ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
-      }
-
       setTxt('idx-sensex', fmtNum(idx.sensex));
-      const sensexChg = document.getElementById('idx-sensex-chg');
-      if (sensexChg) {
-        sensexChg.textContent = fmtChg(idx.sensexChg, idx.sensexPct);
-        sensexChg.className = `text-xs font-mono mt-0.5 ${(idx.sensexChg ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
-      }
-
       setTxt('idx-trent', fmtNum(idx.trent));
-      const trentChg = document.getElementById('idx-trent-chg');
-      if (trentChg) {
-        trentChg.textContent = fmtChg(idx.trentChg, idx.trentPct);
-        trentChg.className = `text-xs font-mono mt-0.5 ${(idx.trentChg ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
-      }
+      setTxt('openIpoCount', String(STATE.ipos.filter(i => i.status === 'OPEN').length));
 
-      const openCount = STATE.ipos.filter(i => i.status === 'OPEN').length;
-      setTxt('openIpoCount', String(openCount));
+      const setChg = (id, chg, pct) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = fmtChg(chg, pct);
+        el.className = `text-xs font-mono mt-0.5 ${(chg ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      };
+      setChg('idx-nifty-chg', idx.niftyChg, idx.niftyPct);
+      setChg('idx-sensex-chg', idx.sensexChg, idx.sensexPct);
+      setChg('idx-trent-chg', idx.trentChg, idx.trentPct);
 
       const ipoBody = document.getElementById('ipoTrackerBody');
       if (ipoBody) {
         ipoBody.innerHTML = STATE.ipos.map(ipo => {
-          const { gmp, sub } = splitGmpAndSub(ipo, feed);
-          const sigCls = ipo.signal === 'APPLY'
-            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-            : 'bg-amber-500/20 text-amber-200 border-amber-500/40';
-          return `
-            <tr data-ipo="${ipo.id}" class="ipo-row cursor-pointer hover:bg-slate-800/40">
-              <td class="py-2.5 pr-2 font-semibold text-white">${ipo.name} <span class="text-[10px] text-slate-400">${ipo.type}</span></td>
-              <td class="py-2.5 px-2 font-mono">${ipo.priceBand}</td>
-              <td class="py-2.5 px-2 text-amber-200">${gmp}</td>
-              <td class="py-2.5 px-2 text-sky-200 font-mono">${sub}</td>
-              <td class="py-2.5 px-2 text-slate-300">${ipo.lastApply}</td>
-              <td class="py-2.5 px-2 text-center"><span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${sigCls}">${ipo.signal}</span></td>
-              <td class="py-2.5 pl-2 text-right text-slate-300">${ipo.listing}</td>
-            </tr>
-          `;
+          const gmp = (feed.ipoGmp && feed.ipoGmp[ipo.id]) || ipo.gmp || '—';
+          const sub = (feed.ipoSub && feed.ipoSub[ipo.id]) || ipo.sub || '—';
+          const sigCls = ipo.signal === 'APPLY' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-amber-500/20 text-amber-200 border-amber-500/40';
+          return `<tr data-ipo="${ipo.id}" class="ipo-row cursor-pointer hover:bg-slate-800/40"><td class="py-2.5 pr-2 font-semibold text-white">${ipo.name}</td><td class="py-2.5 px-2 font-mono">${ipo.priceBand}</td><td class="py-2.5 px-2 text-amber-200">${gmp}</td><td class="py-2.5 px-2 text-sky-200 font-mono">${sub}</td><td class="py-2.5 px-2 text-slate-300">${ipo.lastApply}</td><td class="py-2.5 px-2 text-center"><span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${sigCls}">${ipo.signal}</span></td><td class="py-2.5 pl-2 text-right text-slate-300">${ipo.listing}</td></tr>`;
         }).join('');
         ipoBody.querySelectorAll('.ipo-row').forEach(r => r.addEventListener('click', () => openIpoModal(r.dataset.ipo)));
       }
 
-      const stocks = Array.isArray(feed.stocks) ? feed.stocks : [];
+      const top5 = (Array.isArray(feed.stocks) ? feed.stocks : []).slice(0, 5);
       const watchBody = document.getElementById('watchlistBody');
       if (watchBody) {
-        watchBody.innerHTML = stocks.map(s => {
+        watchBody.innerHTML = top5.map(s => {
           const chgNum = Number(s.chg ?? 0);
           const chgCls = chgNum >= 0 ? 'text-emerald-400' : 'text-rose-400';
           const sigCls = s.signal === 'BUY' ? 'text-emerald-300' : s.signal === 'WAIT' ? 'text-amber-300' : 'text-rose-300';
-          return `
-            <tr data-stock="${s.id}" class="stock-row cursor-pointer hover:bg-slate-800/40">
-              <td class="py-2 pr-2 font-semibold text-white">${s.name}</td>
-              <td class="py-2 px-2 text-right font-mono">${s.price != null ? '₹' + fmtNum(s.price) : 'Pending'}</td>
-              <td class="py-2 px-2 text-right font-mono ${chgCls}">${chgNum >= 0 ? '+' : ''}${chgNum.toFixed(2)}%</td>
-              <td class="py-2 pl-2 text-right font-bold ${sigCls}">${s.signal || '—'}</td>
-            </tr>
-          `;
+          return `<tr data-stock="${s.id}" class="stock-row cursor-pointer hover:bg-slate-800/40"><td class="py-2 pr-2 font-semibold text-white">${s.name}</td><td class="py-2 px-2 text-right font-mono">${s.price != null ? '₹' + fmtNum(s.price) : 'Pending'}</td><td class="py-2 px-2 text-right font-mono ${chgCls}">${chgNum >= 0 ? '+' : ''}${chgNum.toFixed(2)}%</td><td class="py-2 pl-2 text-right font-bold ${sigCls}">${s.signal || '—'}</td></tr>`;
         }).join('');
         watchBody.querySelectorAll('.stock-row').forEach(r => r.addEventListener('click', () => openStockModal(r.dataset.stock)));
       }
 
-      if (Array.isArray(feed.updates) && feed.updates.length) {
-        setTxt('liveTickerText', feed.updates.join(' · '));
-      } else {
-        setTxt('liveTickerText', `Nifty 50: ${fmtNum(idx.nifty)} (${fmtChg(idx.niftyChg, idx.niftyPct)}) · Sensex: ${fmtNum(idx.sensex)} (${fmtChg(idx.sensexChg, idx.sensexPct)}) · Live API: ${feed.asOf}`);
-      }
+      setTxt('liveTickerText', (Array.isArray(feed.updates) && feed.updates.length) ? feed.updates.join(' · ') : `Nifty 50: ${fmtNum(idx.nifty)} · Sensex: ${fmtNum(idx.sensex)}`);
       renderTabContent();
     }
 
-    async function autoSyncFeed(showToast = false) {
-      const urls = [AUTO_FEED_URL, FALLBACK_FEED_URL];
-      for (const baseUrl of urls) {
+    async function autoSyncFeed() {
+      for (const baseUrl of [AUTO_FEED_URL, FALLBACK_FEED_URL]) {
         try {
           const res = await fetch(`${baseUrl}?t=${Date.now()}`, { cache: 'no-store' });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
-          STATE.feed = {
-            ...DEFAULT_FEED,
-            ...data,
-            indices: { ...DEFAULT_FEED.indices, ...(data.indices || {}) },
-            ipoGmp: { ...DEFAULT_FEED.ipoGmp, ...(data.ipoGmp || {}) },
-            ipoSub: { ...DEFAULT_FEED.ipoSub, ...(data.ipoSub || {}) }
-          };
+          STATE.feed = { ...DEFAULT_FEED, ...data, indices: { ...DEFAULT_FEED.indices, ...(data.indices || {}) }, ipoGmp: { ...DEFAULT_FEED.ipoGmp, ...(data.ipoGmp || {}) }, ipoSub: { ...DEFAULT_FEED.ipoSub, ...(data.ipoSub || {}) } };
           mergeIposFromFeed(data);
           try { localStorage.setItem(FEED_KEY, JSON.stringify({ feed: STATE.feed, ipos: STATE.ipos })); } catch (_) {}
           applyFeedToUI();
-          const status = document.getElementById('syncStatusText');
-          if (status) status.textContent = `Synced ${baseUrl} · asOf: ${STATE.feed.asOf}`;
-          if (showToast) console.log('Feed synced:', STATE.feed.asOf);
           return;
         } catch (_) {}
       }
@@ -744,177 +653,92 @@
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${tab}`)?.classList.remove('hidden');
       document.querySelectorAll('.tab-btn').forEach(b => {
-        const active = b.dataset.tab === tab;
-        b.className = active
-          ? 'tab-btn px-3 py-1.5 text-xs rounded-lg gold-tab font-bold shrink-0'
-          : 'tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0';
+        b.className = b.dataset.tab === tab ? 'tab-btn px-3 py-1.5 text-xs rounded-lg gold-tab font-bold shrink-0' : 'tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0';
       });
     }
 
     function openFeedModal() {
       document.getElementById('feedUrlInput').value = AUTO_FEED_URL;
       document.getElementById('feedJsonInput').value = JSON.stringify({ ...STATE.feed, ipos: STATE.ipos }, null, 2);
-      const m = document.getElementById('feedModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      const m = document.getElementById('feedModal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
-
-    function closeFeedModal() {
-      const m = document.getElementById('feedModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
+    function closeFeedModal() { const m = document.getElementById('feedModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
     function applyJsonFeed() {
       try {
         const parsed = JSON.parse(document.getElementById('feedJsonInput').value);
-        STATE.feed = {
-          ...DEFAULT_FEED,
-          ...parsed,
-          indices: { ...DEFAULT_FEED.indices, ...(parsed.indices || {}) },
-          ipoGmp: { ...DEFAULT_FEED.ipoGmp, ...(parsed.ipoGmp || {}) },
-          ipoSub: { ...DEFAULT_FEED.ipoSub, ...(parsed.ipoSub || {}) }
-        };
+        STATE.feed = { ...DEFAULT_FEED, ...parsed, indices: { ...DEFAULT_FEED.indices, ...(parsed.indices || {}) } };
         mergeIposFromFeed(parsed);
-        try { localStorage.setItem(FEED_KEY, JSON.stringify({ feed: STATE.feed, ipos: STATE.ipos })); } catch (_) {}
-        applyFeedToUI();
-        closeFeedModal();
-      } catch {
-        alert('Invalid JSON');
-      }
+        applyFeedToUI(); closeFeedModal();
+      } catch { alert('Invalid JSON'); }
     }
-
     async function fetchUrlFeed() {
       const url = document.getElementById('feedUrlInput').value.trim() || AUTO_FEED_URL;
-      const res = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
-      const data = await res.json();
+      const data = await (await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' })).json();
       document.getElementById('feedJsonInput').value = JSON.stringify(data, null, 2);
-      STATE.feed = {
-        ...DEFAULT_FEED,
-        ...data,
-        indices: { ...DEFAULT_FEED.indices, ...(data.indices || {}) },
-        ipoGmp: { ...DEFAULT_FEED.ipoGmp, ...(data.ipoGmp || {}) },
-        ipoSub: { ...DEFAULT_FEED.ipoSub, ...(data.ipoSub || {}) }
-      };
-      mergeIposFromFeed(data);
-      applyFeedToUI();
+      STATE.feed = { ...DEFAULT_FEED, ...data, indices: { ...DEFAULT_FEED.indices, ...(data.indices || {}) } };
+      mergeIposFromFeed(data); applyFeedToUI();
     }
-
     function clearFeed() {
       try { localStorage.removeItem(FEED_KEY); } catch (_) {}
-      STATE.feed = JSON.parse(JSON.stringify(DEFAULT_FEED));
-      STATE.ipos = JSON.parse(JSON.stringify(DEFAULT_IPOS));
-      applyFeedToUI();
-      closeFeedModal();
+      STATE.feed = JSON.parse(JSON.stringify(DEFAULT_FEED)); STATE.ipos = JSON.parse(JSON.stringify(DEFAULT_IPOS)); STATE.searchedStocks = [];
+      applyFeedToUI(); closeFeedModal();
     }
 
     function renderListItems(elId, items, fallback) {
       const el = document.getElementById(elId);
-      if (!el) return;
-      const arr = Array.isArray(items) && items.length ? items : [fallback];
-      el.innerHTML = arr.map(t => `<li>${t}</li>`).join('');
+      if (el) el.innerHTML = (Array.isArray(items) && items.length ? items : [fallback]).map(t => `<li>${t}</li>`).join('');
     }
 
     function openIpoModal(id) {
       const ipo = STATE.ipos.find(x => x.id === id);
       if (!ipo) return;
-      const { gmp, sub } = splitGmpAndSub(ipo, STATE.feed);
       document.getElementById('mTitle').textContent = `${ipo.name} (${ipo.type})`;
       document.getElementById('mSub').textContent = `${ipo.priceBand} · ${ipo.issueSize} · Listing ${ipo.listing}`;
       applyOverallBanner(ipo.signal, true);
       document.getElementById('mVerdict').innerHTML = `<strong>Reason:</strong> ${ipo.reason}`;
-      document.getElementById('mProsTitle').textContent = '✅ PROS';
-      document.getElementById('mConsTitle').textContent = '⚠️ RISKS';
-      renderListItems('mProsList', ipo.pros, ipo.financials || 'RHP check karein.');
-      renderListItems('mConsList', ipo.cons, ipo.risk || 'Risk tolerance verify karein.');
-      document.getElementById('mPoints').innerHTML = `
-        <div><strong>GMP:</strong> ${gmp} · <strong>Sub:</strong> ${sub}</div>
-        <div><strong>Overview:</strong> ${ipo.history}</div>
-        <div><strong>Financials:</strong> ${ipo.financials}</div>
-        <div><strong>Key Risk:</strong> ${ipo.risk}</div>
-      `;
-      const m = document.getElementById('modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      renderListItems('mProsList', ipo.pros, ipo.financials);
+      renderListItems('mConsList', ipo.cons, ipo.risk);
+      document.getElementById('mPoints').innerHTML = `<div><strong>GMP:</strong> ${ipo.gmp} · <strong>Sub:</strong> ${ipo.sub}</div>`;
+      const m = document.getElementById('modal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
 
-    function openStockModal(id) {
-      const s = (STATE.feed.stocks || []).find(x => x.id === id);
+    function openStockModal(id, overrideObj = null) {
+      const s = overrideObj || [...STATE.searchedStocks, ...(STATE.feed.stocks || [])].find(x => (x.id || x.symbol) === id);
       if (!s) return;
-      const fallback = DEFAULT_FEED.stocks.find(x => x.id === id) || {};
-      const pros = Array.isArray(s.pros) && s.pros.length ? s.pros : (fallback.pros || []);
-      const cons = Array.isArray(s.cons) && s.cons.length ? s.cons : (fallback.cons || []);
-      document.getElementById('mTitle').textContent = `${s.name}`;
+      document.getElementById('mTitle').textContent = `${s.name || s.symbol}`;
       document.getElementById('mSub').textContent = `${s.symbol || ''} · ${s.asOf || STATE.feed.asOf}`;
       applyOverallBanner(s.signal, false);
       document.getElementById('mVerdict').innerHTML = `<strong>Snapshot:</strong> ${s.price != null ? '₹' + fmtNum(s.price) : 'LTP Pending'} (${Number(s.chg ?? 0) >= 0 ? '+' : ''}${Number(s.chg ?? 0).toFixed(2)}%) — ${s.note || ''}`;
-      document.getElementById('mProsTitle').textContent = '✅ PROS';
-      document.getElementById('mConsTitle').textContent = '⚠️ RISKS';
-      renderListItems('mProsList', pros, 'Check fundamentals and support.');
-      renderListItems('mConsList', cons, 'Check volatility and valuation.');
-      document.getElementById('mPoints').innerHTML = `
-        <div><strong>Note:</strong> Verify live broker RSI, EMA 20/50, and volume before entry.</div>
-      `;
-      const m = document.getElementById('modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      renderListItems('mProsList', s.pros, 'Check fundamentals and support.');
+      renderListItems('mConsList', s.cons, 'Check volatility and valuation.');
+      document.getElementById('mPoints').innerHTML = `<div><strong>Note:</strong> Verify live broker RSI, EMA 20/50, and volume before entry.</div>`;
+      const m = document.getElementById('modal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
 
-    function closeModal() {
-      const m = document.getElementById('modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
+    function closeModal() { const m = document.getElementById('modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
     function tickClock() {
-      const now = new Date();
-      const ist = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
-      const hh = String(ist.getHours()).padStart(2, '0');
-      const mm = String(ist.getMinutes()).padStart(2, '0');
-      const ss = String(ist.getSeconds()).padStart(2, '0');
-
+      const ist = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+      const hh = String(ist.getHours()).padStart(2, '0'), mm = String(ist.getMinutes()).padStart(2, '0'), ss = String(ist.getSeconds()).padStart(2, '0');
       const clockEl = document.getElementById('istClock');
       if (clockEl) clockEl.textContent = `${hh}:${mm}:${ss}`;
-
-      // Real-time NSE/BSE status (Mon-Fri, 09:15 - 15:30 IST)
-      const day = ist.getDay(); // 0 = Sun, 6 = Sat
-      const totalMins = ist.getHours() * 60 + ist.getMinutes();
-      const isWeekend = (day === 0 || day === 6);
-      const isOpen = !isWeekend && totalMins >= (9 * 60 + 15) && totalMins <= (15 * 60 + 30);
-
-      const badge = document.getElementById('marketBadge');
-      const headerSess = document.getElementById('headerSession');
-      const dateLbl = document.getElementById('marketDateLabel');
-      const headerSub = document.getElementById('headerSub');
-
-      const dateStr = ist.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
-      if (headerSub) headerSub.textContent = dateStr;
-
+      const day = ist.getDay(), mins = ist.getHours() * 60 + ist.getMinutes();
+      const isOpen = day >= 1 && day <= 5 && mins >= 555 && mins <= 930;
+      const badge = document.getElementById('marketBadge'), headerSess = document.getElementById('headerSession'), dateLbl = document.getElementById('marketDateLabel'), headerSub = document.getElementById('headerSub');
+      if (headerSub) headerSub.textContent = ist.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
       if (isOpen) {
-        if (badge) {
-          badge.textContent = 'LIVE / OPEN';
-          badge.className = 'inline-block w-full text-center py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-black text-xs tracking-wider';
-        }
-        if (headerSess) {
-          headerSess.textContent = 'OPEN';
-          headerSess.className = 'font-semibold text-emerald-400';
-        }
+        if (badge) { badge.textContent = 'LIVE / OPEN'; badge.className = 'inline-block w-full text-center py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-black text-xs tracking-wider'; }
+        if (headerSess) { headerSess.textContent = 'OPEN'; headerSess.className = 'font-semibold text-emerald-400'; }
         if (dateLbl) dateLbl.textContent = 'Mon–Fri · 09:15–15:30 IST';
       } else {
-        if (badge) {
-          badge.textContent = 'CLOSED';
-          badge.className = 'inline-block w-full text-center py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-black text-xs tracking-wider';
-        }
-        if (headerSess) {
-          headerSess.textContent = 'CLOSED';
-          headerSess.className = 'font-semibold text-rose-400';
-        }
-        if (dateLbl) dateLbl.textContent = isWeekend ? 'Weekend' : 'After Hours';
+        if (badge) { badge.textContent = 'CLOSED'; badge.className = 'inline-block w-full text-center py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-black text-xs tracking-wider'; }
+        if (headerSess) { headerSess.textContent = 'CLOSED'; headerSess.className = 'font-semibold text-rose-400'; }
+        if (dateLbl) dateLbl.textContent = (day === 0 || day === 6) ? 'Weekend' : 'After Hours';
       }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('syncNowBtn')?.addEventListener('click', () => autoSyncFeed(true));
+      document.getElementById('syncNowBtn')?.addEventListener('click', () => autoSyncFeed());
       document.getElementById('openFeedBtn')?.addEventListener('click', openFeedModal);
       document.getElementById('goOpenTabBtn')?.addEventListener('click', () => switchTab('open'));
       document.getElementById('goStocksTabBtn')?.addEventListener('click', () => switchTab('stocks'));
@@ -923,15 +747,20 @@
       document.getElementById('fetchFeedBtn')?.addEventListener('click', fetchUrlFeed);
       document.getElementById('clearFeedBtn')?.addEventListener('click', clearFeed);
       document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
+
+      const ovInput = document.getElementById('overviewSearchInput');
+      ovInput?.addEventListener('input', () => renderSuggestBox('overviewSuggestBox', 'overviewSearchInput', getMatchingDirectory(ovInput.value)));
       document.getElementById('overviewSearchForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const val = document.getElementById('overviewSearchInput')?.value;
-        searchAndOpenStock(val);
+        document.getElementById('overviewSuggestBox')?.classList.add('hidden');
+        searchAndOpenStock(ovInput?.value);
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#overviewSearchForm') && !e.target.closest('#overviewSuggestBox')) document.getElementById('overviewSuggestBox')?.classList.add('hidden');
+        if (!e.target.closest('#stockTabSearchForm') && !e.target.closest('#stockTabSuggestBox')) document.getElementById('stockTabSuggestBox')?.classList.add('hidden');
       });
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
       try {
         const cached = localStorage.getItem(FEED_KEY);
         if (cached) {
@@ -941,10 +770,10 @@
         }
       } catch (_) {}
       applyFeedToUI();
-      autoSyncFeed(false);
+      autoSyncFeed();
       tickClock();
       setInterval(tickClock, 1000);
-      setInterval(() => autoSyncFeed(false), 30 * 60 * 1000);
+      setInterval(autoSyncFeed, 30 * 60 * 1000);
     });
   </script>
 </body>
