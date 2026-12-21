@@ -3,897 +3,341 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#030a18" />
-  <title>Indian Stock Market Dashboard — IPO Pulse</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>MARKET DASHBOARD</title>
   <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-2: #182133;
+      --border: #25314a;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --green-bg: rgba(22, 163, 74, 0.14);
+      --amber-bg: rgba(217, 119, 6, 0.14);
+      --red-bg: rgba(220, 38, 38, 0.14);
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
     body {
-      background:
-        radial-gradient(900px 420px at 85% -5%, rgba(245,185,66,0.14), transparent 60%),
-        radial-gradient(700px 380px at 10% 0%, rgba(14,165,233,0.12), transparent 55%),
-        linear-gradient(180deg, #040d21 0%, #020814 100%);
-      color: #f1f5f9;
-      min-height: 100vh;
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
     }
-    .gold-card {
-      background: linear-gradient(160deg, rgba(10,25,52,0.95) 0%, rgba(5,15,34,0.96) 100%);
-      border: 1px solid rgba(245, 185, 66, 0.32);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
     }
-    .blue-card {
-      background: linear-gradient(160deg, rgba(8,22,46,0.96) 0%, rgba(4,12,28,0.98) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
     }
-    .gold-tab {
-      background: linear-gradient(90deg, #d99a26 0%, #f5c65b 100%);
-      color: #0b1220;
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
-    .marquee-wrap { overflow: hidden; white-space: nowrap; }
-    .marquee-track {
-      display: inline-block;
-      padding-left: 100%;
-      animation: marquee 42s linear infinite;
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
     }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
+    button, input {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
     }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      background: var(--panel-2);
+    }
+    button:hover { border-color: var(--accent); }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 22px 0 10px;
+    }
+    .indices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .card-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .card-val { font-size: 22px; font-weight: 700; margin-top: 6px; }
+    .chg { font-size: 12px; margin-top: 4px; font-weight: 600; }
+    .up { color: #4ade80; }
+    .down { color: #f87171; }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-row input { flex: 1; text-transform: uppercase; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .stock-list { display: flex; flex-direction: column; gap: 8px; }
+    .stock-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+    .stock-row.active, .stock-row:hover { border-color: var(--accent); background: var(--panel-2); }
+    .sym { font-size: 11px; color: var(--muted); }
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .badge[data-signal="BUY"] { color: #4ade80; background: var(--green-bg); }
+    .badge[data-signal="WAIT"] { color: #fbbf24; background: var(--amber-bg); }
+    .badge[data-signal="DON'T BUY"] { color: #f87171; background: var(--red-bg); }
+    .detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .detail-price { font-size: 28px; font-weight: 700; margin: 10px 0 4px; }
+    .note { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    ul { margin: 6px 0 14px 18px; padding: 0; font-size: 13px; line-height: 1.55; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
   </style>
 </head>
-<body class="font-sans antialiased">
-
-  <div id="appShell" class="pb-16">
-    <header class="sticky top-0 z-30 bg-[#040d21]/95 backdrop-blur border-b border-amber-400/20">
-      <div class="max-w-7xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="flex items-center gap-2 shrink-0">
-            <div class="px-2 py-1 rounded bg-white/5 border border-white/10 text-[11px] font-black tracking-wider text-white">BSE</div>
-            <div class="h-5 w-px bg-amber-400/40"></div>
-            <div class="px-2 py-1 rounded bg-amber-400/10 border border-amber-400/30 text-[11px] font-black tracking-wider text-amber-300">NSE</div>
-          </div>
-          <div class="min-w-0">
-            <h1 class="font-bold text-sm sm:text-lg text-white truncate tracking-wide">MARKET DASHBOARD</h1>
-            <p id="headerSub" class="text-[10px] sm:text-xs text-amber-200/80 tracking-[0.18em] uppercase truncate">19 DEC 2026</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span id="lastUpdatedBadge" class="px-2.5 py-1 text-[11px] rounded-lg bg-slate-900/90 text-amber-200 border border-amber-400/25 font-mono">
-            Last updated: loading...
-          </span>
-          <span class="text-[11px] text-slate-400 hidden sm:inline mr-1">
-            IST: <span id="istClock" class="text-slate-200 font-mono">--:--:--</span> · <span id="headerSession" class="font-semibold">CLOSED</span>
-          </span>
-          <button id="syncNowBtn" type="button" class="px-2.5 py-1 text-xs rounded-lg bg-emerald-500/15 text-emerald-200 border border-emerald-400/35 font-semibold">Sync Now</button>
-          <button id="openFeedBtn" type="button" class="px-2.5 py-1 text-xs rounded-lg bg-amber-400/15 text-amber-200 border border-amber-400/35 font-semibold">Live Feed JSON</button>
-        </div>
-      </div>
-      <div class="max-w-7xl mx-auto px-3 pb-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
-        <button data-tab="overview" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg gold-tab font-bold shrink-0">📊 MARKET OVERVIEW</button>
-        <button data-tab="open" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🟢 LIVE OPEN IPO</button>
-        <button data-tab="upcoming" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">⏳ UPCOMING IPO</button>
-        <button data-tab="closing" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🔔 CLOSING / RECENT</button>
-        <button data-tab="stocks" type="button" class="tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0">🛡️ STOCK</button>
-      </div>
-    </header>
-
-    <main class="max-w-7xl mx-auto px-3 py-4 space-y-4">
-      <section id="tab-overview" class="tab-panel space-y-4">
-        <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-t-xl gold-tab text-xs font-bold">
-            <span>📈</span> <span id="snapshotLabel">SNAPSHOT (18 DEC 2026)</span>
-          </div>
-          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-2">
-            <div class="gold-card rounded-2xl p-3.5">
-              <div class="text-xs text-slate-300 font-medium">Nifty 50</div>
-              <div id="idx-nifty" class="text-lg sm:text-xl font-bold font-mono mt-1 text-white">25,728.55</div>
-              <div id="idx-nifty-chg" class="text-xs font-mono text-emerald-400 mt-0.5">▲ +68.30 (+0.27%)</div>
-            </div>
-            <div class="gold-card rounded-2xl p-3.5">
-              <div class="text-xs text-slate-300 font-medium">Sensex</div>
-              <div id="idx-sensex" class="text-lg sm:text-xl font-bold font-mono mt-1 text-white">83,654.40</div>
-              <div id="idx-sensex-chg" class="text-xs font-mono text-emerald-400 mt-0.5">▲ +67.85 (+0.08%)</div>
-            </div>
-            <div class="gold-card rounded-2xl p-3.5">
-              <div class="text-xs text-slate-300 font-medium">Trent (NSE)</div>
-              <div id="idx-trent" class="text-lg sm:text-xl font-bold font-mono mt-1 text-white">3,195.90</div>
-              <div id="idx-trent-chg" class="text-xs font-mono text-rose-400 mt-0.5">▼ -25.10 (-0.78%)</div>
-            </div>
-            <div class="gold-card rounded-2xl p-3.5">
-              <div class="text-xs text-slate-300 font-medium">OPEN IPO</div>
-              <div id="openIpoCount" class="text-lg sm:text-xl font-bold font-mono mt-1 text-emerald-300">3</div>
-              <div class="text-xs text-slate-400 mt-0.5">MAIN + SME</div>
-            </div>
-            <div class="gold-card rounded-2xl p-3.5 col-span-2 md:col-span-1 flex flex-col justify-between">
-              <div class="flex items-center gap-1.5 text-xs text-amber-200 font-medium"><span>🕒</span> NSE/BSE</div>
-              <div class="mt-1.5">
-                <span id="marketBadge" class="inline-block w-full text-center py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-black text-xs tracking-wider">CLOSED</span>
-              </div>
-              <div id="marketDateLabel" class="text-[11px] text-slate-300 mt-1.5 text-center">Weekend</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="blue-card rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-              <span class="text-amber-300">💼</span> IPO
-            </h2>
-            <button id="goOpenTabBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">OPEN IPO →</button>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs min-w-[780px]">
-              <thead class="text-slate-400 border-b border-slate-800">
-                <tr>
-                  <th class="py-2 pr-2 font-semibold">Company</th>
-                  <th class="py-2 px-2 font-semibold">Price Band</th>
-                  <th class="py-2 px-2 font-semibold">GMP</th>
-                  <th class="py-2 px-2 font-semibold">Sub</th>
-                  <th class="py-2 px-2 font-semibold">Last Apply</th>
-                  <th class="py-2 px-2 font-semibold text-center">Overall</th>
-                  <th class="py-2 pl-2 font-semibold text-right">Listing</th>
-                </tr>
-              </thead>
-              <tbody id="ipoTrackerBody" class="divide-y divide-slate-800/70"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="grid lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-6 blue-card rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5"><span class="text-amber-300">★</span> STOCK</h2>
-              <button id="goStocksTabBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-200 hover:border-amber-400">ALL →</button>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="text-slate-400 border-b border-slate-800">
-                  <tr>
-                    <th class="py-2 pr-2">Symbol</th>
-                    <th class="py-2 px-2 text-right">Price (₹)</th>
-                    <th class="py-2 px-2 text-right">Chg %</th>
-                    <th class="py-2 pl-2 text-right">Overall</th>
-                  </tr>
-                </thead>
-                <tbody id="watchlistBody" class="divide-y divide-slate-800/70"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 gold-card rounded-2xl p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-2.5">
-              <h2 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-1.5"><span>⚡</span> NOTES</h2>
-              <ul id="updatesList" class="space-y-2 text-xs text-slate-200 leading-relaxed">
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Carlsberg India IPO</strong> (₹404–425, 35 sh, 100% OFS ₹3,672.80 Cr): 2.32x sub (18 Dec); FY26 PAT ₹534.51 Cr.</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Anjali Labtech IPO</strong> (₹512–539, 27 sh, ₹1,100 Cr): 3.09x sub (18 Dec); FY26 PAT ₹200.92 Cr.</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>18 Dec Movers:</strong> Cipla +4.18%, SBI +2.23%, Hindalco +2.38%, Trent -0.78%.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="tab-open" class="tab-panel hidden space-y-3"></section>
-      <section id="tab-upcoming" class="tab-panel hidden space-y-3"></section>
-      <section id="tab-closing" class="tab-panel hidden space-y-3"></section>
-      <section id="tab-stocks" class="tab-panel hidden space-y-3"></section>
-    </main>
-
-    <footer class="fixed bottom-0 inset-x-0 z-40 bg-[#040d21]/98 border-t-2 border-amber-400/60 backdrop-blur">
-      <div class="max-w-7xl mx-auto px-3 py-2 flex items-center gap-2.5">
-        <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-black tracking-wider uppercase">● LIVE</span>
-        <div class="marquee-wrap flex-1 text-xs text-amber-100 font-medium">
-          <div id="liveTickerText" class="marquee-track">
-            Carlsberg India IPO: ₹404–425 (2.32x sub, OFS ₹3,672.80 Cr) · Anjali Labtech IPO: ₹512–539 (3.09x sub) · Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%).
-          </div>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Live Feed JSON Modal -->
-  <div id="feedModal" class="fixed inset-0 z-50 hidden bg-black/75 p-3 items-center justify-center">
-    <div class="gold-card rounded-2xl max-w-xl w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h2 class="text-base font-bold text-white">LIVE FEED JSON</h2>
-          <p id="syncStatusText" class="text-xs text-slate-400">./market-feed.json</p>
-        </div>
-        <button id="closeFeedBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs">Close</button>
-      </div>
-      <div class="space-y-1.5">
-        <label class="text-xs text-amber-200">JSON Endpoint URL</label>
-        <input id="feedUrlInput" type="url" placeholder="./market-feed.json" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100" />
-      </div>
-      <div class="space-y-1.5">
-        <label class="text-xs text-amber-200">JSON Snapshot</label>
-        <textarea id="feedJsonInput" rows="8" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-slate-100"></textarea>
-      </div>
-      <div class="flex gap-2 flex-wrap">
-        <button id="applyFeedBtn" type="button" class="px-4 py-2 rounded-xl gold-tab text-xs font-bold">Apply Feed</button>
-        <button id="fetchFeedBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold">Fetch URL</button>
-        <button id="clearFeedBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-semibold">Reset Default</button>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">MARKET DASHBOARD</div>
+      <div class="meta">
+        <span id="asOf">SYNCING...</span>
+        <button id="syncBtn" type="button">SYNC NOW</button>
       </div>
     </div>
-  </div>
 
-  <!-- Detailed Modal with Single Overall Decision Banner -->
-  <div id="modal" class="fixed inset-0 z-50 hidden bg-black/80 p-3 items-center justify-center">
-    <div class="gold-card rounded-2xl max-w-xl w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h2 id="mTitle" class="text-lg font-bold text-white flex items-center gap-2 flex-wrap"></h2>
-          <p id="mSub" class="text-xs text-amber-200/80"></p>
-        </div>
-        <button id="closeModalBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-200">Close</button>
-      </div>
+    <div class="section-title">INDICES</div>
+    <div class="indices" id="indicesGrid"></div>
 
-      <div id="mOverallBanner" class="rounded-2xl border p-3.5 flex items-center justify-between gap-3">
-        <div>
-          <div class="text-[10px] uppercase tracking-widest opacity-80 font-bold">OVERALL</div>
-          <div id="mOverallLabel" class="text-lg sm:text-xl font-black tracking-wide">DON'T BUY / WAIT</div>
-          <div id="mOverallSub" class="text-xs opacity-90 mt-0.5"></div>
-        </div>
-        <span id="mOverallPill" class="px-3 py-1.5 rounded-xl text-xs font-black border shrink-0">WAIT</span>
-      </div>
+    <div class="section-title">NSE STOCKS & SIGNALS</div>
+    <form class="search-row" id="searchForm">
+      <input id="searchInput" type="text" placeholder="SEARCH NSE SYMBOL (E.G. TCS, INFY, RELIANCE)" autocomplete="off" />
+      <button type="submit">ANALYZE</button>
+    </form>
 
-      <div id="mVerdict" class="text-xs sm:text-sm bg-slate-950/90 border border-amber-400/30 rounded-xl p-3 text-slate-100"></div>
-      <div class="grid sm:grid-cols-2 gap-3">
-        <div class="rounded-xl bg-emerald-950/40 border border-emerald-500/30 p-3 space-y-1.5">
-          <h3 id="mProsTitle" class="text-xs font-bold text-emerald-300">✅ PROS</h3>
-          <ul id="mProsList" class="text-xs text-slate-200 space-y-1 list-disc list-inside leading-relaxed"></ul>
-        </div>
-        <div class="rounded-xl bg-rose-950/40 border border-rose-500/30 p-3 space-y-1.5">
-          <h3 id="mConsTitle" class="text-xs font-bold text-rose-300">⚠️ RISKS</h3>
-          <ul id="mConsList" class="text-xs text-slate-200 space-y-1 list-disc list-inside leading-relaxed"></ul>
-        </div>
+    <div class="grid-2">
+      <div class="stock-list" id="stockList"></div>
+      <div class="card" id="detailPanel">
+        <div class="card-label">SELECT OR SEARCH A STOCK</div>
       </div>
-      <div id="mPoints" class="text-xs text-slate-300 bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-1"></div>
+    </div>
+
+    <div class="section-title">IPO GMP & SUBSCRIPTION</div>
+    <div class="card" style="padding: 0; overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>IPO</th>
+            <th>GMP</th>
+            <th>EST. GAIN</th>
+            <th>SUBSCRIPTION</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody id="ipoBody"></tbody>
+      </table>
     </div>
   </div>
 
   <script>
-    const FEED_KEY = "ipo_pulse_feed_v32";
-    const AUTO_FEED_URL = "./market-feed.json";
+    const API_BASE = "https://market-api-ipt5.onrender.com";
+    let stocks = [];
+    let selectedSymbol = null;
 
-    const DEFAULT_FEED = {
-      asOf: "18 Dec 2026 Close",
-      indices: {
-        nifty: 25728.55, niftyChg: 68.30, niftyPct: 0.27,
-        sensex: 83654.40, sensexChg: 67.85, sensexPct: 0.08,
-        trent: 3195.90, trentChg: -25.10, trentPct: -0.78
-      },
-      stocks: [
-        {
-          id: "cipla", name: "Cipla", price: 1584.00, chg: 4.18, signal: "BUY", asOf: "18 Dec 2026",
-          note: "Day gainer (+4.18%) in 18 Dec session.",
-          pros: [
-            "Strong intraday momentum (+4.18% close) showing buying interest.",
-            "Defensive pharma sector business with diversified India + US mix.",
-            "Relatively lower cyclical risk compared to metals/commodities."
-          ],
-          cons: [
-            "Single-day sharp rally ke baad chasing par pullback risk hota hai.",
-            "USFDA plant inspection aur pricing pressure pharma stocks ka ongoing risk hai.",
-            "Live RSI / EMA / P/E data is static feed mein verify karna zaroori hai."
-          ]
-        },
-        {
-          id: "sbi", name: "SBI", price: 1107.00, chg: 2.23, signal: "BUY", asOf: "18 Dec 2026",
-          note: "PSU bank strength (+2.23%) in 18 Dec session.",
-          pros: [
-            "Desh ka sabse bada PSU bank — strong deposit franchise & branch reach.",
-            "18 Dec session mein positive move (+2.23%) aur broad banking strength.",
-            "Long-term credit growth ke saath proxy play."
-          ],
-          cons: [
-            "Interest rate cuts aur NIM compression ka pressure.",
-            "Macro slowdown mein asset quality / NPA cycle badal sakti hai.",
-            "Entry se pehle live P/B valuation aur support levels check karein."
-          ]
-        },
-        {
-          id: "hindalco", name: "Hindalco", price: 935.95, chg: 2.38, signal: "BUY", asOf: "18 Dec 2026",
-          note: "Metals rally (+2.38%) in 18 Dec session.",
-          pros: [
-            "Global aluminium & copper demand ke saath positive momentum (+2.38%).",
-            "Novelis ke through global value-added product diversification.",
-            "Integrated operations help manage domestic input costs."
-          ],
-          cons: [
-            "Metals highly cyclical hote hain — China demand aur global prices par high dependency.",
-            "Commodity price drop aane par margins aur stock dono tezi se girte hain.",
-            "Short-term swing ke liye stop-loss aur global cues zaroori hain."
-          ]
-        },
-        {
-          id: "trent", name: "Trent", price: 3195.90, chg: -0.78, signal: "DON'T BUY", asOf: "18 Dec 2026",
-          note: "Mild pullback (-0.78%) at NSE close.",
-          pros: [
-            "Strong retail execution (Zudio / Westside) aur aggressive store expansion.",
-            "Brand recall aur organized value-fashion growth tailwind."
-          ],
-          cons: [
-            "Negative close (-0.78%) — jab tak support confirm na ho, dip catching risky ho sakta hai.",
-            "High-growth retail stocks mein valuation aksar mehenga rehta hai.",
-            "Same-store sales growth aur margin trend zaroor check karein."
-          ]
-        },
-        {
-          id: "icici", name: "ICICI Bank", price: null, chg: -1.02, signal: "DON'T BUY", asOf: "18 Dec 2026",
-          note: "LTP feed pending (-1.02% session move).",
-          pros: [
-            "Strong private-sector banking franchise aur digital lending ecosystem.",
-            "Historically healthy asset quality & return ratios compared to peers."
-          ],
-          cons: [
-            "Is feed mein live LTP pending hai — bina exact price dekhe blind order nahi lagana chahiye.",
-            "Session move negative (-1.02%); short-term weakness possible.",
-            "Live broker depth aur key moving averages check karne ke baad hi decision lein."
-          ]
-        }
-      ],
-      ipoGmp: {
-        carlsberg: "Pending / Unverified",
-        anjali: "₹275–₹303 (unverified)"
-      },
-      ipoSub: {
-        carlsberg: "2.32x (18 Dec)",
-        anjali: "3.09x (18 Dec)"
-      },
-      updates: [
-        "Carlsberg India IPO: ₹404–425 (2.32x sub, OFS ₹3,672.80 Cr)",
-        "Anjali Labtech IPO: ₹512–539 (3.09x sub, ₹1,100 Cr)",
-        "Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%)"
-      ]
-    };
+    const fmtNum = (v) => (typeof v === "number" && !Number.isNaN(v)
+      ? v.toLocaleString("en-IN", { maximumFractionDigits: 2 })
+      : "—");
 
-    const DEFAULT_IPOS = [
-      {
-        id: 'carlsberg', name: 'Carlsberg India', type: 'MAIN', status: 'OPEN', signal: 'WAIT',
-        priceBand: '₹404–425', issueSize: '₹3,672.80 Cr (OFS)', dates: '17–21 Dec', lastApply: '21 Dec 2026', listing: '24 Dec 2026',
-        gmp: 'Pending / Unverified', sub: '2.32x (18 Dec)',
-        history: 'Beer & alcobev brewer (35 sh = ₹14,875); 100% OFS by promoters.',
-        financials: 'FY26 PAT ₹534.51 Cr; Revenue ₹8,708.79 Cr (vs FY25 ₹8,906.49 Cr); Debt/Equity negligible.',
-        risk: '~69.69% sales tied to Tuborg Strong; 90.30% gross sales in top 7 states; state excise/pricing controls.',
-        reason: 'Zero fresh capital goes to company; wait for final QIB subscription & valuation comfort.',
-        pros: [
-          'Strong brand recognition (Tuborg, Carlsberg) aur established pan-India distribution.',
-          'Healthy profitability (FY26 PAT ₹534.51 Cr) with negligible debt on balance sheet.',
-          '2.32x subscribed as of 18 Dec indicating decent institutional/market interest.'
-        ],
-        cons: [
-          '100% OFS (₹3,672.80 Cr) — company ko business expansion ke liye naya paisa nahi milega.',
-          'FY26 revenue (₹8,708.79 Cr) FY25 (₹8,906.49 Cr) se thoda neeche raha.',
-          'High product & state concentration (~69.69% Tuborg Strong; 90.30% sales top 7 states mein) aur state excise/pricing risk.'
-        ]
-      },
-      {
-        id: 'anjali', name: 'Anjali Labtech', type: 'MAIN', status: 'OPEN', signal: 'APPLY',
-        priceBand: '₹512–539', issueSize: '₹1,100 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
-        gmp: '₹275–₹303 (unverified)', sub: '3.09x (18 Dec)',
-        history: 'Lab-grown diamonds & MPCVD machines (27 sh = ₹14,553); ₹925 Cr fresh + ₹175 Cr OFS.',
-        financials: 'FY26 PAT ₹200.92 Cr (+37% YoY); EBITDA margin ~42.93%.',
-        risk: 'Customer concentration, falling export share & tariff exposure; unofficial GMP unverified.',
-        reason: 'Strong PAT growth on paper; only for high-risk IPO allocation after checking cutoff.',
-        pros: [
-          'Fresh issue dominant hai (₹925 Cr fresh + ₹175 Cr OFS) — capital company growth mein lagega.',
-          'Strong bottom-line growth: FY26 PAT ₹200.92 Cr (+37% YoY) aur high EBITDA margin (~42.93%).',
-          '3.09x subscription as of 18 Dec; active demand across categories.'
-        ],
-        cons: [
-          'Customer concentration aur global lab-grown diamond pricing volatility ka risk.',
-          'Export share / global tariff changes earnings par direct asar daal sakte hain.',
-          'Unofficial GMP numbers unverified hote hain — sirf GMP dekh kar apply na karein.'
-        ]
-      },
-      {
-        id: 'apar', name: 'Apar Advertisers', type: 'SME', status: 'OPEN', signal: 'WAIT',
-        priceBand: '₹71–75', issueSize: '₹18.80 Cr', dates: '18–22 Dec', lastApply: '22 Dec 2026', listing: '28 Dec 2026',
-        gmp: 'Feed pending', sub: 'Feed pending',
-        history: 'Outdoor/advertising services SME.',
-        financials: 'Issue ₹18.80 Cr · RHP financials pending feed',
-        risk: 'SME liquidity & pending live GMP feed.',
-        reason: 'WAIT until audited RHP & subscription depth confirm demand.',
-        pros: ['Chhota issue size (₹18.80 Cr) — high demand aane par sharp listing movement possible.'],
-        cons: [
-          'SME IPOs mein minimum lot size bada aur listing ke baad liquidity risk high hota hai.',
-          'Audited RHP financials aur live GMP feed abhi pending hai.'
-        ]
-      },
-      {
-        id: 'apex-infra', name: 'Apex Grid Infra', type: 'MAIN', status: 'UPCOMING', signal: 'WAIT',
-        priceBand: 'TBA', issueSize: '₹850 Cr', dates: '24–28 Dec', lastApply: '28 Dec 2026', listing: '02 Jan 2027',
-        gmp: 'Awaiting DRHP/RHP', sub: '—',
-        history: 'Sample placeholder — replace via market-feed.json.',
-        financials: 'Pending feed',
-        risk: 'Execution & working capital.',
-        reason: 'WAIT for final price band.',
-        pros: ['Infrastructure theme — final details RHP aane par add honge.'],
-        cons: ['Placeholder entry hai; price band aur financials abhi announce nahi hue.']
-      },
-      {
-        id: 'kaveri-med', name: 'Kaveri Diagnostics', type: 'SME', status: 'CLOSING', signal: 'WAIT',
-        priceBand: '₹142–149', issueSize: '₹34.50 Cr', dates: '16–19 Dec', lastApply: '19 Dec 2026', listing: '24 Dec 2026',
-        gmp: 'Sample · verify live', sub: 'Pending',
-        history: 'Sample placeholder — replace via market-feed.json.',
-        financials: 'Pending feed',
-        risk: 'Cut-off & mandate timing.',
-        reason: 'Verify live exchange subscription.',
-        pros: ['Diagnostics sector defensive demand — RHP verify karein.'],
-        cons: ['Placeholder entry hai; live exchange subscription aur mandate cutoff check karein.']
+    const normSignal = (s) => (s === "BUY" || s === "DON'T BUY" ? s : "WAIT");
+
+    function renderIndices(idx = {}) {
+      const items = [
+        { label: "NIFTY 50", val: idx.nifty, chg: idx.niftyChg, pct: idx.niftyPct },
+        { label: "SENSEX", val: idx.sensex, chg: idx.sensexChg, pct: idx.sensexPct },
+        { label: "TRENT", val: idx.trent, chg: idx.trentChg, pct: idx.trentPct }
+      ];
+      document.getElementById("indicesGrid").innerHTML = items.map((it) => {
+        const up = (it.chg ?? 0) >= 0;
+        return `
+          <div class="card">
+            <div class="card-label">${it.label}</div>
+            <div class="card-val">${fmtNum(it.val)}</div>
+            <div class="chg ${up ? "up" : "down"}">${it.chg != null ? `${up ? "+" : ""}${fmtNum(it.chg)} (${up ? "+" : ""}${fmtNum(it.pct)}%)` : "—"}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDetail(stock) {
+      const panel = document.getElementById("detailPanel");
+      if (!stock) {
+        panel.innerHTML = `<div class="card-label">NO STOCK DATA</div>`;
+        return;
       }
-    ];
-
-    const STATE = {
-      activeTab: 'overview',
-      feed: JSON.parse(JSON.stringify(DEFAULT_FEED)),
-      ipos: JSON.parse(JSON.stringify(DEFAULT_IPOS))
-    };
-
-    function fmtNum(v, dec = 2) {
-      if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
-      return Number(v).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      const sig = normSignal(stock.signal);
+      const up = (stock.absChg ?? 0) >= 0;
+      const pros = (stock.pros || []).map((p) => `<li>${p}</li>`).join("");
+      const cons = (stock.cons || []).map((c) => `<li>${c}</li>`).join("");
+      panel.innerHTML = `
+        <div class="detail-head">
+          <div>
+            <div class="card-label">${stock.symbol || ""} · ${stock.source || "LIVE"}</div>
+            <div style="font-size:18px;font-weight:700;">${stock.name || stock.symbol}</div>
+          </div>
+          <span class="badge" data-signal="${sig}">${sig}</span>
+        </div>
+        <div class="detail-price">₹${fmtNum(stock.price)}</div>
+        <div class="chg ${up ? "up" : "down"}">${stock.absChg != null ? `${up ? "+" : ""}${fmtNum(stock.absChg)} (${up ? "+" : ""}${fmtNum(stock.chg)}%)` : "—"}</div>
+        <div class="note">${stock.note || ""} · ${stock.asOf || ""}</div>
+        <div class="card-label">RATIONALE</div>
+        <ul>${pros || "<li>—</li>"}</ul>
+        <div class="card-label">RISKS</div>
+        <ul>${cons || "<li>—</li>"}</ul>
+      `;
     }
 
-    function fmtChg(chg, pct) {
-      if (chg === null || chg === undefined || Number.isNaN(Number(chg))) return '—';
-      const n = Number(chg);
-      const p = pct === null || pct === undefined || Number.isNaN(Number(pct)) ? '' : ` (${n >= 0 ? '+' : ''}${Number(pct).toFixed(2)}%)`;
-      return `${n >= 0 ? '▲ +' : '▼ '}${fmtNum(n)}${p}`;
-    }
-
-    function updateLastUpdatedBadge(asOfText) {
-      const badge = document.getElementById('lastUpdatedBadge');
-      const snap = document.getElementById('snapshotLabel');
-      const label = asOfText || 'Unknown';
-      if (badge) badge.textContent = `Last updated: ${label}`;
-      if (snap) snap.textContent = `SNAPSHOT (${label.toUpperCase()})`;
-    }
-
-    function splitGmpAndSub(ipo, feed) {
-      const gmpMap = (feed && feed.ipoGmp) || {};
-      const subMap = (feed && feed.ipoSub) || {};
-      let gmp = gmpMap[ipo.id] ?? ipo.gmp ?? '—';
-      let sub = subMap[ipo.id] ?? ipo.sub ?? '—';
-      if ((!subMap[ipo.id] && !ipo.sub) && typeof gmp === 'string' && /sub/i.test(gmp) && gmp.includes('·')) {
-        const parts = gmp.split('·').map(s => s.trim());
-        const subPart = parts.find(p => /sub/i.test(p));
-        const gmpPart = parts.filter(p => !/sub/i.test(p)).join(' · ');
-        if (subPart) sub = subPart;
-        if (gmpPart) gmp = gmpPart;
-      }
-      return { gmp, sub };
-    }
-
-    function mergeIposFromFeed(data) {
-      if (!data || !Array.isArray(data.ipos) || !data.ipos.length) return;
-      STATE.ipos = data.ipos.map((item, idx) => ({
-        id: item.id || `ipo-${idx}`,
-        name: item.name || 'IPO',
-        type: item.type || 'MAIN',
-        status: (item.status || 'OPEN').toUpperCase(),
-        signal: (item.signal || 'WAIT').toUpperCase(),
-        priceBand: item.priceBand || 'TBA',
-        issueSize: item.issueSize || '—',
-        dates: item.dates || '—',
-        lastApply: item.lastApply || '—',
-        listing: item.listing || '—',
-        gmp: item.gmp || 'Feed pending',
-        sub: item.sub || '—',
-        history: item.history || 'Details pending in feed.',
-        financials: item.financials || 'RHP financials pending.',
-        risk: item.risk || 'Verify RHP before applying.',
-        reason: item.reason || 'Verify subscription & allotment terms.',
-        pros: Array.isArray(item.pros) ? item.pros : [],
-        cons: Array.isArray(item.cons) ? item.cons : []
-      }));
-    }
-
-    function getOverallDecision(signal, isIpo = false) {
-      const s = String(signal || '').toUpperCase();
-      if (s === 'APPLY' || s === 'BUY') {
-        return {
-          label: isIpo ? 'APPLY' : 'BUY',
-          pill: s,
-          sub: isIpo ? 'Cutoff check after applying' : 'Check levels & risk',
-          cls: 'bg-emerald-500/15 border-emerald-400/50 text-emerald-200',
-          pillCls: 'bg-emerald-500/25 border-emerald-400/60 text-emerald-200'
-        };
-      }
-      if (s === "DON'T BUY" || s === 'AVOID' || s === 'SELL') {
-        return {
-          label: "DON'T BUY",
-          pill: "DON'T BUY",
-          sub: 'Wait for confirmation',
-          cls: 'bg-rose-500/15 border-rose-400/50 text-rose-200',
-          pillCls: 'bg-rose-500/25 border-rose-400/60 text-rose-200'
-        };
-      }
-      return {
-        label: isIpo ? "DON'T APPLY / WAIT" : 'WAIT',
-        pill: 'WAIT',
-        sub: 'Pending triggers',
-        cls: 'bg-amber-500/15 border-amber-400/50 text-amber-200',
-        pillCls: 'bg-amber-500/25 border-amber-400/60 text-amber-200'
-      };
-    }
-
-    function applyOverallBanner(signal, isIpo = false) {
-      const d = getOverallDecision(signal, isIpo);
-      const banner = document.getElementById('mOverallBanner');
-      const label = document.getElementById('mOverallLabel');
-      const sub = document.getElementById('mOverallSub');
-      const pill = document.getElementById('mOverallPill');
-      if (banner) banner.className = `rounded-2xl border p-3.5 flex items-center justify-between gap-3 ${d.cls}`;
-      if (label) label.textContent = d.label;
-      if (sub) sub.textContent = d.sub;
-      if (pill) {
-        pill.className = `px-3 py-1.5 rounded-xl text-xs font-black border shrink-0 ${d.pillCls}`;
-        pill.textContent = d.pill;
-      }
-    }
-
-    function renderTabContent() {
-      const feed = STATE.feed || DEFAULT_FEED;
-      const stocks = Array.isArray(feed.stocks) ? feed.stocks : [];
-
-      const renderIpoCards = (list, emptyText) => {
-        if (!list.length) {
-          return `<div class="blue-card rounded-2xl p-4 text-xs text-slate-400">${emptyText}</div>`;
-        }
-        return `<div class="grid md:grid-cols-2 gap-3">` + list.map(ipo => {
-          const { gmp, sub } = splitGmpAndSub(ipo, feed);
-          const sigCls = ipo.signal === 'APPLY'
-            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-            : 'bg-amber-500/20 text-amber-200 border-amber-500/40';
-          return `
-            <div data-ipo="${ipo.id}" class="ipo-card blue-card rounded-2xl p-4 space-y-2 cursor-pointer hover:border-amber-400/50">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h3 class="text-sm font-bold text-white">${ipo.name} <span class="text-[10px] text-slate-400">${ipo.type}</span></h3>
-                  <p class="text-xs text-amber-200/90 font-mono">${ipo.priceBand} · ${ipo.issueSize}</p>
-                </div>
-                <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${sigCls}">${ipo.signal}</span>
-              </div>
-              <div class="text-xs text-slate-300 grid grid-cols-2 gap-1.5 pt-1">
-                <div class="rounded-lg bg-slate-950/60 border border-slate-800 px-2.5 py-1.5">
-                  <div class="text-[10px] text-slate-400 uppercase">GMP</div>
-                  <div class="text-amber-200 font-semibold">${gmp}</div>
-                </div>
-                <div class="rounded-lg bg-slate-950/60 border border-slate-800 px-2.5 py-1.5">
-                  <div class="text-[10px] text-slate-400 uppercase">SUB</div>
-                  <div class="text-sky-200 font-semibold">${sub}</div>
-                </div>
-              </div>
-              <div class="text-xs text-slate-300"><strong>Dates:</strong> ${ipo.dates} · <strong>Last Apply:</strong> ${ipo.lastApply}</div>
+    function renderStocks() {
+      const list = document.getElementById("stockList");
+      list.innerHTML = stocks.map((s) => {
+        const sig = normSignal(s.signal);
+        const up = (s.absChg ?? 0) >= 0;
+        const active = s.symbol === selectedSymbol ? "active" : "";
+        return `
+          <div class="stock-row ${active}" data-symbol="${s.symbol}">
+            <div>
+              <div style="font-weight:700;">${s.name || s.symbol}</div>
+              <div class="sym">${s.symbol} · ₹${fmtNum(s.price)} <span class="${up ? "up" : "down"}">(${up ? "+" : ""}${fmtNum(s.chg)}%)</span></div>
             </div>
-          `;
-        }).join('') + `</div>`;
-      };
+            <span class="badge" data-signal="${sig}">${sig}</span>
+          </div>
+        `;
+      }).join("");
 
-      const openEl = document.getElementById('tab-open');
-      if (openEl) {
-        openEl.innerHTML =
-          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🟢 LIVE OPEN IPO</div>` +
-          renderIpoCards(STATE.ipos.filter(i => i.status === 'OPEN'), 'No open IPO in feed.');
-      }
-
-      const upEl = document.getElementById('tab-upcoming');
-      if (upEl) {
-        upEl.innerHTML =
-          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">⏳ UPCOMING IPO</div>` +
-          renderIpoCards(STATE.ipos.filter(i => i.status === 'UPCOMING'), 'No upcoming IPO in feed.');
-      }
-
-      const closeEl = document.getElementById('tab-closing');
-      if (closeEl) {
-        closeEl.innerHTML =
-          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🔔 CLOSING / RECENT</div>` +
-          renderIpoCards(STATE.ipos.filter(i => i.status === 'CLOSING' || i.status === 'RECENT'), 'No closing/recent IPO in feed.');
-      }
-
-      const stockEl = document.getElementById('tab-stocks');
-      if (stockEl) {
-        stockEl.innerHTML =
-          `<div class="gold-card rounded-2xl p-3 text-xs font-bold text-amber-200">🛡️ STOCK</div>` +
-          (stocks.length
-            ? `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">` + stocks.map(s => {
-                const chgNum = Number(s.chg ?? 0);
-                const chgCls = chgNum >= 0 ? 'text-emerald-400' : 'text-rose-400';
-                const sigCls = s.signal === 'BUY' ? 'text-emerald-300' : 'text-rose-300';
-                return `
-                  <div data-stock="${s.id}" class="stock-card blue-card rounded-2xl p-4 space-y-1.5 cursor-pointer hover:border-amber-400/50">
-                    <div class="flex items-center justify-between">
-                      <span class="text-sm font-bold text-white">${s.name}</span>
-                      <span class="text-xs font-bold ${sigCls}">${s.signal || '—'}</span>
-                    </div>
-                    <div class="text-lg font-mono font-bold text-white">${s.price != null ? '₹' + fmtNum(s.price) : 'Pending'}</div>
-                    <div class="text-xs font-mono ${chgCls}">${chgNum >= 0 ? '+' : ''}${chgNum.toFixed(2)}% · ${s.asOf || feed.asOf}</div>
-                    <p class="text-xs text-slate-300">${s.note || ''}</p>
-                  </div>
-                `;
-              }).join('') + `</div>`
-            : `<div class="blue-card rounded-2xl p-4 text-xs text-slate-400">No tracked stocks.</div>`);
-      }
-
-      document.querySelectorAll('.ipo-card').forEach(el => {
-        el.addEventListener('click', () => openIpoModal(el.dataset.ipo));
-      });
-      document.querySelectorAll('.stock-card').forEach(el => {
-        el.addEventListener('click', () => openStockModal(el.dataset.stock));
+      list.querySelectorAll(".stock-row").forEach((row) => {
+        row.addEventListener("click", () => {
+          const sym = row.dataset.symbol;
+          selectedSymbol = sym;
+          renderStocks();
+          renderDetail(stocks.find((x) => x.symbol === sym));
+        });
       });
     }
 
-    function applyFeedToUI() {
-      const feed = STATE.feed || DEFAULT_FEED;
-      const idx = feed.indices || {};
-      updateLastUpdatedBadge(feed.asOf);
-
-      const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
-      setTxt('idx-nifty', fmtNum(idx.nifty));
-      const niftyChg = document.getElementById('idx-nifty-chg');
-      if (niftyChg) {
-        niftyChg.textContent = fmtChg(idx.niftyChg, idx.niftyPct);
-        niftyChg.className = `text-xs font-mono mt-0.5 ${(idx.niftyChg ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+    function renderIpos(ipos = []) {
+      const body = document.getElementById("ipoBody");
+      if (!ipos.length) {
+        body.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No active IPO feed</td></tr>`;
+        return;
       }
-
-      setTxt('idx-sensex', fmtNum(idx.sensex));
-      const sensexChg = document.getElementById('idx-sensex-chg');
-      if (sensexChg) {
-        sensexChg.textContent = fmtChg(idx.sensexChg, idx.sensexPct);
-        sensexChg.className = `text-xs font-mono mt-0.5 ${(idx.sensexChg ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
-      }
-
-      setTxt('idx-trent', fmtNum(idx.trent));
-      const trentChg = document.getElementById('idx-trent-chg');
-      if (trentChg) {
-        trentChg.textContent = fmtChg(idx.trentChg, idx.trentPct);
-        trentChg.className = `text-xs font-mono mt-0.5 ${(idx.trentChg ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
-      }
-
-      const openCount = STATE.ipos.filter(i => i.status === 'OPEN').length;
-      setTxt('openIpoCount', String(openCount));
-
-      const ipoBody = document.getElementById('ipoTrackerBody');
-      if (ipoBody) {
-        ipoBody.innerHTML = STATE.ipos.map(ipo => {
-          const { gmp, sub } = splitGmpAndSub(ipo, feed);
-          const sigCls = ipo.signal === 'APPLY'
-            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-            : 'bg-amber-500/20 text-amber-200 border-amber-500/40';
-          return `
-            <tr data-ipo="${ipo.id}" class="ipo-row cursor-pointer hover:bg-slate-800/40">
-              <td class="py-2.5 pr-2 font-semibold text-white">${ipo.name} <span class="text-[10px] text-slate-400">${ipo.type}</span></td>
-              <td class="py-2.5 px-2 font-mono">${ipo.priceBand}</td>
-              <td class="py-2.5 px-2 text-amber-200">${gmp}</td>
-              <td class="py-2.5 px-2 text-sky-200 font-mono">${sub}</td>
-              <td class="py-2.5 px-2 text-slate-300">${ipo.lastApply}</td>
-              <td class="py-2.5 px-2 text-center"><span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${sigCls}">${ipo.signal}</span></td>
-              <td class="py-2.5 pl-2 text-right text-slate-300">${ipo.listing}</td>
-            </tr>
-          `;
-        }).join('');
-        ipoBody.querySelectorAll('.ipo-row').forEach(r => r.addEventListener('click', () => openIpoModal(r.dataset.ipo)));
-      }
-
-      const stocks = Array.isArray(feed.stocks) ? feed.stocks : [];
-      const watchBody = document.getElementById('watchlistBody');
-      if (watchBody) {
-        watchBody.innerHTML = stocks.map(s => {
-          const chgNum = Number(s.chg ?? 0);
-          const chgCls = chgNum >= 0 ? 'text-emerald-400' : 'text-rose-400';
-          const sigCls = s.signal === 'BUY' ? 'text-emerald-300' : 'text-rose-300';
-          return `
-            <tr data-stock="${s.id}" class="stock-row cursor-pointer hover:bg-slate-800/40">
-              <td class="py-2 pr-2 font-semibold text-white">${s.name}</td>
-              <td class="py-2 px-2 text-right font-mono">${s.price != null ? '₹' + fmtNum(s.price) : 'Pending'}</td>
-              <td class="py-2 px-2 text-right font-mono ${chgCls}">${chgNum >= 0 ? '+' : ''}${chgNum.toFixed(2)}%</td>
-              <td class="py-2 pl-2 text-right font-bold ${sigCls}">${s.signal || '—'}</td>
-            </tr>
-          `;
-        }).join('');
-        watchBody.querySelectorAll('.stock-row').forEach(r => r.addEventListener('click', () => openStockModal(r.dataset.stock)));
-      }
-
-      if (Array.isArray(feed.updates) && feed.updates.length) {
-        setTxt('liveTickerText', feed.updates.join(' · '));
-      }
-      renderTabContent();
+      body.innerHTML = ipos.map((ipo) => `
+        <tr>
+          <td><strong>${ipo.name || "—"}</strong></td>
+          <td>${ipo.gmp || "—"}</td>
+          <td>${ipo.gain || "—"}</td>
+          <td>${ipo.subscription || "—"}</td>
+          <td>${ipo.status || "—"}</td>
+        </tr>
+      `).join("");
     }
 
-    async function autoSyncFeed(showToast = false) {
+    function applyFeed(data) {
+      document.getElementById("asOf").textContent = data.asOf ? `AS OF ${data.asOf}` : "UPDATED";
+      renderIndices(data.indices || {});
+      stocks = Array.isArray(data.stocks) ? data.stocks : [];
+      if (!selectedSymbol && stocks.length) selectedSymbol = stocks[0].symbol;
+      renderStocks();
+      renderDetail(stocks.find((s) => s.symbol === selectedSymbol) || stocks[0]);
+      renderIpos(data.ipos || []);
+    }
+
+    async function syncFeed() {
+      document.getElementById("asOf").textContent = "SYNCING...";
       try {
-        const res = await fetch(`${AUTO_FEED_URL}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        STATE.feed = {
-          ...DEFAULT_FEED,
-          ...data,
-          indices: { ...DEFAULT_FEED.indices, ...(data.indices || {}) },
-          ipoGmp: { ...DEFAULT_FEED.ipoGmp, ...(data.ipoGmp || {}) },
-          ipoSub: { ...DEFAULT_FEED.ipoSub, ...(data.ipoSub || {}) }
-        };
-        mergeIposFromFeed(data);
-        try { localStorage.setItem(FEED_KEY, JSON.stringify({ feed: STATE.feed, ipos: STATE.ipos })); } catch (_) {}
-        applyFeedToUI();
-        const status = document.getElementById('syncStatusText');
-        if (status) status.textContent = `Synced ${AUTO_FEED_URL} · asOf: ${STATE.feed.asOf}`;
-        if (showToast) console.log('Feed synced:', STATE.feed.asOf);
-      } catch (_) {
-        updateLastUpdatedBadge(STATE.feed?.asOf || 'cached');
-      }
-    }
-
-    function switchTab(tab) {
-      STATE.activeTab = tab;
-      renderTabContent();
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`tab-${tab}`)?.classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        const active = b.dataset.tab === tab;
-        b.className = active
-          ? 'tab-btn px-3 py-1.5 text-xs rounded-lg gold-tab font-bold shrink-0'
-          : 'tab-btn px-3 py-1.5 text-xs rounded-lg bg-slate-800/90 text-slate-200 shrink-0';
-      });
-    }
-
-    function openFeedModal() {
-      document.getElementById('feedUrlInput').value = AUTO_FEED_URL;
-      document.getElementById('feedJsonInput').value = JSON.stringify({ ...STATE.feed, ipos: STATE.ipos }, null, 2);
-      const m = document.getElementById('feedModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeFeedModal() {
-      const m = document.getElementById('feedModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function applyJsonFeed() {
-      try {
-        const parsed = JSON.parse(document.getElementById('feedJsonInput').value);
-        STATE.feed = {
-          ...DEFAULT_FEED,
-          ...parsed,
-          indices: { ...DEFAULT_FEED.indices, ...(parsed.indices || {}) },
-          ipoGmp: { ...DEFAULT_FEED.ipoGmp, ...(parsed.ipoGmp || {}) },
-          ipoSub: { ...DEFAULT_FEED.ipoSub, ...(parsed.ipoSub || {}) }
-        };
-        mergeIposFromFeed(parsed);
-        try { localStorage.setItem(FEED_KEY, JSON.stringify({ feed: STATE.feed, ipos: STATE.ipos })); } catch (_) {}
-        applyFeedToUI();
-        closeFeedModal();
+        const res = await fetch(`${API_BASE}/feed`, { cache: "no-store" });
+        if (!res.ok) throw new Error("API error");
+        applyFeed(await res.json());
       } catch {
-        alert('Invalid JSON');
+        try {
+          const fb = await fetch("./market-feed.json", { cache: "no-store" });
+          if (fb.ok) applyFeed(await fb.json());
+        } catch {
+          document.getElementById("asOf").textContent = "OFFLINE";
+        }
       }
     }
 
-    async function fetchUrlFeed() {
-      const url = document.getElementById('feedUrlInput').value.trim() || AUTO_FEED_URL;
-      const res = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
-      const data = await res.json();
-      document.getElementById('feedJsonInput').value = JSON.stringify(data, null, 2);
-      STATE.feed = {
-        ...DEFAULT_FEED,
-        ...data,
-        indices: { ...DEFAULT_FEED.indices, ...(data.indices || {}) },
-        ipoGmp: { ...DEFAULT_FEED.ipoGmp, ...(data.ipoGmp || {}) },
-        ipoSub: { ...DEFAULT_FEED.ipoSub, ...(data.ipoSub || {}) }
-      };
-      mergeIposFromFeed(data);
-      applyFeedToUI();
-    }
-
-    function clearFeed() {
-      try { localStorage.removeItem(FEED_KEY); } catch (_) {}
-      STATE.feed = JSON.parse(JSON.stringify(DEFAULT_FEED));
-      STATE.ipos = JSON.parse(JSON.stringify(DEFAULT_IPOS));
-      applyFeedToUI();
-      closeFeedModal();
-    }
-
-    function renderListItems(elId, items, fallback) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      const arr = Array.isArray(items) && items.length ? items : [fallback];
-      el.innerHTML = arr.map(t => `<li>${t}</li>`).join('');
-    }
-
-    function openIpoModal(id) {
-      const ipo = STATE.ipos.find(x => x.id === id);
-      if (!ipo) return;
-      const { gmp, sub } = splitGmpAndSub(ipo, STATE.feed);
-      document.getElementById('mTitle').textContent = `${ipo.name} (${ipo.type})`;
-      document.getElementById('mSub').textContent = `${ipo.priceBand} · ${ipo.issueSize} · Listing ${ipo.listing}`;
-      applyOverallBanner(ipo.signal, true);
-      document.getElementById('mVerdict').innerHTML = `<strong>Reason:</strong> ${ipo.reason}`;
-      document.getElementById('mProsTitle').textContent = '✅ PROS';
-      document.getElementById('mConsTitle').textContent = '⚠️ RISKS';
-      renderListItems('mProsList', ipo.pros, ipo.financials || 'RHP check karein.');
-      renderListItems('mConsList', ipo.cons, ipo.risk || 'Risk tolerance verify karein.');
-      document.getElementById('mPoints').innerHTML = `
-        <div><strong>GMP:</strong> ${gmp} · <strong>Sub:</strong> ${sub}</div>
-        <div><strong>Overview:</strong> ${ipo.history}</div>
-        <div><strong>Financials:</strong> ${ipo.financials}</div>
-        <div><strong>Key Risk:</strong> ${ipo.risk}</div>
-      `;
-      const m = document.getElementById('modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function openStockModal(id) {
-      const s = (STATE.feed.stocks || []).find(x => x.id === id);
-      if (!s) return;
-      const fallback = DEFAULT_FEED.stocks.find(x => x.id === id) || {};
-      const pros = Array.isArray(s.pros) && s.pros.length ? s.pros : (fallback.pros || []);
-      const cons = Array.isArray(s.cons) && s.cons.length ? s.cons : (fallback.cons || []);
-      document.getElementById('mTitle').textContent = `${s.name}`;
-      document.getElementById('mSub').textContent = `${s.asOf || STATE.feed.asOf}`;
-      applyOverallBanner(s.signal, false);
-      document.getElementById('mVerdict').innerHTML = `<strong>Snapshot:</strong> ${s.price != null ? '₹' + fmtNum(s.price) : 'LTP Pending'} (${Number(s.chg ?? 0) >= 0 ? '+' : ''}${Number(s.chg ?? 0).toFixed(2)}%) — ${s.note || ''}`;
-      document.getElementById('mProsTitle').textContent = '✅ PROS';
-      document.getElementById('mConsTitle').textContent = '⚠️ RISKS';
-      renderListItems('mProsList', pros, 'Check fundamentals and support.');
-      renderListItems('mConsList', cons, 'Check volatility and valuation.');
-      document.getElementById('mPoints').innerHTML = `
-        <div><strong>Note:</strong> Verify live broker RSI, EMA 20/50, and volume before entry.</div>
-      `;
-      const m = document.getElementById('modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeModal() {
-      const m = document.getElementById('modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function tickClock() {
-      const now = new Date();
-      const ist = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
-      const hh = String(ist.getHours()).padStart(2, '0');
-      const mm = String(ist.getMinutes()).padStart(2, '0');
-      const ss = String(ist.getSeconds()).padStart(2, '0');
-      const el = document.getElementById('istClock');
-      if (el) el.textContent = `${hh}:${mm}:${ss}`;
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('syncNowBtn')?.addEventListener('click', () => autoSyncFeed(true));
-      document.getElementById('openFeedBtn')?.addEventListener('click', openFeedModal);
-      document.getElementById('goOpenTabBtn')?.addEventListener('click', () => switchTab('open'));
-      document.getElementById('goStocksTabBtn')?.addEventListener('click', () => switchTab('stocks'));
-      document.getElementById('closeFeedBtn')?.addEventListener('click', closeFeedModal);
-      document.getElementById('applyFeedBtn')?.addEventListener('click', applyJsonFeed);
-      document.getElementById('fetchFeedBtn')?.addEventListener('click', fetchUrlFeed);
-      document.getElementById('clearFeedBtn')?.addEventListener('click', clearFeed);
-      document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
-
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
-      try {
-        const cached = localStorage.getItem(FEED_KEY);
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (parsed.feed) STATE.feed = { ...DEFAULT_FEED, ...parsed.feed };
-          if (Array.isArray(parsed.ipos) && parsed.ipos.length) STATE.ipos = parsed.ipos;
-        }
-      } catch (_) {}
-      applyFeedToUI();
-      autoSyncFeed(false);
-      tickClock();
-      setInterval(tickClock, 1000);
-      setInterval(() => autoSyncFeed(false), 5 * 60 * 1000);
+    document.getElementById("searchForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const raw = document.getElementById("searchInput").value.trim().toUpperCase().replace(".NS", "");
+      if (!raw) return;
+      const symbol = `${raw}.NS`;
+      const existing = stocks.find((s) => s.symbol === symbol);
+      if (existing) {
+        selectedSymbol = existing.symbol;
+        renderStocks();
+        renderDetail(existing);
+        return;
+      }
+      document.getElementById("detailPanel").innerHTML = `<div class="card-label">FETCHING ${symbol}...</div>`;
+      const res = await fetch(`${API_BASE}/stock?symbol=${encodeURIComponent(raw)}`);
+      if (!res.ok) {
+        renderDetail(null);
+        return;
+      }
+      const item = await res.json();
+      if (item && item.price != null) {
+        stocks = [item, ...stocks.filter((s) => s.symbol !== item.symbol)];
+        selectedSymbol = item.symbol;
+        renderStocks();
+        renderDetail(item);
+      } else {
+        renderDetail(item);
+      }
     });
+
+    document.getElementById("syncBtn").addEventListener("click", syncFeed);
+
+    syncFeed();
+    setInterval(syncFeed, 30 * 60 * 1000);
   </script>
 </body>
 </html>
