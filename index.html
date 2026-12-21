@@ -57,7 +57,7 @@
           </div>
           <div class="min-w-0">
             <h1 class="font-bold text-sm sm:text-lg text-white truncate tracking-wide">MARKET DASHBOARD</h1>
-            <p id="headerSub" class="text-[10px] sm:text-xs text-amber-200/80 tracking-[0.18em] uppercase truncate">19 DEC 2026</p>
+            <p id="headerSub" class="text-[10px] sm:text-xs text-amber-200/80 tracking-[0.18em] uppercase truncate">-- --- ----</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
@@ -65,7 +65,7 @@
             Last updated: loading...
           </span>
           <span class="text-[11px] text-slate-400 hidden sm:inline mr-1">
-            IST: <span id="istClock" class="text-slate-200 font-mono">--:--:--</span> · <span id="headerSession" class="font-semibold">CLOSED</span>
+            IST: <span id="istClock" class="text-slate-200 font-mono">--:--:--</span> · <span id="headerSession" class="font-semibold">--</span>
           </span>
           <button id="syncNowBtn" type="button" class="px-2.5 py-1 text-xs rounded-lg bg-emerald-500/15 text-emerald-200 border border-emerald-400/35 font-semibold">Sync Now</button>
           <button id="openFeedBtn" type="button" class="px-2.5 py-1 text-xs rounded-lg bg-amber-400/15 text-amber-200 border border-amber-400/35 font-semibold">Live Feed JSON</button>
@@ -84,23 +84,23 @@
       <section id="tab-overview" class="tab-panel space-y-4">
         <div>
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-t-xl gold-tab text-xs font-bold">
-            <span>📈</span> <span id="snapshotLabel">SNAPSHOT (18 DEC 2026)</span>
+            <span>📈</span> <span id="snapshotLabel">SNAPSHOT</span>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-2">
             <div class="gold-card rounded-2xl p-3.5">
               <div class="text-xs text-slate-300 font-medium">Nifty 50</div>
-              <div id="idx-nifty" class="text-lg sm:text-xl font-bold font-mono mt-1 text-white">25,728.55</div>
-              <div id="idx-nifty-chg" class="text-xs font-mono text-emerald-400 mt-0.5">▲ +68.30 (+0.27%)</div>
+              <div id="idx-nifty" class="text-lg sm:text-xl font-bold font-mono mt-1 text-white">—</div>
+              <div id="idx-nifty-chg" class="text-xs font-mono text-slate-400 mt-0.5">—</div>
             </div>
             <div class="gold-card rounded-2xl p-3.5">
               <div class="text-xs text-slate-300 font-medium">Sensex</div>
-              <div id="idx-sensex" class="text-lg sm:text-xl font-bold font-mono mt-1 text-white">83,654.40</div>
-              <div id="idx-sensex-chg" class="text-xs font-mono text-emerald-400 mt-0.5">▲ +67.85 (+0.08%)</div>
+              <div id="idx-sensex" class="text-lg sm:text-xl font-bold font-mono mt-1 text-white">—</div>
+              <div id="idx-sensex-chg" class="text-xs font-mono text-slate-400 mt-0.5">—</div>
             </div>
             <div class="gold-card rounded-2xl p-3.5">
               <div class="text-xs text-slate-300 font-medium">Trent (NSE)</div>
-              <div id="idx-trent" class="text-lg sm:text-xl font-bold font-mono mt-1 text-white">3,195.90</div>
-              <div id="idx-trent-chg" class="text-xs font-mono text-rose-400 mt-0.5">▼ -25.10 (-0.78%)</div>
+              <div id="idx-trent" class="text-lg sm:text-xl font-bold font-mono mt-1 text-white">—</div>
+              <div id="idx-trent-chg" class="text-xs font-mono text-slate-400 mt-0.5">—</div>
             </div>
             <div class="gold-card rounded-2xl p-3.5">
               <div class="text-xs text-slate-300 font-medium">OPEN IPO</div>
@@ -110,9 +110,9 @@
             <div class="gold-card rounded-2xl p-3.5 col-span-2 md:col-span-1 flex flex-col justify-between">
               <div class="flex items-center gap-1.5 text-xs text-amber-200 font-medium"><span>🕒</span> NSE/BSE</div>
               <div class="mt-1.5">
-                <span id="marketBadge" class="inline-block w-full text-center py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-black text-xs tracking-wider">CLOSED</span>
+                <span id="marketBadge" class="inline-block w-full text-center py-1 rounded-lg bg-slate-700/40 border border-slate-500/40 text-slate-200 font-black text-xs tracking-wider">CHECKING...</span>
               </div>
-              <div id="marketDateLabel" class="text-[11px] text-slate-300 mt-1.5 text-center">Weekend</div>
+              <div id="marketDateLabel" class="text-[11px] text-slate-300 mt-1.5 text-center">Mon–Fri · 09:15–15:30 IST</div>
             </div>
           </div>
         </div>
@@ -173,7 +173,7 @@
               <ul id="updatesList" class="space-y-2 text-xs text-slate-200 leading-relaxed">
                 <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Carlsberg India IPO</strong> (₹404–425, 35 sh, 100% OFS ₹3,672.80 Cr): 2.32x sub (18 Dec); FY26 PAT ₹534.51 Cr.</li>
                 <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Anjali Labtech IPO</strong> (₹512–539, 27 sh, ₹1,100 Cr): 3.09x sub (18 Dec); FY26 PAT ₹200.92 Cr.</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>18 Dec Movers:</strong> Cipla +4.18%, SBI +2.23%, Hindalco +2.38%, Trent -0.78%.</li>
+                <li class="flex gap-2"><span class="text-amber-400">•</span> <strong>Live Stocks:</strong> Connected to Render API (RSI/EMA signals).</li>
               </ul>
             </div>
           </div>
@@ -191,7 +191,7 @@
         <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-black tracking-wider uppercase">● LIVE</span>
         <div class="marquee-wrap flex-1 text-xs text-amber-100 font-medium">
           <div id="liveTickerText" class="marquee-track">
-            Carlsberg India IPO: ₹404–425 (2.32x sub, OFS ₹3,672.80 Cr) · Anjali Labtech IPO: ₹512–539 (3.09x sub) · Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%).
+            Syncing live NSE/BSE prices from Render API...
           </div>
         </div>
       </div>
@@ -260,7 +260,7 @@
   </div>
 
   <script>
-    const FEED_KEY = "ipo_pulse_feed_v32";
+    const FEED_KEY = "ipo_pulse_feed_v33";
     const API_BASE = "https://market-api-ipt5.onrender.com";
     const AUTO_FEED_URL = `${API_BASE}/feed`;
     const FALLBACK_FEED_URL = "./market-feed.json";
@@ -276,70 +276,32 @@
         {
           id: "cipla", name: "Cipla", price: 1584.00, chg: 4.18, signal: "BUY", asOf: "18 Dec 2026",
           note: "Day gainer (+4.18%) in 18 Dec session.",
-          pros: [
-            "Strong intraday momentum (+4.18% close) showing buying interest.",
-            "Defensive pharma sector business with diversified India + US mix.",
-            "Relatively lower cyclical risk compared to metals/commodities."
-          ],
-          cons: [
-            "Single-day sharp rally ke baad chasing par pullback risk hota hai.",
-            "USFDA plant inspection aur pricing pressure pharma stocks ka ongoing risk hai.",
-            "Live RSI / EMA / P/E data is static feed mein verify karna zaroori hai."
-          ]
+          pros: ["Strong intraday momentum (+4.18% close).", "Defensive pharma business mix."],
+          cons: ["Pullback risk after sharp rally.", "USFDA & pricing pressure."]
         },
         {
           id: "sbi", name: "SBI", price: 1107.00, chg: 2.23, signal: "BUY", asOf: "18 Dec 2026",
           note: "PSU bank strength (+2.23%) in 18 Dec session.",
-          pros: [
-            "Desh ka sabse bada PSU bank — strong deposit franchise & branch reach.",
-            "18 Dec session mein positive move (+2.23%) aur broad banking strength.",
-            "Long-term credit growth ke saath proxy play."
-          ],
-          cons: [
-            "Interest rate cuts aur NIM compression ka pressure.",
-            "Macro slowdown mein asset quality / NPA cycle badal sakti hai.",
-            "Entry se pehle live P/B valuation aur support levels check karein."
-          ]
+          pros: ["Strong deposit franchise.", "Broad banking momentum."],
+          cons: ["NIM compression risk.", "Macro credit cycle sensitivity."]
         },
         {
           id: "hindalco", name: "Hindalco", price: 935.95, chg: 2.38, signal: "BUY", asOf: "18 Dec 2026",
           note: "Metals rally (+2.38%) in 18 Dec session.",
-          pros: [
-            "Global aluminium & copper demand ke saath positive momentum (+2.38%).",
-            "Novelis ke through global value-added product diversification.",
-            "Integrated operations help manage domestic input costs."
-          ],
-          cons: [
-            "Metals highly cyclical hote hain — China demand aur global prices par high dependency.",
-            "Commodity price drop aane par margins aur stock dono tezi se girte hain.",
-            "Short-term swing ke liye stop-loss aur global cues zaroori hain."
-          ]
+          pros: ["Global aluminium/copper demand.", "Novelis diversification."],
+          cons: ["Highly cyclical metals pricing.", "China demand sensitivity."]
         },
         {
           id: "trent", name: "Trent", price: 3195.90, chg: -0.78, signal: "DON'T BUY", asOf: "18 Dec 2026",
           note: "Mild pullback (-0.78%) at NSE close.",
-          pros: [
-            "Strong retail execution (Zudio / Westside) aur aggressive store expansion.",
-            "Brand recall aur organized value-fashion growth tailwind."
-          ],
-          cons: [
-            "Negative close (-0.78%) — jab tak support confirm na ho, dip catching risky ho sakta hai.",
-            "High-growth retail stocks mein valuation aksar mehenga rehta hai.",
-            "Same-store sales growth aur margin trend zaroor check karein."
-          ]
+          pros: ["Strong retail execution (Zudio / Westside)."],
+          cons: ["Negative close (-0.78%).", "High valuation risk."]
         },
         {
           id: "icici", name: "ICICI Bank", price: null, chg: -1.02, signal: "DON'T BUY", asOf: "18 Dec 2026",
           note: "LTP feed pending (-1.02% session move).",
-          pros: [
-            "Strong private-sector banking franchise aur digital lending ecosystem.",
-            "Historically healthy asset quality & return ratios compared to peers."
-          ],
-          cons: [
-            "Is feed mein live LTP pending hai — bina exact price dekhe blind order nahi lagana chahiye.",
-            "Session move negative (-1.02%); short-term weakness possible.",
-            "Live broker depth aur key moving averages check karne ke baad hi decision lein."
-          ]
+          pros: ["Strong private banking franchise."],
+          cons: ["Live LTP pending.", "Short-term weakness possible."]
         }
       ],
       ipoGmp: {
@@ -352,8 +314,7 @@
       },
       updates: [
         "Carlsberg India IPO: ₹404–425 (2.32x sub, OFS ₹3,672.80 Cr)",
-        "Anjali Labtech IPO: ₹512–539 (3.09x sub, ₹1,100 Cr)",
-        "Nifty 50: 25,728.55 (+0.27%) · Sensex: 83,654.40 (+0.08%)"
+        "Anjali Labtech IPO: ₹512–539 (3.09x sub, ₹1,100 Cr)"
       ]
     };
 
@@ -368,13 +329,13 @@
         reason: 'Zero fresh capital goes to company; wait for final QIB subscription & valuation comfort.',
         pros: [
           'Strong brand recognition (Tuborg, Carlsberg) aur established pan-India distribution.',
-          'Healthy profitability (FY26 PAT ₹534.51 Cr) with negligible debt on balance sheet.',
-          '2.32x subscribed as of 18 Dec indicating decent institutional/market interest.'
+          'Healthy profitability (FY26 PAT ₹534.51 Cr) with negligible debt.',
+          '2.32x subscribed as of 18 Dec.'
         ],
         cons: [
-          '100% OFS (₹3,672.80 Cr) — company ko business expansion ke liye naya paisa nahi milega.',
-          'FY26 revenue (₹8,708.79 Cr) FY25 (₹8,906.49 Cr) se thoda neeche raha.',
-          'High product & state concentration (~69.69% Tuborg Strong; 90.30% sales top 7 states mein) aur state excise/pricing risk.'
+          '100% OFS (₹3,672.80 Cr) — company ko expansion ke liye naya paisa nahi milega.',
+          'FY26 revenue FY25 se thoda neeche raha.',
+          'High product & state concentration (~69.69% Tuborg Strong; 90.30% top 7 states).'
         ]
       },
       {
@@ -386,14 +347,14 @@
         risk: 'Customer concentration, falling export share & tariff exposure; unofficial GMP unverified.',
         reason: 'Strong PAT growth on paper; only for high-risk IPO allocation after checking cutoff.',
         pros: [
-          'Fresh issue dominant hai (₹925 Cr fresh + ₹175 Cr OFS) — capital company growth mein lagega.',
-          'Strong bottom-line growth: FY26 PAT ₹200.92 Cr (+37% YoY) aur high EBITDA margin (~42.93%).',
-          '3.09x subscription as of 18 Dec; active demand across categories.'
+          'Fresh issue dominant (₹925 Cr fresh + ₹175 Cr OFS).',
+          'FY26 PAT ₹200.92 Cr (+37% YoY); EBITDA margin ~42.93%.',
+          '3.09x subscription as of 18 Dec.'
         ],
         cons: [
-          'Customer concentration aur global lab-grown diamond pricing volatility ka risk.',
-          'Export share / global tariff changes earnings par direct asar daal sakte hain.',
-          'Unofficial GMP numbers unverified hote hain — sirf GMP dekh kar apply na karein.'
+          'Customer concentration aur diamond pricing volatility.',
+          'Export share / tariff exposure risk.',
+          'Unofficial GMP unverified hai.'
         ]
       },
       {
@@ -404,11 +365,8 @@
         financials: 'Issue ₹18.80 Cr · RHP financials pending feed',
         risk: 'SME liquidity & pending live GMP feed.',
         reason: 'WAIT until audited RHP & subscription depth confirm demand.',
-        pros: ['Chhota issue size (₹18.80 Cr) — high demand aane par sharp listing movement possible.'],
-        cons: [
-          'SME IPOs mein minimum lot size bada aur listing ke baad liquidity risk high hota hai.',
-          'Audited RHP financials aur live GMP feed abhi pending hai.'
-        ]
+        pros: ['Chhota issue size (₹18.80 Cr).'],
+        cons: ['SME liquidity risk high hota hai.', 'RHP & GMP feed pending.']
       },
       {
         id: 'apex-infra', name: 'Apex Grid Infra', type: 'MAIN', status: 'UPCOMING', signal: 'WAIT',
@@ -418,8 +376,8 @@
         financials: 'Pending feed',
         risk: 'Execution & working capital.',
         reason: 'WAIT for final price band.',
-        pros: ['Infrastructure theme — final details RHP aane par add honge.'],
-        cons: ['Placeholder entry hai; price band aur financials abhi announce nahi hue.']
+        pros: ['Infrastructure theme.'],
+        cons: ['Placeholder entry.']
       },
       {
         id: 'kaveri-med', name: 'Kaveri Diagnostics', type: 'SME', status: 'CLOSING', signal: 'WAIT',
@@ -429,8 +387,8 @@
         financials: 'Pending feed',
         risk: 'Cut-off & mandate timing.',
         reason: 'Verify live exchange subscription.',
-        pros: ['Diagnostics sector defensive demand — RHP verify karein.'],
-        cons: ['Placeholder entry hai; live exchange subscription aur mandate cutoff check karein.']
+        pros: ['Diagnostics sector.'],
+        cons: ['Placeholder entry.']
       }
     ];
 
@@ -465,13 +423,6 @@
       const subMap = (feed && feed.ipoSub) || {};
       let gmp = gmpMap[ipo.id] ?? ipo.gmp ?? '—';
       let sub = subMap[ipo.id] ?? ipo.sub ?? '—';
-      if ((!subMap[ipo.id] && !ipo.sub) && typeof gmp === 'string' && /sub/i.test(gmp) && gmp.includes('·')) {
-        const parts = gmp.split('·').map(s => s.trim());
-        const subPart = parts.find(p => /sub/i.test(p));
-        const gmpPart = parts.filter(p => !/sub/i.test(p)).join(' · ');
-        if (subPart) sub = subPart;
-        if (gmpPart) gmp = gmpPart;
-      }
       return { gmp, sub };
     }
 
@@ -755,6 +706,8 @@
 
       if (Array.isArray(feed.updates) && feed.updates.length) {
         setTxt('liveTickerText', feed.updates.join(' · '));
+      } else {
+        setTxt('liveTickerText', `Nifty 50: ${fmtNum(idx.nifty)} (${fmtChg(idx.niftyChg, idx.niftyPct)}) · Sensex: ${fmtNum(idx.sensex)} (${fmtChg(idx.sensexChg, idx.sensexPct)}) · Live API: ${feed.asOf}`);
       }
       renderTabContent();
     }
@@ -919,8 +872,45 @@
       const hh = String(ist.getHours()).padStart(2, '0');
       const mm = String(ist.getMinutes()).padStart(2, '0');
       const ss = String(ist.getSeconds()).padStart(2, '0');
-      const el = document.getElementById('istClock');
-      if (el) el.textContent = `${hh}:${mm}:${ss}`;
+
+      const clockEl = document.getElementById('istClock');
+      if (clockEl) clockEl.textContent = `${hh}:${mm}:${ss}`;
+
+      // Real-time NSE/BSE status (Mon-Fri, 09:15 - 15:30 IST)
+      const day = ist.getDay(); // 0 = Sun, 6 = Sat
+      const totalMins = ist.getHours() * 60 + ist.getMinutes();
+      const isWeekend = (day === 0 || day === 6);
+      const isOpen = !isWeekend && totalMins >= (9 * 60 + 15) && totalMins <= (15 * 60 + 30);
+
+      const badge = document.getElementById('marketBadge');
+      const headerSess = document.getElementById('headerSession');
+      const dateLbl = document.getElementById('marketDateLabel');
+      const headerSub = document.getElementById('headerSub');
+
+      const dateStr = ist.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+      if (headerSub) headerSub.textContent = dateStr;
+
+      if (isOpen) {
+        if (badge) {
+          badge.textContent = 'LIVE / OPEN';
+          badge.className = 'inline-block w-full text-center py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-black text-xs tracking-wider';
+        }
+        if (headerSess) {
+          headerSess.textContent = 'OPEN';
+          headerSess.className = 'font-semibold text-emerald-400';
+        }
+        if (dateLbl) dateLbl.textContent = 'Mon–Fri · 09:15–15:30 IST';
+      } else {
+        if (badge) {
+          badge.textContent = 'CLOSED';
+          badge.className = 'inline-block w-full text-center py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-black text-xs tracking-wider';
+        }
+        if (headerSess) {
+          headerSess.textContent = 'CLOSED';
+          headerSess.className = 'font-semibold text-rose-400';
+        }
+        if (dateLbl) dateLbl.textContent = isWeekend ? 'Weekend' : 'After Hours';
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
