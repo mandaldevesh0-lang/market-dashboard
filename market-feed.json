@@ -1,22 +1,22 @@
 {
-  "asOf": "22 Dec 2026 12:27 IST",
+  "asOf": "22 Dec 2026 13:36 IST",
   "indices": {
-    "nifty": 25315.95,
-    "niftyChg": -350.75,
-    "niftyPct": -1.37,
-    "sensex": 82473.44,
-    "sensexChg": -1063.88,
-    "sensexPct": -1.27,
-    "trent": 3218.4,
-    "trentChg": 63.1,
-    "trentPct": 2.0
+    "nifty": 25328.8,
+    "niftyChg": -337.9,
+    "niftyPct": -1.32,
+    "sensex": 82403.85,
+    "sensexChg": -1133.47,
+    "sensexPct": -1.36,
+    "trent": 3222.0,
+    "trentChg": 66.7,
+    "trentPct": 2.11
   },
   "stocks": [
     {
       "id": "cipla",
       "name": "Cipla",
-      "price": 1520.9,
-      "chg": 0.83,
+      "price": 1517.6,
+      "chg": 0.61,
       "signal": "BUY",
       "asOf": "22 Dec 2026",
       "note": "Auto-synced via Yahoo Finance; verify depth on broker terminal."
@@ -24,8 +24,8 @@
     {
       "id": "sbi",
       "name": "SBI",
-      "price": 1067.0,
-      "chg": -0.65,
+      "price": 1074.1,
+      "chg": 0.01,
       "signal": "BUY",
       "asOf": "22 Dec 2026",
       "note": "Auto-synced via Yahoo Finance; verify depth on broker terminal."
@@ -33,8 +33,8 @@
     {
       "id": "hindalco",
       "name": "Hindalco",
-      "price": 915.45,
-      "chg": -1.03,
+      "price": 918.2,
+      "chg": -0.74,
       "signal": "BUY",
       "asOf": "22 Dec 2026",
       "note": "Auto-synced via Yahoo Finance; verify depth on broker terminal."
@@ -42,8 +42,8 @@
     {
       "id": "trent",
       "name": "Trent",
-      "price": 3218.4,
-      "chg": 2.0,
+      "price": 3222.0,
+      "chg": 2.11,
       "signal": "DON'T BUY",
       "asOf": "22 Dec 2026",
       "note": "Auto-synced via Yahoo Finance; verify valuation & trend."
@@ -51,8 +51,8 @@
     {
       "id": "icici",
       "name": "ICICI Bank",
-      "price": 1614.9,
-      "chg": -1.13,
+      "price": 1618.8,
+      "chg": -0.89,
       "signal": "DON'T BUY",
       "asOf": "22 Dec 2026",
       "note": "Auto-synced via Yahoo Finance; verify depth on broker terminal."
@@ -62,8 +62,8 @@
     "anjali": "275-303 (unverified)"
   },
   "updates": [
-    "Nifty 50: 25315.95 (-1.37%) \u00b7 Sensex: 82473.44 (-1.27%)",
-    "Cipla \u20b91520.9 (0.83%) \u00b7 SBI \u20b91067.0 (-0.65%) \u00b7 Hindalco \u20b9915.45 (-1.03%)",
+    "Nifty 50: 25328.8 (-1.32%) \u00b7 Sensex: 82403.85 (-1.36%)",
+    "Cipla \u20b91517.6 (0.61%) \u00b7 SBI \u20b91074.1 (0.01%) \u00b7 Hindalco \u20b9918.2 (-0.74%)",
     "Anjali Labtech IPO: \u20b9512\u2013539, GMP 275-303 (unverified)"
   ]
 }
