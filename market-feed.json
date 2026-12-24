@@ -1,12 +1,12 @@
 {
-  "asOf": "24 Dec 2026 18:21 IST",
+  "asOf": "24 Dec 2026 19:26 IST",
   "indices": {
     "nifty": 25280.4,
     "niftyChg": -448.15,
     "niftyPct": -1.74,
-    "sensex": 82179.2,
-    "sensexChg": -1475.2,
-    "sensexPct": -1.76,
+    "sensex": 82141.19,
+    "sensexChg": -1513.21,
+    "sensexPct": -1.81,
     "trent": 3211.0,
     "trentChg": 15.1,
     "trentPct": 0.47
@@ -62,7 +62,7 @@
     "anjali": "275-303 (unverified)"
   },
   "updates": [
-    "Nifty 50: 25280.4 (-1.74%) \u00b7 Sensex: 82179.2 (-1.76%)",
+    "Nifty 50: 25280.4 (-1.74%) \u00b7 Sensex: 82141.19 (-1.81%)",
     "Cipla \u20b91536.6 (-3.33%) \u00b7 SBI \u20b91092.0 (-1.8%) \u00b7 Hindalco \u20b9919.55 (-0.65%)",
     "Anjali Labtech IPO: \u20b9512\u2013539, GMP 275-303 (unverified)"
   ]
