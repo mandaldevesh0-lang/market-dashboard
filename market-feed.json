@@ -1,5 +1,5 @@
 {
-  "asOf": "01 Jan 2027 23:05 IST",
+  "asOf": "02 Jan 2027 00:12 IST",
   "indices": {
     "nifty": 25275.5,
     "niftyChg": -115.15,
@@ -18,7 +18,7 @@
       "price": 1482.1,
       "chg": -3.69,
       "signal": "BUY",
-      "asOf": "01 Jan 2027",
+      "asOf": "02 Jan 2027",
       "note": "Auto-synced via Yahoo Finance; verify depth on broker terminal."
     },
     {
@@ -27,7 +27,7 @@
       "price": 1070.0,
       "chg": -2.89,
       "signal": "BUY",
-      "asOf": "01 Jan 2027",
+      "asOf": "02 Jan 2027",
       "note": "Auto-synced via Yahoo Finance; verify depth on broker terminal."
     },
     {
@@ -36,7 +36,7 @@
       "price": 906.0,
       "chg": -1.31,
       "signal": "BUY",
-      "asOf": "01 Jan 2027",
+      "asOf": "02 Jan 2027",
       "note": "Auto-synced via Yahoo Finance; verify depth on broker terminal."
     },
     {
@@ -45,7 +45,7 @@
       "price": 3423.0,
       "chg": 6.6,
       "signal": "DON'T BUY",
-      "asOf": "01 Jan 2027",
+      "asOf": "02 Jan 2027",
       "note": "Auto-synced via Yahoo Finance; verify valuation & trend."
     },
     {
@@ -54,7 +54,7 @@
       "price": 1627.4,
       "chg": -1.13,
       "signal": "DON'T BUY",
-      "asOf": "01 Jan 2027",
+      "asOf": "02 Jan 2027",
       "note": "Auto-synced via Yahoo Finance; verify depth on broker terminal."
     }
   ],
